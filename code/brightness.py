@@ -50,8 +50,8 @@ for _ in range(1000):
 print("   errors with the path's uncertainty", np.std(runs, 0).round(2))
 
 # A solid opaque ball that matches the push and, by diffraction alone, the brightness at 20:18
-P = 1361/299792458/.974**2
-flux = 10**(-.4*(mag[0] + 26.76 - 5*np.log10(.974)))                      # relative to direct sunlight
+P = 1361/299792458/.9757**2
+flux = 10**(-.4*(mag[0] + 26.76 - 5*np.log10(.9757)))                      # relative to direct sunlight
 width = lambda z: flux*4*pi**2*np.radians(angle[0])**3*z**2/.6e-6         # meters
 print("\nsolid grain: density, C_R, distance (m), width (mm), area per mass (m2/kg)")
 for factor in (1, 1/3, 3):

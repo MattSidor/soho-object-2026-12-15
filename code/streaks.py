@@ -69,7 +69,7 @@ for name, names in (("all 25 streaks", everything), ("19 without a clear bend", 
 print("\nFORCES: angular acceleration = 8 bend / exposure squared")
 for n in BENT:
     s = streaks[n]
-    need = 8*PX/EXPOSURE**2*s["bend"]*BLUR/s["blur"]/(abs(s["mid"])*PX)/(1.3*4.78e-6)    # if sunlight alone did it
+    need = 8*PX/EXPOSURE**2*s["bend"]*BLUR/s["blur"]/(abs(s["mid"])*PX)/(1.3*4.77e-6)    # if sunlight alone did it
     k = 8*PX/EXPOSURE**2
     near = BLUR/s["blur"]
     print("streak %2d (%.0f, %.0f)-(%.0f, %.0f): bend %.2f +/- %.2f px, %.1e +/- %.1e rad/s2, range at least %.0f m, "
