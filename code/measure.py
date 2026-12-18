@@ -19,7 +19,7 @@ from PIL import Image
 from scipy import ndimage as ndi
 
 ROOT = Path(__file__).resolve().parent.parent
-SUN = (505.4789, 530.3493)      # centre of the white circle, pixels
+SUN = (505.4789, 530.3493)      # center of the white circle, pixels
 DEG_PER_PX = 56 / 3600          # LASCO C3 plate scale in these frames
 
 # Frame number in the clip: (time, approximate x, approximate y)
@@ -38,10 +38,10 @@ def load_frames(video):
                          for f in sorted(Path(tmp).glob("*.png"))])
 
 
-def centroid(grey, i, gx, gy, half=14):
-    """Centre of the bright core after subtracting the median of other frames."""
-    others = [j for j in range(len(grey)) if abs(j - i) > 3]
-    diff = grey[i] - np.median(grey[others], axis=0)
+def centroid(gray, i, gx, gy, half=14):
+    """Center of the bright core after subtracting the median of other frames."""
+    others = [j for j in range(len(gray)) if abs(j - i) > 3]
+    diff = gray[i] - np.median(gray[others], axis=0)
     yy, xx = np.mgrid[gy - half:gy + half + 1, gx - half:gx + half + 1]
     xx = np.clip(xx, 0, 1023)
     mask = diff[yy, xx] > 60
@@ -57,12 +57,12 @@ def main(video):
     frames = load_frames(video)
     if frames.shape[:3] != (35, 1024, 1024):
         sys.exit(f"Expected 35 frames of 1024 x 1024, got {frames.shape[:3]}")
-    grey = frames.astype(np.float32).mean(3)
+    gray = frames.astype(np.float32).mean(3)
     with open(ROOT / "data" / "positions.csv", "w", newline="") as fh:
         out = csv.writer(fh, lineterminator="\n")
         out.writerow(["time_utc", "x_px", "y_px", "angle_from_sun_deg"])
         for i, (time, gx, gy) in SIGHTINGS.items():
-            x, y = centroid(grey, i, gx, gy)
+            x, y = centroid(gray, i, gx, gy)
             angle = np.hypot(x - SUN[0], y - SUN[1]) * DEG_PER_PX
             out.writerow([time, f"{x:.2f}", f"{y:.2f}", f"{angle:.2f}"])
             print(time, f"{x:.1f}", f"{y:.1f}", f"{angle:.2f}")

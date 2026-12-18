@@ -37,14 +37,14 @@ python code/geometry.py
 
 To skip `ffmpeg`, leave out `measure.py`. Its output is already in `data/positions.csv`.
 
-## Licence
+## License
 
-The text, diagrams, data and code are licensed under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) (see `LICENSE`). You may share and adapt them, including commercially, if you credit Matt Sidor, link to the licence and say what you changed.
+The text, diagrams, data and code are licensed under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) (see `LICENSE`). You may share and adapt them, including commercially, if you credit Matt Sidor, link to the license and say what you changed.
 
-The licence does not cover SOHO's images or video, including where they appear inside figures, or the fonts. See the credits below.
+The license does not cover SOHO's images or video, including where they appear inside figures, or the fonts. See the credits below.
 
 ## Credits
 
 - **Images and video:** Courtesy of SOHO/LASCO consortium. SOHO is a project of international cooperation between ESA and NASA. SOHO [encourages educational and non-commercial use](https://soho.nascom.nasa.gov/data/summary/copyright.html) of its images.
 - **Positions:** [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/)
-- **Fonts:** Public Sans and Source Serif 4, under the SIL Open Font License. The licences are in `assets/fonts/`.
+- **Fonts:** Public Sans and Source Serif 4, under the SIL Open Font License. The licenses are in `assets/fonts/`.
