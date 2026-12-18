@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://mattsidor.github.io/soho-object-2026-12-15/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image>
+      <image:loc>https://mattsidor.github.io/soho-object-2026-12-15/assets/frame-2018.jpg</image:loc>
+      <image:caption>SOHO’s camera view at 20:18 UTC on 15 December 2026, with a brilliant point to the lower right of the Sun.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://mattsidor.github.io/soho-object-2026-12-15/assets/figure-2-debris.png</image:loc>
+      <image:caption>Three consecutive SOHO frames: quiet at 19:54, debris streaks at 20:06, the bright object at 20:18.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://mattsidor.github.io/soho-object-2026-12-15/assets/figure-3-track.png</image:loc>
+      <image:caption>The object’s nine positions with the fitted path, and its distance from SOHO over time.</image:caption>
+    </image:image>
+    <video:video>
+      <video:thumbnail_loc>https://mattsidor.github.io/soho-object-2026-12-15/assets/frame-2018.jpg</video:thumbnail_loc>
+      <video:title>SOHO LASCO C3 timelapse, 15 December 2026</video:title>
+      <video:description>SOHO’s view from 16:30 to 23:54 UTC on 15 December 2026. Streaks cross the image at 20:06, then a brilliant point appears at 20:18, curves away and leaves by 22:18.</video:description>
+      <video:content_loc>https://mattsidor.github.io/soho-object-2026-12-15/assets/soho-timelapse-web.mp4</video:content_loc>
+      <video:publication_date>2026-12-17</video:publication_date>
+    </video:video>
+  </url>
+</urlset>
