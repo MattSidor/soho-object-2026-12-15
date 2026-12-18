@@ -10,7 +10,7 @@ Analysis and writing done with Claude (AI). Not peer reviewed. Corrections are w
 
 | Path | Contents |
 |---|---|
-| `index.html`, `assets/` | The report. Plain HTML and CSS, with no build step and no outside requests. |
+| `index.html`, `assets/` | The report. Plain HTML and CSS, with no build step. The only outside request is the cookie-free [GoatCounter](https://www.goatcounter.com/) visitor counter. |
 | `assets/soho-timelapse.mp4` | The full-quality original video, courtesy of SOHO (ESA & NASA) |
 | `assets/soho-timelapse-web.mp4` | The same clip, compressed to 1 MB and slowed, for the page |
 | `data/positions.csv` | Nine measured positions, in pixels |
