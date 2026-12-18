@@ -15,10 +15,18 @@ Analysis and writing done with Claude (AI). Not peer reviewed. Corrections are w
 | `assets/soho-timelapse.mp4` | The full-quality original video, courtesy of SOHO (ESA & NASA) |
 | `assets/soho-timelapse-web.mp4` | The same clip, compressed to 1 MB and slowed, for the page |
 | `data/positions-original-files.csv` | Nine positions and magnitudes measured in the original image files (the basis of the report's results) |
+| `data/positions-remeasured.csv` | A second, separate measurement of the same positions, used to check the errors |
+| `data/star-positions.csv` | 1,354 measured positions of 54 stars, used to check the lens calibration |
+| `data/streaks.csv`, `data/streak-blur.csv`, `data/streak-origins.csv` | The 25 streaks of the 20:06 frame: ends, bends, blur, and closest approach to the camera |
 | `data/positions.csv` | Nine positions measured in the video, from the earlier analysis |
 | `data/fit-results.json` | Output of `code/fit.py` (earlier video-based analysis) |
 | `data/horizons.csv` | JPL Horizons values as seen from SOHO, 15 December 2026, 21:00 UTC |
 | `code/fit_original_files.py` | The fit from the report's "Repeat the fit" section. Needs only NumPy and SciPy |
+| `code/force_models.py` | Compares the force models ("Other forces") and gives the departure window. Takes about four minutes |
+| `code/brightness.py` | Fits the fading and sizes a solid grain |
+| `code/streaks.py` | Directions, forces and origins of the streaks, from the tables in `data/` |
+| `code/remeasure.py`, `code/calibration.py`, `code/trace_streaks.py` | Make the measurement tables from the original image files. `code/lasco.py` reads those files |
+| `code/make_figures.py` | Draws Figures 3b, 5 and 7 |
 | `code/measure.py` | Measures the object in the video (earlier analysis) |
 | `code/fit.py` | Fits the path to the video positions and tests the alternatives (earlier analysis) |
 | `code/geometry.py` | Checks where the Moon, planets and other spacecraft were |
@@ -32,12 +40,17 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 python code/fit_original_files.py   # the report's main fit
+python code/force_models.py
+python code/brightness.py
+python code/streaks.py
 python code/geometry.py
 ```
 
+`remeasure.py`, `calibration.py` and `trace_streaks.py` also need the original LASCO C3 level-0.5 files, which are not in this repository. The report lists the files with their checksums and links to NASA's archive. Each script says at its top which folders it expects.
+
 The earlier video-based analysis runs with `python code/measure.py` (needs ffmpeg) and `python code/fit.py`. It is kept for reference and no longer matches the report's numbers.
 
-`fit_original_files.py` and `fit.py` use a fixed random seed, but its error ranges may differ in the last digit with other library versions.
+`fit_original_files.py` and `fit.py` use a fixed random seed, but their error ranges may differ in the last digit with other library versions.
 
 To skip `ffmpeg`, leave out `measure.py`. Its output is already in `data/positions.csv`.
 

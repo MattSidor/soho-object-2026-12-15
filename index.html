@@ -21,7 +21,7 @@
 <meta property="og:title" content="The bright object in SOHO’s view of the Sun, 15 December 2026">
 <meta property="og:description" content="A bright object curved away from the Sun in SOHO’s LASCO C3 images on 15 December 2026. Measurements point to debris from the spacecraft itself.">
 <meta property="article:published_time" content="2026-12-17T00:00:00Z">
-<meta property="article:modified_time" content="2026-12-17T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-18T00:00:00Z">
 <meta property="article:author" content="Matt Sidor">
 <meta property="article:section" content="Astronomy">
 <meta property="article:tag" content="SOHO">
@@ -48,7 +48,7 @@
       "mainEntityOfPage": "https://mattsidor.github.io/soho-object-2026-12-15/",
       "inLanguage": "en-US",
       "datePublished": "2026-12-17",
-      "dateModified": "2026-12-17",
+      "dateModified": "2026-12-18",
       "author": { "@type": "Person", "name": "Matt Sidor" },
       "publisher": { "@type": "Person", "name": "Matt Sidor" },
       "image": {
@@ -101,6 +101,8 @@
       "temporalCoverage": "2026-12-15T20:18Z/2026-12-15T22:06Z",
       "distribution": [
         { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://mattsidor.github.io/soho-object-2026-12-15/data/positions-original-files.csv" },
+        { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://mattsidor.github.io/soho-object-2026-12-15/data/positions-remeasured.csv" },
+        { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://mattsidor.github.io/soho-object-2026-12-15/data/streaks.csv" },
         { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://mattsidor.github.io/soho-object-2026-12-15/data/positions.csv" },
         { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://mattsidor.github.io/soho-object-2026-12-15/data/fit-results.json" },
         { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://mattsidor.github.io/soho-object-2026-12-15/data/horizons.csv" }
@@ -118,7 +120,7 @@
 <header class="field">
 <div class="intro">
 <h1>The bright object in SOHO’s view of the Sun, 15 December 2026</h1>
-<div class="lead"><p><strong>The object was most likely a small piece of debris from SOHO itself, which left the spacecraft just before 20:06 UTC and drifted away.</strong> A solid grain, a paint flake or a piece of insulation blanket would all fit. It was somewhere between about 7 and 170 meters from the camera when it first appeared, and nearly six times farther away when it left the picture.</p></div>
+<div class="lead"><p><strong>The object was most likely a small piece of debris from SOHO itself, which left the spacecraft between about 19:59 and 20:07 UTC and drifted away.</strong> A solid grain, a paint flake or a piece of insulation blanket would all fit. It was somewhere between about 7 and 170 meters from the camera when it first appeared, and nearly six times farther away when it left the picture.</p></div>
 <p class="by">Matt Sidor, <time datetime="2026-12-17">17 December 2026</time>. Analysis and writing done with Claude (AI). Not peer reviewed. Image: SOHO (ESA &amp; NASA).</p>
 </div>
 <img class="frame" src="assets/frame-2018.jpg" width="1024" height="1024" fetchpriority="high" alt="SOHO’s camera view at 20:18 UTC. The Sun is hidden behind a central disk, and a brilliant point with a horizontal streak sits to its lower right.">
@@ -128,12 +130,12 @@
 <p>Four findings from SOHO’s images point to this:</p>
 <ul>
 <li><strong>Timing.</strong> A shower of debris streaks crosses the image at 20:06 UTC. The object first appears in the next frame, at 20:18.</li>
-<li><strong>Origin.</strong> Its path, traced backwards, reaches SOHO at 20:05:53, give or take about 20 seconds.</li>
-<li><strong>Motion.</strong> It curves as a light flake would when pushed by sunlight. A large or distant object would need an implausibly large force to follow that curve.</li>
-<li><strong>Brightness.</strong> It fades 52-fold between its first and last sightings, in step with the distance that the path predicts.</li>
+<li><strong>Origin.</strong> Its path, traced backwards, reaches SOHO between about 19:59 and 20:07 UTC. The simplest fit gives 20:05:53. The wider range allows for a start behind the camera and for a weak extra force near SOHO.</li>
+<li><strong>Motion.</strong> It curves as light debris would when pushed by sunlight. A large or distant object would need an implausibly large force to follow that curve.</li>
+<li><strong>Brightness.</strong> It fades 52-fold between its first and last sightings. The distance that the path predicts explains 34-fold of that. The rest follows the angle from the Sun. This is a consistency check, not separate proof.</li>
 </ul>
-<p>One link is weaker. The debris streaks and the object moved in different directions, so timing is the only evidence that they left together.</p>
-<p>A search on 17 December 2026 found no official statement about this event. The conclusion rests on SOHO’s original image files, published positions of planets and spacecraft, and a very similar event in 2022. A separate <a href="https://github.com/JamesHussar/SOHO-C3-Transient-2026-12-15/releases/tag/v1.0">independent analysis</a> also favors nearby dust or small debris.</p>
+<p>One link is weaker. The debris streaks and the object moved in different directions, and the streaks do not show where their grains came from. Timing is the only evidence that they left together.</p>
+<p>A search on 17 December 2026 found no official statement about this event. The conclusion rests on SOHO’s original image files, published positions of planets and spacecraft, and a very similar event in 2022. A separate <a href="https://github.com/JamesHussar/SOHO-C3-Transient-2026-12-15/releases/tag/v1.0">independent analysis</a> of the same public images, also made with AI and described as preliminary, favors nearby dust or small debris. It does not establish that the object came from SOHO.</p>
 <h2 id="what-the-images-show">What the images show</h2>
 <p>SOHO is a NASA and European Space Agency observatory that has watched the Sun since 1995. It circles the L1 point, about 1.5 million km sunward of Earth and well beyond the Moon. The images come from its LASCO C3 camera, which blocks the Sun with a disk so the faint surroundings show up. The white circle marks the Sun’s true size. The view reaches about 8° from the Sun on each side. This report uses the public video and the original image files behind it.</p>
 <figure class="wide diagram" id="figure-1"><div class="for-wide"><svg viewBox='0 0 760 624' role='img' aria-label='SOHO circles a point 1.5 million km sunward of Earth, well beyond the Moon' font-size='13'><defs><marker id='orbit-arrow' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#8a8f99'/></marker><marker id='orbit-arrow-accent' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#0b5fd0'/></marker></defs><text x='24' y='28' font-size='15' font-weight='600' fill='#1a1a1a'>SOHO circles a point 1.5 million km sunward of Earth, well beyond the Moon</text><line x1='40' y1='96' x2='680' y2='96' stroke='#8a8f99' stroke-width='1.25'/><circle cx='40' cy='96' r='3.5' fill='#FFB000'/><rect x='670' y='88' width='16' height='16' rx='3' fill='#0b5fd0' fill-opacity='0.12' stroke='#0b5fd0' stroke-width='1.5'/><text x='32' y='78' font-weight='600' fill='#1a1a1a'>Sun</text><text x='330' y='86' text-anchor='middle' font-size='11.5' fill='#555b66'>147 million km on this date</text><text x='736' y='78' text-anchor='end' font-weight='600' fill='#1a1a1a'>SOHO, Moon and Earth</text><g stroke='#d4d8df' stroke-width='1.25'><line x1='670' y1='104' x2='24' y2='150'/><line x1='686' y1='104' x2='736' y2='150'/><rect x='24' y='150' width='712' height='456' rx='8' fill='none'/></g><text x='720' y='174' text-anchor='end' font-size='11.5' fill='#555b66'>The small box, enlarged about 65 times</text><polygon points='234.5,536.2 25,506.8 25,565.6' fill='#0b5fd0' fill-opacity='0.14'/><line x1='592' y1='380' x2='32' y2='380' stroke='#8a8f99' stroke-width='1' stroke-dasharray='4 4' marker-end='url(#orbit-arrow)'/><text x='36' y='370' font-size='11.5' fill='#555b66'>To the Sun</text><path d='M168.2 561.4L163.2 553.9L157.4 544.4L151.2 533.0L144.7 520.1L138.4 505.8L132.6 490.4L127.6 474.1L123.6 457.0L120.9 439.5L119.4 421.4L118.8 402.7L119.0 383.4L119.9 363.5L121.3 343.5L123.4 323.9L126.2 305.3L129.9 288.2L134.3 272.4L139.6 257.8L145.8 244.2L152.9 231.5L160.5 219.9L168.3 209.9L175.7 201.7L182.6 195.6L189.0 191.7L195.3 190.0L201.7 190.6L208.4 193.4L215.1 198.3L221.3 205.1L226.8 213.5L231.3 223.5L234.7 235.1L237.4 248.7L239.5 264.4L241.1 282.3L242.5 302.0L243.7 322.8L244.8 344.1L246.0 365.4L246.9 386.5L247.4 407.4L247.2 428.0L246.1 448.2L244.4 467.7L242.3 486.2L240.0 503.3L237.8 518.8L235.4 532.3L232.5 543.6L228.7 552.8L223.8 559.4L217.8 563.8L211.2 566.0L204.0 566.3L196.7 564.7L189.3 561.4L182.3 556.6L175.7 550.5' fill='none' stroke='#0b5fd0' stroke-width='1.75'/><path d='M241.1 282.3L242.5 302' fill='none' stroke='#0b5fd0' stroke-width='1.75' marker-end='url(#orbit-arrow-accent)'/><path d='M173.8 375L183.8 385M183.8 375L173.8 385' stroke='#1a1a1a' stroke-width='1.5'/><text x='178.8' y='366' text-anchor='middle' font-weight='600' fill='#1a1a1a'>L1 point</text><text x='367' y='372' text-anchor='middle' font-size='11.5' fill='#555b66'>L1 to Earth: 1.5 million km</text><text x='262' y='288' fill='#1a1a1a'>SOHO’s path around L1</text><text x='262' y='304' font-size='11.5' fill='#555b66'>July 2026 to January 2027</text><circle cx='234.5' cy='536.2' r='6.5' fill='#0b5fd0'/><text x='254' y='533' font-weight='600' fill='#1a1a1a'>SOHO, 15 December</text><text x='254' y='549' font-size='11.5' fill='#555b66'>1.39 million km from Earth</text><text x='36' y='590' font-size='11.5' fill='#555b66'>Shaded: what the camera sees</text><circle cx='600' cy='380' r='113.4' fill='none' stroke='#8a8f99' stroke-width='1.25'/><text x='600' y='256' text-anchor='middle' font-size='11.5' fill='#555b66'>Moon’s orbit</text><circle cx='600' cy='380' r='8' fill='#1a1a1a'/><text x='600' y='408' text-anchor='middle' font-weight='600' fill='#1a1a1a'>Earth</text><circle cx='569.5' cy='489.2' r='5' fill='#1a1a1a'/><text x='569.5' y='513' text-anchor='middle' font-weight='600' fill='#1a1a1a'>Moon</text><text x='569.5' y='529' text-anchor='middle' font-size='11.5' fill='#555b66'>397,000 km from Earth</text><text x='720' y='590' text-anchor='end' font-size='11.5' fill='#555b66'>Distances are to scale; the dots are enlarged</text></svg></div><div class="for-phone"><svg viewBox='0 0 380 372' role='img' aria-label='SOHO circles a point 1.5 million km sunward of Earth, well beyond the Moon' font-size='12.5'><defs><marker id='sm-a' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0L10 5L0 10z' fill='#8a8f99'/></marker><marker id='sm-b' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0L10 5L0 10z' fill='#0b5fd0'/></marker></defs><text x='1' y='14' text-anchor='start' font-weight='650' fill='#1a1a1a'>Sun</text><text x='379' y='14' text-anchor='end' font-weight='650' fill='#1a1a1a'>SOHO, Moon and Earth</text><line x1='6' y1='30' x2='340' y2='30' stroke='#8a8f99'/><text x='170' y='48' text-anchor='middle' fill='#555b66'>147 million km</text><circle cx='6' cy='30' r='3.5' fill='#FFB000'/><rect x='334' y='24' width='12' height='12' rx='3' fill='#dbe7fa' stroke='#0b5fd0' stroke-width='1.5'/><g stroke='#d4d8df' fill='none'><path d='M334 36L1 72M346 36L379 72'/><rect x='1' y='72' width='378' height='299' rx='6'/></g><text x='368' y='92' text-anchor='end' fill='#555b66'>Enlarged about 33 times</text><polygon points='117.3,280.1 2,263.9 2,296.3' fill='#0b5fd0' fill-opacity='.14'/><line x1='295' y1='202' x2='6' y2='202' stroke='#8a8f99' stroke-dasharray='4 4' marker-end='url(#sm-a)'/><text x='8' y='194' text-anchor='start' fill='#555b66'>To Sun</text><path d='M84.1 292.7L81.6 288.9L78.7 284.2L75.6 278.5L72.3 272.1L69.2 264.9L66.3 257.2L63.8 249.1L61.8 240.5L60.5 231.8L59.7 222.7L59.4 213.3L59.5 203.7L60.0 193.8L60.6 183.8L61.7 173.9L63.1 164.7L65.0 156.1L67.2 148.2L69.8 140.9L72.9 134.1L76.5 127.8L80.2 122.0L84.2 117.0L87.8 112.8L91.3 109.8L94.5 107.8L97.7 107.0L100.8 107.3L104.2 108.7L107.5 111.2L110.7 114.5L113.4 118.8L115.7 123.8L117.3 129.6L118.7 136.3L119.8 144.2L120.5 153.2L121.2 163.0L121.8 173.4L122.4 184.1L123.0 194.7L123.5 205.2L123.7 215.7L123.6 226.0L123.0 236.1L122.2 245.8L121.2 255.1L120.0 263.6L118.9 271.4L117.7 278.1L116.2 283.8L114.3 288.4L111.9 291.7L108.9 293.9L105.6 295.0L102.0 295.1L98.3 294.4L94.7 292.7L91.2 290.3L87.8 287.2' fill='none' stroke='#0b5fd0' stroke-width='1.75'/><path d='M120.6 153.2L121.3 163' stroke='#0b5fd0' stroke-width='1.75' marker-end='url(#sm-b)'/><path d='M85.4 198L93.4 206M93.4 198L85.4 206' stroke='#1a1a1a' stroke-width='1.5'/><text x='89.4' y='190' text-anchor='middle' font-weight='650' fill='#1a1a1a'>L1</text><text x='184' y='194' text-anchor='middle' fill='#555b66'>1.5 million km</text><text x='130' y='150' text-anchor='start' fill='#1a1a1a'>SOHO’s path</text><circle cx='117.3' cy='280.1' r='5.5' fill='#0b5fd0'/><text x='130' y='284' text-anchor='start' font-weight='650' fill='#1a1a1a'>SOHO, 15 Dec</text><circle cx='300' cy='202' r='56.7' fill='none' stroke='#8a8f99'/><circle cx='300' cy='202' r='6' fill='#1a1a1a'/><text x='300' y='223' text-anchor='middle' font-weight='650' fill='#1a1a1a'>Earth</text><circle cx='284.8' cy='256.6' r='4' fill='#1a1a1a'/><text x='284.8' y='276' text-anchor='middle' font-weight='650' fill='#1a1a1a'>Moon</text><text x='10' y='338' text-anchor='start' fill='#555b66'>Shaded: what the camera sees</text><text x='10' y='357' text-anchor='start' fill='#555b66'>Distances are to scale; the dots are enlarged</text></svg></div><figcaption><b>Figure 1.</b> SOHO, the Moon and Earth on 15 December 2026, seen from above the Sun's north pole. One loop around L1 takes about six months. The camera faces the Sun, so Earth and the Moon are behind it. Positions from JPL Horizons.</figcaption></figure>
@@ -172,32 +174,32 @@
 <p>Over the next two hours the point climbs, turns sharply to the right and fades. It is last seen at 22:06, close to the right edge, and is gone by 22:18.</p>
 <figure class="wide " id="figure-2"><a href="assets/figure-2-debris.png"><img src="assets/figure-2-debris.png" width="1600" height="606" alt="Three SOHO frames side by side. 19:54 is quiet, 20:06 is crossed by streaks, and at 20:18 a bright point appears at lower right, marked with an arrow." loading="lazy"></a><figcaption><b>Figure 2.</b> Three consecutive frames on 15 December 2026 (UTC). The streaks come first, then the bright object. Images: SOHO (ESA &amp; NASA); arrow added.</figcaption></figure>
 <h2 id="why-it-is-most-likely-a-piece-of-debris-from-soho">Why it is most likely a piece of debris from SOHO</h2>
-<p>A single simple story fits the object’s path and its brightness: a small fragment leaves SOHO, drifts toward the Sun, and is slowly pushed back by sunlight. Each part can be tested.</p>
-<figure class="wide " id="figure-3"><a href="assets/figure-3-track.png"><img src="assets/figure-3-track.png" width="1568" height="720" alt="Left: the object’s nine positions with a fitted curve that climbs, turns right and leaves the image. Right: distance from SOHO over time, rising from zero at 20:05:53 and leveling off near 22:27." loading="lazy"></a><figcaption><b>Figure 3.</b> (a) The nine sightings overlaid on one image, with the best-fitting path in orange. On the axis labeled “Degrees above the Sun”, negative means below the Sun. (b) Distance from SOHO along that path, as multiples of the distance at 20:18. The timing and shape come from the images. The meters on the right assume 1 m² of area per kilogram, and the true scale could be several times smaller or larger. Images: SOHO (ESA &amp; NASA); path and labels added.</figcaption></figure>
+<p>A single simple story closely fits the object’s path and agrees with its brightness: a small fragment leaves SOHO, drifts toward the Sun, and is slowly pushed back by sunlight. Each part can be tested.</p>
+<figure class="wide " id="figure-3"><a href="assets/figure-3-track.png"><img src="assets/figure-3-track.png" width="1568" height="720" alt="Left: the object’s nine positions with a fitted curve that climbs, turns right and leaves the image. Right: distance from SOHO over time, rising from zero at 20:05:53 and leveling off near 22:27. A gray band marks the possible departure times, 19:59 to 20:07." loading="lazy"></a><figcaption><b>Figure 3.</b> (a) The nine sightings overlaid on one image, with the best-fitting path in orange. On the axis labeled “Degrees above the Sun”, negative means below the Sun. (b) Distance from SOHO along that path, as multiples of the distance at 20:18. The gray band marks when the object could have left, 19:59 to 20:07. The timing and shape come from the images. The meters on the right assume 1 m² of area per kilogram, and the true scale could be several times smaller or larger. Images: SOHO (ESA &amp; NASA); path and labels added.</figcaption></figure>
 <h3 id="its-path-leads-back-to-the-spacecraft">Its path leads back to the spacecraft</h3>
-<p>The test assumes only that something is coasting in front of the camera while a steady push acts on it, directed away from the Sun. The best-fitting path of that kind matches all nine sightings to about a sixth of a pixel. Traced backwards, it crosses the camera’s position at 20:05:53. The 95% range is 20:05:35 to 20:06:11.</p>
+<p>The test assumes only that something is coasting in front of the camera while a steady push acts on it, directed away from the Sun. The best-fitting path of that kind matches all nine sightings to about a sixth of a pixel. Traced backwards, it crosses the camera’s position at 20:05:53. Measurement errors alone allow 20:05:38 to 20:06:08.</p>
 <p>The result no longer leans on the first sightings. Leaving out one or two of them moves the time by about half a minute or less.</p>
-<p>Two things could make the true start a little earlier. A piece that came from a part of SOHO behind the camera would need an extra one to five minutes, depending on the true scale. A weak extra force close to the spacecraft could add one or two more.</p>
-<p>The shutter opened on the debris shower at 20:06:26, about half a minute after the fitted departure. The calculation was never told about the shower, so the timing is consistent with it.</p>
+<p>Two other uncertainties are larger. A piece that came from a part of SOHO behind the camera left earlier, by up to about five minutes. A weak extra force close to the spacecraft could make the time up to two minutes earlier or half a minute later. Taken together, the object left between about 19:59 and 20:07.</p>
+<p>The shutter was open on the debris shower from 20:06:26 to 20:06:43, inside that window. The fit used no information about the shower, and its time agrees with it.</p>
 <p>On the fitted path, the object was about 34° off-axis when that exposure began and entered the field near 20:10. This explains why it is absent from the shower frame.</p>
 <h3 id="sunlight-pressure-fits-the-curve">Sunlight pressure fits the curve</h3>
-<p>Sunlight exerts a tiny pressure. It hardly affects a spacecraft weighing nearly two metric tons, but it can visibly slow a small flake or grain. Without any push, the best fit misses by about 18 pixels, some 100 times worse. When the push was allowed to point in any direction, the best fit chose one within 0.3° of directly away from the Sun.</p>
-<p>The push was also steady, changing by no more than a few percent an hour. Forces centered on SOHO, such as electric attraction or repulsion, were tested and cannot draw this curve. Sunlight is not the only possibility, though. A steady jet of gas from the piece itself would draw the same path.</p>
-<p>The sharp turn does not mean the flake swerved. At first it is mostly receding, so it appears to slide toward the point it is heading for. As sunlight slows its retreat, its steady sideways drift takes over and carries it to the right.</p>
+<p>Sunlight exerts a tiny pressure. It hardly affects a spacecraft weighing nearly two metric tons, but it can visibly slow a small piece of debris. Without any push, the best fit misses by about 18 pixels, some 100 times worse. When the push was allowed to point in any direction, the best fit chose one within 0.3° of directly away from the Sun.</p>
+<p>A steady push is a close approximation, not a complete description. Its misfit is more than twice the measurement error. Letting the push follow the Sun as the Sun drifts across the stars does not change that. A push that weakens by 3% an hour does fit within the errors, and so does one that points 0.2° to one side. The images cannot tell which is right. Forces centered on SOHO, such as electric attraction or repulsion, were tested and cannot draw this curve on their own. Sunlight is not the only possibility, though. A steady jet of gas from the piece itself would draw the same path.</p>
+<p>The sharp turn does not mean the object swerved. At first it is mostly receding, so it appears to slide toward the point it is heading for. As sunlight slows its retreat, its steady sideways drift takes over and carries it to the right.</p>
 <figure class="" id="figure-4"><a href="assets/figure-4-top-view.png"><img src="assets/figure-4-top-view.png" width="1216" height="1010" alt="The fitted path seen from above: a smooth arc that leaves the camera, heads toward the Sun, slows and drifts right. Gray lines join the camera to each sighting." loading="lazy"></a><figcaption><b>Figure 4.</b> The same path seen from above. Gray lines are the camera’s lines of sight to the nine sightings. They first swing left a little, then right, which draws the sharp turn in the image. Sideways distances are stretched about five times for clarity.</figcaption></figure>
 <h3 id="the-fading-matches">The fading matches</h3>
 <p>The original files keep the light that spilled out of the bright core, so the brightness can be measured. The object fades from magnitude −2.6 at 20:18 to +1.7 at 22:06, a factor of 52.</p>
-<p>The fitted path puts it about 5.8 times farther away by then. Distance alone would dim it 34 times. The rest fits the way small particles scatter sunlight: they look brightest when seen almost in line with the Sun, and the object was moving away from that line.</p>
-<p>The path was fitted from positions alone, so the fading is an independent check. The measured brightness falls with distance as it should, within the errors.</p>
-<figure class="" id="figure-5"><a href="assets/figure-5-brightness.png"><img src="assets/figure-5-brightness.png" width="1333" height="921" alt="Magnitude against time. Nine points fade from minus 2.6 to plus 1.7 and follow the curve that combines distance and angle from the Sun." loading="lazy"></a><figcaption><b>Figure 5.</b> Brightness measured in the original files. The dashed curve dims with the fitted distance alone. The solid curve adds a fall with angle from the Sun. Each point is good to about 0.1 magnitude.</figcaption></figure>
-<p>The object is between SOHO and the Sun, so the camera sees its unlit side (phase angle about 172 to 175°). Its brightness therefore comes from forward scattering, translucence or glint.</p>
+<p>The fitted path puts it about 5.8 times farther away by then. Distance alone would dim it 34 times, and it fits the measurements badly, with misses of up to half a magnitude. The rest follows the angle from the Sun. The camera sees the object’s unlit side, so its light is scattered forward. Small particles that do this look brightest when seen almost in line with the Sun, and the object was moving away from that line.</p>
+<p>The path was fitted from positions alone, but the strength of the angle effect was fitted to the same nine brightness values. The fading is therefore a consistency check, not independent proof. With the angle included, the light falls with distance almost, but not exactly, as it should.</p>
+<figure class="" id="figure-5"><a href="assets/figure-5-brightness.png"><img src="assets/figure-5-brightness.png" width="1333" height="1050" alt="Magnitude against time. Nine points fade from minus 2.6 to plus 1.7. A curve for distance alone misses them by up to half a magnitude. A curve for distance and angle from the Sun passes through them." loading="lazy"></a><figcaption><b>Figure 5.</b> Brightness measured in the original files. The dashed curve dims with the fitted distance alone. The solid curve adds a fall with angle from the Sun. The lower panel shows what each law leaves over: squares for distance alone, circles for distance and angle. The points scatter by about 0.03 magnitude.</figcaption></figure>
 <h3 id="its-exit-was-predictable">Its exit was predictable</h3>
 <p>The same path places the object just beyond the right edge of the image at 22:18, the first frame in which it is missing. It did not vanish; it drifted out of view.</p>
+<p>On the fitted path, the object never re-enters the camera’s view. Mercury should enter the view from the right around 18 December UTC, but it is unrelated.</p>
 <h3 id="the-link-to-the-debris-shower">The link to the debris shower</h3>
 <p>The shower and the object belong together in time. One fixed rule was used to search 918 frames, and only the 20:06 frame shows a shower. The chance of one falling within a frame of an unrelated event is about 0.3%, and below 2% once the small sample is allowed for. The shower was noticed because of the object, so this is a guide rather than proof.</p>
-<p>Their directions do not match. The streaks run mostly sideways, toward a point about 65° from the Sun. The object left almost straight toward the Sun, within about 4° of it. Pieces from one impact can fly apart, so a common cause is still possible.</p>
-<figure class="" id="figure-6"><a href="assets/figure-6-streaks.png"><img src="assets/figure-6-streaks.png" width="978" height="1020" alt="The dimmed 20:06 frame with 25 traced streaks, most running from upper left to lower right. Two at upper left are marked as bending the wrong way for sunlight. A cross right of the Sun marks the object’s heading." loading="lazy"></a><figcaption><b>Figure 6.</b> Streaks traced in the original 20:06 file, drawn over the video frame. A few faint ones were placed by eye. Orange streaks bend the wrong way for sunlight and dashed blue ones the right way. The cross marks the direction in which the object left. Image: SOHO (ESA &amp; NASA); lines and labels added.</figcaption></figure>
-<p>Some streaks also bend within a single 17.6-second exposure, and two bend the wrong way for sunlight. Something else, such as electric charge or gas, must act on small grains within meters of SOHO. The object’s own path shows no clear sign of such a force.</p>
+<p>Their directions do not match. The streaks run mostly sideways. If they share one direction, it lies about 63° from the Sun, but anything from 35 to 89° is possible, and one direction fits them poorly. A streak also does not show which way along it the grain moved. The object left almost straight toward the Sun, within about 4° of it. Pieces from one impact can fly apart, so a common cause is still possible.</p>
+<figure class="" id="figure-6"><a href="assets/figure-6-streaks.png"><img src="assets/figure-6-streaks.png" width="978" height="1020" alt="The dimmed 20:06 frame with 25 traced streaks, most running from upper left to lower right. Two at upper left are marked as bending the wrong way for sunlight. A cross right of the Sun marks the object’s heading." loading="lazy"></a><figcaption><b>Figure 6.</b> Streaks traced in the original 20:06 file, drawn over the video frame. A few faint ones were placed by eye. Orange streaks bend the wrong way for sunlight and dashed blue ones the right way. A streak does not show which way along it the grain moved. The cross marks the direction in which the object left. Image: SOHO (ESA &amp; NASA); lines and labels added.</figcaption></figure>
+<p>Some streaks also bend within a single 17.6-second exposure, and two bend the wrong way for sunlight. Their grains were pushed much harder than the object: at least twice as hard, and possibly hundreds of times. They were probably far lighter for their area or more highly charged. Something other than sunlight, such as electric charge or gas, must act on such grains within meters of SOHO. The object’s own path shows no clear sign of such a force.</p>
 <h2 id="why-it-is-not-something-else">Why it is not something else</h2>
 <p>The curve is the strongest argument. The farther away an object is, the harder it must be pushed to trace the same curve on the image in the same two hours.</p>
 <div class="scroll" tabindex="0" role="group" aria-label="Table"><table>
@@ -210,9 +212,9 @@
 </thead>
 <tbody>
 <tr>
-<td>A flake 38 m away</td>
+<td>Debris 38 m away</td>
 <td class="n">0.000006</td>
-<td>Sunlight on a light flake supplies this</td>
+<td>Sunlight on light debris supplies this</td>
 </tr>
 <tr>
 <td>A satellite 76 km away</td>
@@ -286,24 +288,23 @@
 <p>The two events differ in one way. NRL put the 2022 speck “probably within a dozen feet or so” of SOHO. At that distance the 2026 object would have looked badly out of focus at 20:18, and it did not.</p>
 <p>The 2022 speck was also seen by SOHO’s second camera, C2. The 2026 object was not, although C2 easily records stars far fainter than it. That is as expected, because its path stayed outside C2’s narrower view.</p>
 <p>Debris like this is familiar. SOHO’s insulation <a href="https://soho.nascom.nasa.gov/pickoftheweek/old/17sep2003/index.html">has grown brittle in the sunlight</a>, and pieces have been seen flaking off since at least 2003. NASA’s STEREO mission, which has similar cameras, <a href="https://stereo-ssc.nascom.nasa.gov/artifacts/artifacts_debris.shtml">blames tiny meteoroid impacts</a> that chip the insulation blankets.</p>
-<p>The 2022 team explained the curve by electric charge on the speck. Tested on the 2026 object, forces centered on SOHO or at right angles to the Sun’s direction do not fit. Sunlight pressure does. So would recoil from an icy or propellant particle, if it pushed steadily away from the Sun.</p>
+<p>The 2022 team explained the curve by electric charge on the speck. Tested on the 2026 object, forces centered on SOHO or at right angles to the Sun’s direction do not fit. Sunlight pressure fits closely. So would recoil from an icy or propellant particle, if it pushed steadily away from the Sun.</p>
 <h2 id="what-remains-uncertain">What remains uncertain</h2>
 <ul>
 <li><strong>True distance and size.</strong> The images fix the shape and timing of the path, not its scale. They are sharp enough to put the object at least about 7 m away at 20:18. If it left from within 5 m of the camera’s line of sight, it was no more than about 170 m away.</li>
-<li><strong>What it is made of.</strong> If sunlight supplied the push, a single film layer of insulation is ruled out, because it is too light for its area. A solid grain about 2 mm across, a paint flake or a thicker piece of insulation blanket all fit (Figure 7).</li>
-<li><strong>What pushed it.</strong> The push was steady and pointed away from the Sun. Sunlight does this, but so could a steady recoil.</li>
+<li><strong>What it is made of.</strong> If sunlight supplied the push, a single film layer of insulation is ruled out, because it is too light for its area. A solid grain about 2 to 3 mm across, a paint flake or a thicker piece of insulation blanket all fit (Figure 7).</li>
+<li><strong>What pushed it.</strong> The push was nearly steady and pointed within about 0.3° of directly away from the Sun. The small departure from a perfectly steady push is not explained. Sunlight does this, but so could a steady recoil.</li>
 <li><strong>What knocked it loose.</strong> A tiny meteoroid is the usual explanation. Nothing in the images shows the impact itself. The Geminid meteors peaked about 30 hours earlier, but they reach SOHO from behind, at the end opposite the camera.</li>
 <li><strong>Whether a thruster fired.</strong> SOHO’s public event log stops in December 2025. The camera closes its door for thruster firings, and on 15 December its images ran without an unusual break. Star positions show no jolt at 20:06.</li>
-<li><strong>Whether it left with the shower.</strong> The timing fits and the directions do not.</li>
+<li><strong>Whether it left with the shower.</strong> The timing fits and the directions do not. The streak grains were also pushed harder than the object. They can have come from SOHO, but the streaks do not prove it.</li>
 <li><strong>Why it is bright.</strong> The camera sees the object’s unlit side (phase angle about 172 to 175°). Its brightness must come from forward scattering, translucence or glint.</li>
 <li><strong>Data quality.</strong> The measurements use quick-look files. The final archive versions may differ slightly.</li>
 </ul>
-<figure class="wide " id="figure-7"><a href="assets/figure-7-materials.png"><img src="assets/figure-7-materials.png" width="1405" height="874" alt="Area per mass against distance at 20:18. The line that sunlight requires meets the film band only beyond the 170 meter limit, and meets blanket, paint and solid-grain values inside the allowed range." loading="lazy"></a><figcaption><b>Figure 7.</b> What the object could be, if sunlight supplied the push. The orange line shows the area per mass needed at each distance. Gray zones are ruled out by the sharp images (left) and by the 5 m starting limit (right). The diamond is a solid grain that matches both the push and the brightness.</figcaption></figure>
-<p>On the fitted path, the object never re-enters the camera’s view. Mercury should enter the view from the right around 18 December UTC, but it is unrelated.</p>
+<figure class="wide " id="figure-7"><a href="assets/figure-7-materials.png"><img src="assets/figure-7-materials.png" width="1405" height="874" alt="Area per mass against distance at 20:18. The line that sunlight requires meets the film band only beyond the 170 meter limit, and meets blanket, paint and solid-grain values inside the allowed range." loading="lazy"></a><figcaption><b>Figure 7.</b> What the object could be, if sunlight supplied the push. The orange line shows the area per mass needed at each distance. Gray zones are ruled out by the sharp images (left) and by the 5 m starting limit (right). The thick black bar is a solid grain that matches both the push and the brightness. The thin line shows how far that moves if the width is wrong by a factor of three.</figcaption></figure>
 </article>
 <div class="tech"><section class="prose" aria-label="Technical notes">
 <h2 id="technical-notes-for-checking-the-work">Technical notes for checking the work</h2>
-<p>This section gives the inputs, steps and results behind each claim, so that others can repeat them. A range is a 95% range. A value after ± is one standard deviation.</p>
+<p>This section gives the inputs, steps and results behind each claim, so that others can repeat them. A range is a 95% range. A value after ± is one standard deviation. The <a href="https://github.com/MattSidor/soho-object-2026-12-15/tree/main/data">measurement tables</a> and the <a href="https://github.com/MattSidor/soho-object-2026-12-15/tree/main/code">analysis scripts</a> are in the report’s GitHub repository.</p>
 <h3 id="image-files">Image files</h3>
 <p>The measurements use LASCO level-0.5 files from NASA’s near-real-time archive, for <a href="https://umbra.nascom.nasa.gov/pub/lasco/lastimage/level_05/261215/c3/">C3</a> and <a href="https://umbra.nascom.nasa.gov/pub/lasco/lastimage/level_05/261215/c2/">C2</a>. Times and exposure lengths come from the file headers. The checksum is the first 16 characters of each file’s SHA-256 code, to confirm that a reader has the same file.</p>
 <div class="scroll" tabindex="0" role="group" aria-label="Table"><table>
@@ -473,8 +474,8 @@
 </tbody>
 </table></div>
 <ul>
-<li><strong>Positions.</strong> The core fills the detector’s pixels, at 10,200 to 10,900 counts, and spills along rows. Centers were therefore fitted to unsaturated pixels only. The star Antares, recorded on 3 December at similar brightness, served as the model of a point. Assumed errors are 0.15 px in x and 0.10 px in y.</li>
-<li><strong>Brightness.</strong> All counts were summed, spilled ones included. This repeats to 1% on Antares. The zero point comes from 43 stars in the same frames, with 0.07 magnitude scatter. Each value is good to about 0.1 magnitude.</li>
+<li><strong>Positions.</strong> The core fills the detector’s pixels, at 10,200 to 10,900 counts, and spills along rows. Centers were therefore fitted to unsaturated pixels only. The star Antares, recorded on 3 December at similar brightness, served as the model of a point. The errors are 0.06 px in x and 0.04 px in y. They were estimated from the data, as the scatter around the two best-fitting models under “Other forces”. A second, separate measurement of the same files differs from this one by as much as these errors predict.</li>
+<li><strong>Brightness.</strong> All counts were summed, spilled ones included. This repeats to 1% on Antares. The zero point comes from 43 stars in the same frames, with 0.07 magnitude scatter. The common zero point is good to about 0.1 magnitude. Relative to each other, the values are good to 0.03 magnitude, judged by their scatter around the best law under “Brightness check”.</li>
 </ul>
 <div class="eq"><math display="block"><mi>m</mi><mo>=</mo><mn>11.04</mn><mo>+</mo><mn>0.53</mn><mrow><mo>[</mo><mrow><mo>(</mo><mi>B</mi><mo>−</mo><mi>V</mi><mo>)</mo></mrow><mo>−</mo><mn>0.6</mn><mo>]</mo></mrow><mo>−</mo><mn>2.5</mn><msub><mi>log</mi><mn>10</mn></msub><mfrac><mi>C</mi><mrow><mn>17.6</mn><mspace width="0.2em"/><mi mathvariant="normal">s</mi></mrow></mfrac></math></div>
 <p>C is the total count, scaled to a 17.6 s exposure. The object’s color B − V was not measured and is assumed to be that of sunlight, 0.65.</p>
@@ -493,7 +494,7 @@
 <tr>
 <td>x₀ (Z₀)</td>
 <td class="n">0.0920</td>
-<td class="n">0.0916 to 0.0927</td>
+<td class="n">0.0915 to 0.0926</td>
 </tr>
 <tr>
 <td>y₀ (Z₀)</td>
@@ -503,22 +504,22 @@
 <tr>
 <td>v<sub>x</sub> (Z₀ per hour)</td>
 <td class="n">0.368</td>
-<td class="n">0.359 to 0.378</td>
+<td class="n">0.359 to 0.376</td>
 </tr>
 <tr>
 <td>v<sub>y</sub> (Z₀ per hour)</td>
 <td class="n">−0.0336</td>
-<td class="n">−0.0344 to −0.0328</td>
+<td class="n">−0.0342 to −0.0330</td>
 </tr>
 <tr>
 <td>v<sub>z</sub> (Z₀ per hour)</td>
 <td class="n">4.59</td>
-<td class="n">4.48 to 4.71</td>
+<td class="n">4.49 to 4.70</td>
 </tr>
 <tr>
 <td>a, away from the Sun (Z₀ per hour²)</td>
 <td class="n">2.14</td>
-<td class="n">2.09 to 2.19</td>
+<td class="n">2.10 to 2.19</td>
 </tr>
 </tbody>
 </table></div>
@@ -541,16 +542,24 @@
 <td>20:05.88, or 20:05:53</td>
 </tr>
 <tr>
-<td>95% range</td>
-<td>20:05.6 to 20:06.2</td>
+<td>95% range, measurement only</td>
+<td>20:05.6 to 20:06.1</td>
+</tr>
+<tr>
+<td>Push that follows the Sun instead</td>
+<td>0.17 px, Z = 0 at 20:05.92</td>
 </tr>
 <tr>
 <td>Same, without the first sighting</td>
-<td>20:05.8</td>
+<td>20:05.8 (20:04.7 to 20:06.8)</td>
 </tr>
 <tr>
 <td>Same, without the first two</td>
-<td>20:05.3 (20:02.9 to 20:08.0)</td>
+<td>20:05.4 (20:03.3 to 20:07.5)</td>
+</tr>
+<tr>
+<td>Departure window, all uncertainties</td>
+<td>about 19:59 to 20:07</td>
 </tr>
 <tr>
 <td>Sideways offset when Z = 0</td>
@@ -570,8 +579,8 @@
 </tr>
 </tbody>
 </table></div>
-<p>The 95% ranges cover the pixel errors above and a 1 px error in the Sun’s center on each axis. They do not cover a start behind the camera or an extra force near SOHO.</p>
-<p>Each correction brought the misfit down without adding a parameter:</p>
+<p>The 95% ranges cover the pixel errors above and a 1 px error in the Sun’s center on each axis. They do not cover a start behind the camera or an extra force near SOHO, which the departure window adds. A start 3 m behind the camera is earlier by 5.1 minutes at Z₀ = 7 m, 2.7 at 13 m, 0.9 at 38 m, 0.5 at 79 m and 0.2 at 170 m. An extra 1/r² force near SOHO, pushing or pulling, gives times from 20:04.0 to 20:06.4. The largest of each together give 19:59 to 20:07.</p>
+<p>Each correction brought the misfit down without adding a parameter to the path. The lens distortion and drift terms were fitted separately, to stars:</p>
 <div class="scroll" tabindex="0" role="group" aria-label="Table"><table>
 <thead>
 <tr>
@@ -604,7 +613,7 @@
 </tbody>
 </table></div>
 <h3 id="repeat-the-fit">Repeat the fit</h3>
-<p>This Python script needs only NumPy and SciPy. It reproduces the misfit, the departure time and its range from the table above.</p>
+<p>This Python script needs only NumPy and SciPy. It reproduces the misfit, the departure time, the parameters and their measurement ranges from the tables above.</p>
 <pre><code>import numpy as np
 from scipy.optimize import least_squares
 
@@ -623,37 +632,54 @@ utc = h + m/60 + s/3600
 t = utc - utc[0]                          # hours after the first sighting
 
 PX = 57.034 / 206264.8                    # radians per pixel at the center
+ERR = np.array([0.06, 0.04])              # position errors in x and y (px)
+DRIFT = -7.365e-4 + 1.6e-6j               # Sun's drift against the stars, per hour
 def sky(x, y, cx=504.8, cy=532.5):        # pixels -&gt; X/Z + i Y/Z
     w = (x - cx) - 1j*(y - cy)
     lens = 1 - (0.01253 + 0.00035j) * abs(w/400)**2
-    return PX*w*lens + (-7.365e-4 + 1.6e-6j)*t      # last term: Sun's drift
-def path(p):
+    return PX*w*lens + DRIFT*t
+def path(p, follow=0):                    # follow=1: the push turns with the Sun
     x0, y0, vx, vy, vz, a = p
-    return (x0 + vx*t + 1j*(y0 + vy*t)) / (1 + vz*t - a*t**2/2)
-def fit(S):
-    miss = lambda p: (path(p) - S).view(float) / PX
+    side = x0 + vx*t + 1j*(y0 + vy*t) - follow*a*DRIFT*t**3/6
+    return side / (1 + vz*t - a*t**2/2)
+def fit(S, follow=0, err=np.ones(2)):
+    miss = lambda p: ((path(p, follow) - S).view(float).reshape(-1, 2) / PX / err).ravel()
     p = least_squares(miss, [.09, -.03, .37, -.03, 4.6, 2.1], x_scale="jac").x
     return p, utc[0] + (p[4] - np.sqrt(p[4]**2 + 2*p[5])) / p[5]
+def report(name, p, t0, follow=0):
+    d = (path(p, follow) - S).view(float).reshape(-1, 2) / PX
+    print("%-18s misfit %.3f px, chi-squared %.1f, Z = 0 at 20:%05.2f" % (
+        name, np.sqrt((d**2).sum()/9), ((d/ERR)**2).sum(), (t0 - 20)*60))
 
 S = sky(x, y)
 p, t0 = fit(S)
 print("x0 y0 vx vy vz a =", p.round(4))
-print("misfit %.2f px" % np.sqrt((abs(path(p) - S)**2).mean() / PX**2))
-print("Z = 0 at 20:%05.2f" % ((t0 - 20)*60))
+report("steady push", p, t0)
+report("same, weighted", *fit(S, err=ERR))
+report("push follows Sun", *fit(S, 1), 1)
 
 rng = np.random.default_rng(1)            # pixel noise and Sun-center error
-runs = [fit(sky(x + rng.normal(0, .15, 9), y + rng.normal(0, .10, 9),
-                504.8 + rng.normal(), 532.5 + rng.normal()))[1]
+runs = [fit(sky(x + rng.normal(0, ERR[0], 9), y + rng.normal(0, ERR[1], 9),
+                504.8 + rng.normal(), 532.5 + rng.normal()))
         for _ in range(2000)]
-lo, hi = (np.percentile(runs, [2.5, 97.5]) - 20)*60
-print("95%% range 20:%05.2f to 20:%05.2f" % (lo, hi))</code></pre>
+lo, hi = (np.percentile([r[1] for r in runs], [2.5, 97.5]) - 20)*60
+print("95%% range 20:%05.2f to 20:%05.2f" % (lo, hi))
+for name, v in zip("x0 y0 vx vy vz a".split(), np.array([r[0] for r in runs]).T):
+    print("%-2s %.4f to %.4f" % (name, *np.percentile(v, [2.5, 97.5])))</code></pre>
 <p>Its output is:</p>
 <pre><code>x0 y0 vx vy vz a = [ 0.092  -0.0317  0.3676 -0.0336  4.5917  2.1412]
-misfit 0.17 px
-Z = 0 at 20:05.88
-95% range 20:05.59 to 20:06.17</code></pre>
+steady push        misfit 0.169 px, chi-squared 87.2, Z = 0 at 20:05.88
+same, weighted     misfit 0.172 px, chi-squared 81.7, Z = 0 at 20:05.82
+push follows Sun   misfit 0.174 px, chi-squared 89.9, Z = 0 at 20:05.92
+95% range 20:05.63 to 20:06.14
+x0 0.0915 to 0.0926
+y0 -0.0322 to -0.0312
+vx 0.3592 to 0.3763
+vy -0.0342 to -0.0330
+vz 4.4949 to 4.6955
+a  2.0992 to 2.1864</code></pre>
 <h3 id="other-forces">Other forces</h3>
-<p>Every model was fitted to the same nine positions, with errors of 0.15 px in x and 0.10 px in y. The Bayesian information criterion (BIC) adds a penalty for each extra parameter, and lower is better.</p>
+<p>Every model was fitted to the same nine positions, weighted by errors of 0.06 px in x and 0.04 px in y. The errors come from the scatter around the decaying and any-direction models, so the good χ² of those two is built in. The script above weights x and y equally, so it gives 87.2 for the steady push instead of 81.7. The Bayesian information criterion (BIC) adds a penalty for each extra parameter, and lower is better.</p>
 <div class="scroll" tabindex="0" role="group" aria-label="Table"><table>
 <thead>
 <tr>
@@ -669,77 +695,93 @@ Z = 0 at 20:05.88
 <td>Steady push away from the Sun</td>
 <td class="n">6</td>
 <td class="n">0.17</td>
-<td class="n">13.1</td>
-<td class="n">30.4</td>
+<td class="n">81.7</td>
+<td class="n">99.0</td>
+</tr>
+<tr>
+<td>Steady push, following the Sun</td>
+<td class="n">6</td>
+<td class="n">0.18</td>
+<td class="n">83.9</td>
+<td class="n">101.2</td>
 </tr>
 <tr>
 <td>Same push, decaying with time</td>
 <td class="n">7</td>
 <td class="n">0.07</td>
-<td class="n">1.9</td>
-<td class="n">22.2</td>
+<td class="n">12.2</td>
+<td class="n">32.4</td>
 </tr>
 <tr>
 <td>Steady push, any direction</td>
 <td class="n">8</td>
 <td class="n">0.06</td>
-<td class="n">1.4</td>
-<td class="n">24.5</td>
+<td class="n">8.7</td>
+<td class="n">31.8</td>
+</tr>
+<tr>
+<td>Steady push, any direction, following the Sun</td>
+<td class="n">8</td>
+<td class="n">0.06</td>
+<td class="n">10.2</td>
+<td class="n">33.3</td>
 </tr>
 <tr>
 <td>Steady push plus 1/r² repulsion from SOHO</td>
 <td class="n">7</td>
 <td class="n">0.11</td>
-<td class="n">7.3</td>
-<td class="n">27.5</td>
+<td class="n">45.4</td>
+<td class="n">65.6</td>
 </tr>
 <tr>
 <td>SOHO-centered force, center free within 3 m, Z₀ = 7 m</td>
 <td class="n">9</td>
 <td class="n">1.4 to 1.7</td>
-<td class="n">903 to 1,509</td>
-<td class="n">929 to 1,535</td>
+<td class="n">5,640 to 9,430</td>
+<td class="n">5,670 to 9,460</td>
 </tr>
 <tr>
 <td>Same, Z₀ = 35 m</td>
 <td class="n">9</td>
 <td class="n">1.6 to 2.0</td>
-<td class="n">1,269 to 2,078</td>
-<td class="n">1,295 to 2,104</td>
+<td class="n">7,930 to 12,990</td>
+<td class="n">7,950 to 13,010</td>
 </tr>
 <tr>
 <td>Steady push at right angles to the Sun’s direction</td>
 <td class="n">7</td>
 <td class="n">3.9</td>
-<td class="n">7,179</td>
-<td class="n">7,200</td>
+<td class="n">44,900</td>
+<td class="n">44,900</td>
 </tr>
 <tr>
 <td>SOHO-centered force, centered on the camera</td>
 <td class="n">6</td>
 <td class="n">17.5</td>
-<td class="n">239,700</td>
-<td class="n">239,800</td>
+<td class="n">1,498,000</td>
+<td class="n">1,498,000</td>
 </tr>
 <tr>
 <td>No force</td>
 <td class="n">5</td>
 <td class="n">17.6</td>
-<td class="n">240,100</td>
-<td class="n">240,100</td>
+<td class="n">1,500,000</td>
+<td class="n">1,500,000</td>
 </tr>
 </tbody>
 </table></div>
 <ul>
-<li><strong>Direction.</strong> The free push points 0.2° from directly away from the Sun, and under 0.3° in 95% of trials.</li>
-<li><strong>SOHO-centered forces.</strong> Attraction and repulsion falling as 1/r, 1/r² and 1/r³ were tried. A force centered exactly on the camera cannot bend a track on the sky at all. Even at a scale of 3.7 m, the best of them misses by 1.2 px.</li>
-<li><strong>Change with time.</strong> The best decay time is 33 hours, a change of −3 ± 1% an hour. A 1 px shift of the Sun’s center absorbs most of this, so the gain over a steady push is not secure.</li>
-<li><strong>Extra repulsion.</strong> The best value at 20:18 is 0.54 ± 0.22 times the steady push. If real, the closest approach to the camera moves to about 20:04.4.</li>
+<li><strong>Is a steady push enough?</strong> No. It is a close approximation. Its χ² is 82 for 12 degrees of freedom, and 84 if the push follows the Sun. It stays above 80 with every version of the star calibration that was tried. One extra parameter for a decay, or two for the direction, bring χ² within the errors.</li>
+<li><strong>Direction.</strong> The free push points 0.17° from directly away from the Sun (0.11 to 0.24°). If it follows the Sun, the offset is 0.19° (0.13 to 0.26°).</li>
+<li><strong>SOHO-centered forces.</strong> Attraction and repulsion falling as 1/r, 1/r² and 1/r³ were tried. A force centered exactly on the camera cannot bend a track on the sky at all. Even at a scale of 3.7 m, the best of them misses by 1.2 px. The table gives attraction, because repulsion alone fits far worse.</li>
+<li><strong>Change with time.</strong> The best decay time is 33 hours, a change of −3.0 ± 0.4% an hour. A wrong Sun center does not explain this, because it would have to be off by about 11 px. The gain over a steady push is therefore real, but a decay and a small offset in direction explain it equally well.</li>
+<li><strong>Extra repulsion.</strong> The best value at 20:18 is 0.54 ± 0.09 times the steady push. It improves the fit less than a decay or an offset does. With an offset as well, the value is 0.85 ± 0.44, which is not secure. If real, the closest approach to the camera moves to about 20:04.4.</li>
 </ul>
 <h3 id="brightness-check">Brightness check</h3>
 <p>A power law was fitted to the nine brightness values C, using the fitted distance Z and the angle θ from the Sun:</p>
-<div class="eq"><math display="block"><mi>C</mi><mo>∝</mo><msup><mi>Z</mi><mrow><mo>−</mo><mn>1.88</mn><mo>±</mo><mn>0.08</mn></mrow></msup><msup><mi>θ</mi><mrow><mo>−</mo><mn>2.0</mn><mo>±</mo><mn>0.4</mn></mrow></msup></math></div>
-<p>The errors assume 0.1 magnitude per point. The inverse-square law predicts −2 for the distance. The points scatter about this law by 0.03 magnitude at most.</p>
+<div class="eq"><math display="block"><mi>C</mi><mo>∝</mo><msup><mi>Z</mi><mrow><mo>−</mo><mn>1.88</mn><mo>±</mo><mn>0.03</mn></mrow></msup><msup><mi>θ</mi><mrow><mo>−</mo><mn>2.06</mn><mo>±</mo><mn>0.11</mn></mrow></msup></math></div>
+<p>The errors assume 0.03 magnitude per point and include the uncertainty of the path. This law gives χ² = 3.4 for 6 degrees of freedom. The two exponents are correlated (−0.72), because distance and angle grow together for most of the track.</p>
+<p>Distance alone does not fit. With an inverse-square law χ² is 532 for 8 degrees of freedom, and with any power of distance it is 374 for 7. Holding the inverse square fixed and fitting only the angle gives θ to the power −1.66 ± 0.07, with χ² = 30 for 7. The distance exponent therefore differs a little from the −2 expected. The −3 that pure diffraction predicts for the angle gives χ² = 354 for 8.</p>
 <h3 id="setting-the-scale">Setting the scale</h3>
 <p>Images alone cannot separate a small, near object from a large, distant one. Radiation pressure can, because it fixes the acceleration for a given area-to-mass ratio A/m:</p>
 <div class="eq"><math display="block"><mi>a</mi><mo>=</mo><msub><mi>C</mi><mi>R</mi></msub><mi>P</mi><mfrac><mi>A</mi><mi>m</mi></mfrac></math><math display="block"><mi>P</mi><mo>=</mo><mfrac><mrow><mn>1361</mn><mspace width="0.2em"/><mi mathvariant="normal">W</mi><mspace width="0.2em"/><msup><mi mathvariant="normal">m</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup></mrow><mrow><mi>c</mi><msup><mrow><mo>(</mo><mn>0.974</mn><mo>)</mo></mrow><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>4.78</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mspace width="0.2em"/><mi mathvariant="normal">N</mi><mspace width="0.2em"/><msup><mi mathvariant="normal">m</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup></math><math display="block"><msub><mi>C</mi><mi>R</mi></msub><mo>≈</mo><mn>1.3</mn><mspace width="0.4em"/><mtext>(assumed)</mtext></math></div>
@@ -799,14 +841,14 @@ Z = 0 at 20:05.88
 </tbody>
 </table></div>
 <p><strong>Upper limit.</strong> The path crosses the camera’s plane 0.0293 Z₀ to the side. If the object left from within 5 m of the camera’s axis, Z₀ is under about 170 m. The 5 m is an assumption about SOHO’s size, not a measurement.</p>
-<p><strong>Lower limit.</strong> C3 looks through a <a href="https://lasco-www.nrl.navy.mil/index.php?p=content/handbook/hndbk_6">9.6 mm aperture</a>. If it is focused at infinity, a near point spreads into a disc:</p>
+<p><strong>Lower limit.</strong> C3 looks through a <a href="https://lasco-www.nrl.navy.mil/index.php?p=content/handbook/hndbk_6">9.6 mm aperture</a>. If it is focused at infinity, a near point spreads into a disk:</p>
 <div class="eq"><math display="block"><mtext>disk width</mtext><mo>=</mo><mfrac><mrow><mn>9.6</mn><mspace width="0.2em"/><mi mathvariant="normal">mm</mi></mrow><mrow><mi>Z</mi><mo>×</mo><mn>2.765</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>4</mn></mrow></msup></mrow></mfrac><mspace width="0.2em"/><mtext>px</mtext><mo>=</mo><mfrac><mrow><mn>34.7</mn><mspace width="0.2em"/><mi mathvariant="normal">m</mi></mrow><mi>Z</mi></mfrac><mspace width="0.2em"/><mtext>px</mtext></math></div>
-<p>Discs of different widths were added to the Antares image and compared with the object’s unsaturated pixels. A width was rejected when χ², scaled to the best fit, rose by at least 8.</p>
+<p>Disks of different widths were added to the Antares image and compared with the object’s unsaturated pixels. A width was rejected when χ², scaled to the best fit, rose by at least 8.</p>
 <div class="scroll" tabindex="0" role="group" aria-label="Table"><table>
 <thead>
 <tr>
 <th>Frame</th>
-<th class="n">Disc allowed (px)</th>
+<th class="n">Disk allowed (px)</th>
 <th class="n">Distance then (m)</th>
 <th class="n">Z₀ (m)</th>
 </tr>
@@ -838,7 +880,7 @@ Z = 0 at 20:05.88
 </tr>
 </tbody>
 </table></div>
-<p>At a dozen feet, 3.7 m, the disc would be 9 px wide at 20:18. The 20:18 frame fits best with a 3 px disc, which hints at a distance near 12 m. The 20:30 frame does not shrink as it should, so this is not used as a measurement.</p>
+<p>At a dozen feet, 3.7 m, the disk would be 9 px wide at 20:18. The 20:18 frame fits best with a 3 px disk, which hints at a distance near 12 m. The 20:30 frame does not shrink as it should, so this is not used as a measurement.</p>
 <p><strong>C2.</strong> The C2 and C3 apertures sit in one box <a href="https://lasco-www.nrl.navy.mil/index.php?p=content%2Fhandbook%2Fhndbk_7">34 cm across</a>. The object would need to be within about 6.5 m for that spacing to shift it into C2’s view. None of the 13 full-size C2 frames from 20:00 to 22:24 shows it. Theta Ophiuchi, at magnitude 3.27, is plain in all of them.</p>
 <h3 id="size-and-material">Size and material</h3>
 <div class="scroll" tabindex="0" role="group" aria-label="Table"><table>
@@ -852,7 +894,7 @@ Z = 0 at 20:05.88
 </thead>
 <tbody>
 <tr>
-<td><a href="https://www.sheldahl.com/wp-content/uploads/2023/07/RedBook.pdf">Alumini</a><a href="https://www.sheldahl.com/wp-content/uploads/2023/07/RedBook.pdf">z</a><a href="https://www.sheldahl.com/wp-content/uploads/2023/07/RedBook.pdf">ed Kapton film</a>, 0.3 mil</td>
+<td><a href="https://www.sheldahl.com/wp-content/uploads/2023/07/RedBook.pdf">Aluminized Kapton film</a>, 0.3 mil</td>
 <td class="n">91</td>
 <td class="n">3,400</td>
 <td>No</td>
@@ -894,15 +936,15 @@ Z = 0 at 20:05.88
 <td>Yes</td>
 </tr>
 <tr>
-<td>Solid grain, 1.5 to 3.7 mm</td>
-<td class="n">0.24 to 0.47</td>
-<td class="n">11 to 17</td>
+<td>Solid grain, 1.8 to 2.7 mm</td>
+<td class="n">0.31 to 0.39</td>
+<td class="n">12 to 15</td>
 <td>Yes</td>
 </tr>
 </tbody>
 </table></div>
 <p>Film values are the inverse of the supplier’s listed weights, seen flat-on. A tumbling film averages half of that, which still needs more than 260 m at 2 mil.</p>
-<p>At 20:18 the object sent the camera 2.1 × 10⁻¹⁰ as much light as the Sun does directly, taking the <a href="https://arxiv.org/pdf/2303.17625">Sun’s magnitude as −26.76</a> at 1 au. For an opaque disc of width d that only diffracts light, averaged over the fringes:</p>
+<p>At 20:18 the object sent the camera 2.1 × 10⁻¹⁰ as much light as the Sun does directly, taking the <a href="https://arxiv.org/pdf/2303.17625">Sun’s magnitude as −26.76</a> at 1 au. For an opaque disk of width d that only diffracts light, averaged over the fringes:</p>
 <div class="eq"><math display="block"><mfrac><mi>F</mi><msub><mi>F</mi><mi>☉</mi></msub></mfrac><mo>≈</mo><mfrac><mrow><mi>d</mi><mi>λ</mi></mrow><mrow><mn>4</mn><msup><mi>π</mi><mn>2</mn></msup><msup><mi>θ</mi><mn>3</mn></msup><msup><mi>Z</mi><mn>2</mn></msup></mrow></mfrac><mo>,</mo><mspace width="1em"/><mi>λ</mi><mo>=</mo><mn>0.6</mn><mspace width="0.2em"/><mtext>μm</mtext><mo>,</mo><mspace width="1em"/><mi>θ</mi><mo>=</mo><mn>5.56°</mn></math></div>
 <div class="scroll" tabindex="0" role="group" aria-label="Table"><table>
 <thead>
@@ -940,53 +982,76 @@ Z = 0 at 20:05.88
 </tr>
 </tbody>
 </table></div>
-<p>A solid opaque ball of density 1,400 to 2,700 kg/m³ has A/m = 3/(2ρd). It matches both the push and the brightness at 11 to 17 m, with d from 1.5 to 3.7 mm. Pure diffraction predicts a fall with angle to the power −3, steeper than the measured −2. The widths are therefore good only to a factor of a few.</p>
+<p>A solid opaque ball of density 1,400 to 2,700 kg/m³ has A/m = 3/(2ρd). With C<sub>R</sub> = 1.3, as in the other rows, it matches both the push and the brightness at 12 to 15 m, with d from 1.8 to 2.7 mm. Pure diffraction predicts a fall with angle to the power −3. The measured −2.06 ± 0.11 is not compatible with that, and the width that diffraction implies grows 1.6 times between the first and last sightings. The widths are therefore good only to a factor of a few. If they are wrong by a factor of three either way, the grain is 1.2 to 3.9 mm across, at 8 to 21 m.</p>
 <h3 id="the-debris-shower">The debris shower</h3>
-<p><strong>Directions.</strong> Each streak was traced in file 33898441 and corrected for lens distortion. The 17 straightest lines meet about 65° from the Sun, allowing 3° of scatter each (χ² = 113 for 15 degrees of freedom). Making them meet at the object’s heading raises χ² to about 5,000.</p>
-<p><strong>The lower-right streak is not the object.</strong> It runs from pixel (885, 697) to (943, 837), where the fitted path also passes. The object was 34 to 25° off axis during that exposure. It moves only 17 px in 17.6 s when it crosses that area, while the streak is 146 px long. Adding the streak to the fit gives χ² above 16,000.</p>
-<p><strong>Bends.</strong> A push away from the Sun can only bend a track outwards in the image.</p>
+<p><strong>Directions.</strong> Each streak was traced in file 33898441 and corrected for lens distortion. Grains that fly in one direction draw lines that meet at that direction. The 19 streaks without a clear bend meet best 63° from the Sun (35 to 89°). The fit is poor. Allowing 3° of scatter each, χ² is 183 for 17 degrees of freedom, so the real scatter is about 10°. All 25 streaks give 47° (25 to 86°), with χ² = 575 for 23. Leaving out the two worst of the 19 gives 52° (28 to 86°). Making the lines meet at the object’s heading raises χ² to about 5,900 for the 19 and 7,200 for all 25. A streak does not show which way along it the grain moved, so the grains could also have flown the opposite way.</p>
+<p><strong>The lower-right streak is not the object.</strong> It runs from pixel (885, 697) to (943, 837), where the fitted path also passes. The object was 34 to 25° off axis during that exposure. It moves only 17 px in 17.6 s when it crosses that area, while the streak is 146 px long. Adding the streak to the fit gives χ² above 45,000, even with errors of 1 px for its ends.</p>
+<p><strong>Bends.</strong> A push away from the Sun can only bend a track outwards in the image. A bend b during the exposure time T needs an angular acceleration of 8b/T². The blur of a streak gives the least distance of its grain, and so the least sideways acceleration.</p>
 <div class="scroll" tabindex="0" role="group" aria-label="Table"><table>
 <thead>
 <tr>
 <th>Streak (px)</th>
 <th class="n">Bend at midpoint (px)</th>
+<th class="n">Angular acceleration (rad/s²)</th>
+<th class="n">Range (m)</th>
+<th class="n">Sideways acceleration (m/s²)</th>
 <th>Direction</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>(192, 86) to (338, 412)</td>
-<td class="n">11.6 ± 0.2</td>
+<td class="n">11.7 ± 0.2</td>
+<td class="n">8.4 × 10⁻⁵</td>
+<td class="n">5 to 9</td>
+<td class="n">4 to 8 × 10⁻⁴</td>
 <td>Wrong for sunlight</td>
 </tr>
 <tr>
 <td>(328, 142) to (308, 432)</td>
-<td class="n">3.8 ± 0.3</td>
+<td class="n">3.8 ± 0.1</td>
+<td class="n">2.7 × 10⁻⁵</td>
+<td class="n">over 6</td>
+<td class="n">over 1.6 × 10⁻⁴</td>
 <td>Wrong for sunlight</td>
 </tr>
 <tr>
 <td>(849, 338) to (705, 543)</td>
 <td class="n">7.3 ± 0.4</td>
+<td class="n">5.2 × 10⁻⁵</td>
+<td class="n">over 13</td>
+<td class="n">over 6.7 × 10⁻⁴</td>
 <td>Right for sunlight</td>
 </tr>
 <tr>
 <td>(885, 697) to (943, 837)</td>
-<td class="n">1.2 ± 0.1</td>
+<td class="n">1.19 ± 0.04</td>
+<td class="n">8.5 × 10⁻⁶</td>
+<td class="n">over 23</td>
+<td class="n">over 2.0 × 10⁻⁴</td>
 <td>Right for sunlight</td>
 </tr>
 <tr>
 <td>(162, 495) to (196, 568)</td>
-<td class="n">1.2 ± 0.2</td>
+<td class="n">1.0 ± 0.2</td>
+<td class="n">7.0 × 10⁻⁶</td>
+<td class="n">over 25</td>
+<td class="n">over 1.7 × 10⁻⁴</td>
 <td>Right for sunlight</td>
 </tr>
 <tr>
 <td>(348, 344) to (392, 404)</td>
-<td class="n">0.6 ± 0.1</td>
+<td class="n">0.53 ± 0.05</td>
+<td class="n">3.8 × 10⁻⁶</td>
+<td class="n">over 14</td>
+<td class="n">over 5 × 10⁻⁵</td>
 <td>Sideways</td>
 </tr>
 </tbody>
 </table></div>
-<p>The widest streaks are blurred by 3 to 7 px. By the disc formula above, those grains were at least 5 to 13 m from the camera.</p>
+<p><strong>Forces.</strong> The push on the object was 1.2 × 10⁻⁶ to 2.8 × 10⁻⁵ m/s², for Z₀ of 7 to 170 m. The grains in the table needed at least 2 to 24 times the largest of these. If sunlight alone made the three bends that point the right way, their A/m would have to be about 250 m²/kg or more, well above the thinnest film listed. These grains were therefore lighter for their area than the object, or more highly charged, and other forces acted on them. A streak that enters at the edge of the field lasts less than the full exposure, so its acceleration would be larger still.</p>
+<p>The widest streaks are blurred by 3 to 7 px. By the disk formula above, those grains were at least 5 to 13 m from the camera.</p>
+<p><strong>Origins.</strong> If all the grains flew along the shared direction, their lines would pass the camera at 0.83 to 0.95 of their range. That is 4 to 12 m for ranges of 5 to 13 m. At 35° from the Sun the share falls to 0.48. But a shared direction is not established, and a single streak on its own allows as little as 0.003 to 0.09 of its range. The longest streak can be measured directly. Its blur grows from 3.8 to 6.8 px, so its grain was 9.1 m away at one end and 5.1 m at the other. Its line passes 1.1 m from the camera (0.9 to 1.4 m), or 0.15 of its range, well within the 5 m assumed for SOHO. The grains can therefore have come from SOHO, but the streaks do not prove it.</p>
 <p><strong>How rare showers are.</strong> A streak is a connected track at least 20 px long and six times longer than wide, after subtracting the median of up to eight neighboring frames. Tracks within 8° of horizontal are ignored, because bleeding looks the same. A shower is four or more streaks within 15° of a common direction.</p>
 <div class="scroll" tabindex="0" role="group" aria-label="Table"><table>
 <thead>
@@ -1023,12 +1088,12 @@ Z = 0 at 20:05.88
 </ul>
 <h3 id="assumptions-and-limits">Assumptions and limits</h3>
 <ul>
-<li>The object’s average A/m and reflectivity are treated as constant. A slowly tumbling flake would depart from this slightly.</li>
+<li>The object’s average A/m and reflectivity are treated as constant. A slowly tumbling piece would depart from this slightly.</li>
 <li>SOHO’s own acceleration from sunlight, its gravity, and tidal effects are ignored. All are far smaller than the fitted push at these distances.</li>
 <li>The area-to-mass limits hold only if sunlight supplies the push. Recoil would remove them, but not the limits on distance.</li>
 <li>The camera’s focus setting was not found. The lower distance limit assumes it is focused at infinity.</li>
 <li>The 76 km figure for a satellite assumes a 20 m² diffuse surface reflecting 30% of sunlight, fully lit, at the measured magnitude of −2.6. Seen from its unlit side, it would have to be closer still.</li>
-<li>The image files are quick-look versions, measured in place and not archived with this report. The checksums above identify them.</li>
+<li>The image files are quick-look versions, which are not copied here. The checksums above identify them. The measurement tables and the scripts are linked at the start of these notes.</li>
 </ul>
 <h3 id="sources">Sources</h3>
 <p><strong>Images and data</strong></p>
@@ -1068,6 +1133,9 @@ Z = 0 at 20:05.88
 <ul>
 <li><a href="data/positions-original-files.csv">Positions and magnitudes from the original image files</a>, the basis of the results above, and <a href="data/horizons.csv">JPL Horizons values</a></li>
 <li>Earlier video-based measurements: <a href="data/positions.csv">positions</a> and <a href="data/fit-results.json">fit results</a></li>
+<li>Measurement tables: <a href="data/positions-remeasured.csv">a second measurement of the positions</a>, <a href="data/star-positions.csv">star positions</a>, <a href="data/streaks.csv">the 25 streaks</a>, <a href="data/streak-blur.csv">their blur</a> and <a href="data/streak-origins.csv">their closest approach to the camera</a></li>
+<li>Scripts that use the original image files: <a href="code/remeasure.py">remeasure.py</a>, <a href="code/calibration.py">calibration.py</a> and <a href="code/trace_streaks.py">trace_streaks.py</a>, with <a href="code/lasco.py">lasco.py</a> to read the files</li>
+<li>Scripts that use only the tables: <a href="code/force_models.py">force_models.py</a> for “Other forces”, <a href="code/brightness.py">brightness.py</a> for “Brightness check” and the solid grain, <a href="code/streaks.py">streaks.py</a> for “The debris shower”, and <a href="code/make_figures.py">make_figures.py</a> for Figures 3b, 5 and 7</li>
 <li><a href="code/fit_original_files.py">fit_original_files.py</a> is the script in “Repeat the fit”. <a href="code/geometry.py">geometry.py</a> checks where the Moon and planets were. The earlier video-based analysis is in <a href="code/measure.py">measure.py</a> and <a href="code/fit.py">fit.py</a>.</li>
 </ul>
 <h3 id="reuse">Reuse</h3>

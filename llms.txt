@@ -1,13 +1,13 @@
 # The bright object in SOHO's view of the Sun, 15 December 2026
 
-> A bright point appeared beside the Sun in images from SOHO's LASCO C3 camera on 15 December 2026, curved away over about two hours and faded. This report concludes it was most likely a small piece of debris from SOHO itself (a solid grain, a paint flake or insulation blanket would all fit), which left the spacecraft just before 20:06 UTC and was pushed back by sunlight. Author: Matt Sidor, 17 December 2026. Analysis and writing done with Claude (AI). Not peer reviewed. Text, diagrams, data and code: CC BY 4.0. SOHO images and video are courtesy of SOHO (ESA & NASA) and are not covered by that license.
+> A bright point appeared beside the Sun in images from SOHO's LASCO C3 camera on 15 December 2026, curved away over about two hours and faded. This report concludes it was most likely a small piece of debris from SOHO itself (a solid grain, a paint flake or insulation blanket would all fit), which left the spacecraft between about 19:59 and 20:07 UTC and was pushed back by sunlight. Author: Matt Sidor, 17 December 2026. Analysis and writing done with Claude (AI). Not peer reviewed. Text, diagrams, data and code: CC BY 4.0. SOHO images and video are courtesy of SOHO (ESA & NASA) and are not covered by that license.
 
 Key findings:
 
 - Timing: a shower of debris streaks crosses the image at 20:06 UTC; the object first appears in the next frame, at 20:18 UTC, and is gone by 22:18 UTC.
-- Origin: the best-fitting path, traced backwards, reaches SOHO at 20:05:53 UTC (95% range 20:05:35 to 20:06:11). The fit was not told about the debris shower. The debris streaks and the object moved in different directions, so timing is the only evidence that they left together.
-- Motion: the curve matches a small fragment pushed by sunlight pressure (push within 0.3 degrees of directly away from the Sun). A steady gas jet would also fit. No distant object, comet, planet or known spacecraft fits.
-- Brightness: it fades 52-fold (magnitude -2.6 to +1.7) in step with the fitted distance.
+- Origin: the best-fitting path, traced backwards, reaches SOHO at 20:05:53 UTC. Measurement errors alone allow 20:05:38 to 20:06:08. With a possible start behind the camera and a weak extra force near SOHO, the window is about 19:59 to 20:07 UTC. The fit used no information about the debris shower, and its time agrees with it. The debris streaks and the object moved in different directions, and the streaks do not show where their grains came from. Timing is the only evidence that they left together.
+- Motion: the curve closely matches a small fragment pushed by sunlight pressure (push within 0.3 degrees of directly away from the Sun). A perfectly steady push is a close approximation, not a complete description. A steady gas jet would also fit. No distant object, comet, planet or known spacecraft fits.
+- Brightness: it fades 52-fold (magnitude -2.6 to +1.7). The fitted distance explains 34-fold of that, and the rest follows the angle from the Sun. This is a consistency check, not independent proof.
 - Scale: between about 7 and 170 meters from the camera at 20:18, and nearly six times farther at the end. A single film layer of insulation is ruled out if sunlight supplies the push.
 - Precedent: a near twin on 20 December 2022, traced by the US Naval Research Laboratory to a speck of dust near the spacecraft.
 - Limits: measurements use quick-look files from NASA's near-real-time archive, not the final archive versions. No official statement about the event was found as of 17 December 2026.
@@ -21,10 +21,12 @@ Key findings:
 ## Data and code
 
 - [positions-original-files.csv](https://mattsidor.github.io/soho-object-2026-12-15/data/positions-original-files.csv): nine pixel positions and magnitudes measured in the original image files, 20:18 to 22:06 UTC
+- [positions-remeasured.csv](https://mattsidor.github.io/soho-object-2026-12-15/data/positions-remeasured.csv): a second measurement of the same positions
+- [streaks.csv](https://mattsidor.github.io/soho-object-2026-12-15/data/streaks.csv): the 25 streaks traced in the 20:06 UTC frame
 - [positions.csv](https://mattsidor.github.io/soho-object-2026-12-15/data/positions.csv): the earlier video-based positions
 - [fit-results.json](https://mattsidor.github.io/soho-object-2026-12-15/data/fit-results.json): output of the path fit
 - [horizons.csv](https://mattsidor.github.io/soho-object-2026-12-15/data/horizons.csv): JPL Horizons values as seen from SOHO, 21:00 UTC
-- [Source repository](https://github.com/MattSidor/soho-object-2026-12-15): fit_original_files.py reproduces the main fit; geometry.py, measure.py and fit.py are from the earlier video-based analysis
+- [Source repository](https://github.com/MattSidor/soho-object-2026-12-15): fit_original_files.py reproduces the main fit; force_models.py, brightness.py and streaks.py reproduce the other results; geometry.py, measure.py and fit.py are from the earlier video-based analysis
 
 ## Media
 
