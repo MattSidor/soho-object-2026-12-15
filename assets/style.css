@@ -83,3 +83,6 @@ th:last-child, td:last-child { padding-right: 0; }
   .tech { background: none; }
   figure, tr { break-inside: avoid; }
 }
+
+pre { margin: 0 0 1.5rem; padding: 1rem 1.25rem; overflow-x: auto; background: #fff; border: 1px solid var(--rule); border-radius: 4px; font: 0.8125rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; tab-size: 4; }
+pre code { font: inherit; }
