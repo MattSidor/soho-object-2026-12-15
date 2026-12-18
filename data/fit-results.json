@@ -1,0 +1,78 @@
+{
+  "best_fit": {
+    "x0": 0.0914,
+    "vx": 0.3594,
+    "y0": -0.0321,
+    "vy": -0.0335,
+    "vz": 4.5297,
+    "a": 2.199
+  },
+  "rms_px": {
+    "with_push": 0.56,
+    "no_push": 17.72,
+    "sideways_only": 4.06,
+    "any_direction": 0.37
+  },
+  "push_vs_antisunward_deg": {
+    "best": 0.2,
+    "95th_percentile_1px_noise": 1.07
+  },
+  "departure_time_utc": {
+    "best": "20:05.4",
+    "95pct_0.7px_noise": [
+      "20:04.6",
+      "20:06.1"
+    ],
+    "95pct_1.5px_noise": [
+      "20:03.9",
+      "20:06.9"
+    ],
+    "95pct_half_minute_timing": [
+      "20:04.1",
+      "20:06.5"
+    ],
+    "without_first_1": "20:03.5",
+    "without_first_2": "20:01.1",
+    "scale_55_arcsec": "20:05.4",
+    "scale_57_arcsec": "20:05.4"
+  },
+  "sideways_offset_at_departure_Z0": 0.03,
+  "farthest": {
+    "distance_Z0": 5.67,
+    "time_utc": "22:21.6"
+  },
+  "predicted_22:18_px": [
+    1029.0,
+    595.0
+  ],
+  "distance_ratio_22:06_to_20:18": 5.59,
+  "scale": [
+    {
+      "Z0_m": 10,
+      "acceleration_m_s2": 1.7e-06,
+      "area_to_mass_m2_kg": 0.3,
+      "departure_speed_m_s": 0.01,
+      "farthest_m": 57
+    },
+    {
+      "Z0_m": 35,
+      "acceleration_m_s2": 5.9e-06,
+      "area_to_mass_m2_kg": 1.0,
+      "departure_speed_m_s": 0.05,
+      "farthest_m": 198
+    },
+    {
+      "Z0_m": 170,
+      "acceleration_m_s2": 2.9e-05,
+      "area_to_mass_m2_kg": 4.8,
+      "departure_speed_m_s": 0.24,
+      "farthest_m": 963
+    }
+  ],
+  "push_needed_m_s2": {
+    "35 m": 5.9e-06,
+    "40 km": 0.0068,
+    "ACE, 475,000 km": 81.0,
+    "Sun, 1 au": 25000.0
+  }
+}
