@@ -2,6 +2,15 @@
 
 Changes to the analysis and to this repository, newest first. The git history has every detail.
 
+## 18 December 2026: opening reordered
+
+No change to the analysis, numbers or figures.
+
+- The opening paragraph no longer gives the place on SOHO where the debris may have started. That rests mostly on one streak, so the report now first mentions it just after the four findings, marked as tentative.
+- The opening paragraph now says that the path curves as light debris would when pushed by sunlight.
+- `llms.txt` follows the same order: the place on SOHO comes after the firmer findings.
+- The report now links to this changelog, under the byline and in "Data and code".
+
 ## 18 December 2026: where the debris started
 
 - Added `source_location.py`. It tests whether the streaks and the object started from one place. The earlier text read the streaks only as grains flying in one shared direction. The blur of the longest streak rules that out for its grain.

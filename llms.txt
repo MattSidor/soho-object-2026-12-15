@@ -6,11 +6,11 @@ Key findings:
 
 - Timing: a shower of debris streaks crosses the image at 20:06 UTC; the object first appears in the next frame, at 20:18 UTC, and is gone by 22:18 UTC.
 - Origin: the best-fitting path, traced backwards, reaches SOHO at 20:05:49 UTC. Measurement errors alone allow 20:05:34 to 20:06:05. With a possible start behind the camera and a weak extra force near SOHO, the window is about 19:59 to 20:07 UTC. The fit used no information about the debris shower, and its time agrees with it.
-- Place on SOHO: the longest streak, traced back with its blur, starts about 1.1 m from the camera, in a direction within 10 degrees of where the object's path starts. Measured in ESA's drawing of SOHO and in NASA's 3D model, this falls on the front of the instrument UVCS, at the Sun-facing end. The edge of the sunshield and EIT are also in range. It is a lead, not a finding: it rests mostly on one streak and on a layout taken from a drawing and a simplified model. The size, speed and angle of any impactor are not known.
 - Motion: the curve closely matches a small fragment pushed by sunlight pressure (push within 0.3 degrees of directly away from the Sun). A perfectly steady push is a close approximation, not a complete description. A steady gas jet would also fit. No distant object, comet, planet or known spacecraft fits.
 - Brightness: it fades 52-fold (magnitude -2.6 to +1.7). The fitted distance explains 33-fold of that, and the rest follows the angle from the Sun. This is a consistency check, not independent proof.
-- Scale: between about 7 and 170 meters from the camera at 20:18, and nearly six times farther at the end. If it shared a starting place with the longest streak, about 25 to 60 meters, which favors a paint flake or blanket piece over a solid grain. A single film layer of insulation is ruled out if sunlight supplies the push.
+- Scale: between about 7 and 170 meters from the camera at 20:18, and nearly six times farther at the end. A single film layer of insulation is ruled out if sunlight supplies the push.
 - Precedent: a near twin on 20 December 2022, traced by the US Naval Research Laboratory to a speck of dust near the spacecraft.
+- Place on SOHO (tentative): this is a lead, not a finding. It rests mostly on one streak and on a layout taken from a drawing and a simplified model. The longest streak, traced back with its blur, starts about 1.1 m from the camera, in a direction within 10 degrees of where the object's path starts. Measured in ESA's drawing of SOHO and in NASA's 3D model, this falls on the front of the instrument UVCS, at the Sun-facing end. The edge of the sunshield and EIT are also in range. The size, speed and angle of any impactor are not known. If the object shared that starting place, it was about 25 to 60 meters from the camera at 20:18, which favors a paint flake or blanket piece over a solid grain.
 - Limits: measurements use quick-look files from NASA's near-real-time archive, not the final archive versions. No official statement about the event was found as of 17 December 2026.
 
 ## Report
@@ -29,6 +29,7 @@ Key findings:
 - [horizons.csv](https://mattsidor.github.io/soho-object-2026-12-15/data/horizons.csv): JPL Horizons values as seen from SOHO, 21:00 UTC
 - [Source repository](https://github.com/MattSidor/soho-object-2026-12-15): the single source for the report. Holds the original LASCO files and source video (data/raw), the measurement tables, all scripts, their saved outputs, and steps to reproduce them
 - [From the report to the code](https://github.com/MattSidor/soho-object-2026-12-15/blob/main/code/README.md): which script gives each result in the report
+- [Changelog](https://github.com/MattSidor/soho-object-2026-12-15/blob/main/CHANGELOG.md): what changed in the analysis, the report and the repository, newest first
 
 ## Media
 
