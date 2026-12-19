@@ -2,6 +2,12 @@
 
 Changes to the analysis and to this repository, newest first. The git history has every detail.
 
+## 19 December 2026: site deployment
+
+Repository:
+
+- The site is now published by `.github/workflows/pages.yml`, not by GitHub's built-in Pages build, which still used an action made for the deprecated Node.js 20. The published files are the same, apart from hidden ones such as `.gitignore`. No analysis or report text changed.
+
 ## 19 December 2026: structured data fix
 
 Report:
