@@ -14,12 +14,13 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 with contextlib.redirect_stdout(io.StringIO()):
-    from brightness import SIGMA, angle, c, far, light, lnz, mag
+    from brightness import P, SIGMA, angle, c, far, light, lnz, mag
     from fit_original_files import DRIFT, PX, p, t, x, y
 
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
 ORANGE, GRAY = "#b85c00", "#5f5f5f"
 plt.rcParams.update({"font.family": "DejaVu Sans", "axes.spines.top": False, "axes.spines.right": False})
+METERS = 1.3*P/(p[5]/3600**2)                 # 20:18 distance (m) for 1 m2 per kg and C_R = 1.3
 START = 20 + 18/60 + 20.7/3600               # first sighting, hours UTC
 hours = lambda h, m, s=0: h + m/60 + s/3600
 clock = lambda h: "%02d:%02d" % (int(h + 1e-6), round((h % 1)*60) % 60)
@@ -41,7 +42,7 @@ def to_px(sky):
     """Direction from the Sun (X/Z + i Y/Z) to pixels."""
     w = s = np.atleast_1d(sky)/PX
     for _ in range(40):
-        w = s/(1 - (.01253 + .00035j)*abs(w/400)**2)
+        w = s/(1 - (.01252 - .00021j)*abs(w/400)**2)
     return 504.8 + w.real, 532.5 - w.imag
 
 
@@ -91,7 +92,8 @@ ax.plot(t + START, np.exp(far(p)), "o", mfc="white", mec="black", mew=1.5, ms=6.
 ax.text(hours(20, 11), 6.55, "debris shower, 20:06", color=GRAY, size=9, va="center")
 ax.text(hours(20, 11), 6.02, "gray: could have left", color=GRAY, size=9, va="center")
 ax.text(hours(20, 11), 5.62, "19:59 to 20:07", color=GRAY, size=9, va="center")
-ax.annotate("simplest path reaches\nthe camera at 20:05:53", (hours(20, 7), .02), (hours(20, 29), .35), size=9, va="center",
+s = round((START + zero)*3600)
+ax.annotate("simplest path reaches\nthe camera at " + "%02d:%02d:%02d" % (s // 3600, s // 60 % 60, s % 60), (hours(20, 7), .02), (hours(20, 29), .35), size=9, va="center",
             arrowprops=dict(arrowstyle="-", lw=.9))
 ax.set(xlim=(hours(19, 55.5), hours(22, 36)), ylim=(-.25, 6.9), yticks=range(7))
 ax.set_ylabel("Distance (20:18 distance = 1)", size=10)
@@ -102,7 +104,7 @@ ax.set_title("Traced back, it left at about 20:06", loc="left", size=10.5, pad=6
 fig.text(785/1568, 1 - 48/720, "b", weight="bold", size=11)
 meters = ax.twinx()
 meters.spines["right"].set_visible(True)
-meters.set_ylim(*(37.52*v for v in ax.get_ylim()))
+meters.set_ylim(*(METERS*v for v in ax.get_ylim()))
 meters.set_yticks(range(0, 251, 50))
 meters.set_ylabel("Meters, if 1 m² per kg", size=10)
 meters.tick_params(labelsize=8.5)
@@ -201,10 +203,10 @@ ax.axhspan(2.1, 5.4, color="#dbe9df", lw=0)
 ax.axhspan(1.05, 2.05, color="#e5deed", lw=0)
 for span in ((4, 7), (170, 5000)):
     ax.axvspan(*span, color="black", alpha=.16, lw=0)
-ax.fill_between(z, z/37.52*1.3/2, z/37.52*1.3, color=ORANGE, alpha=.2, lw=0)
-ax.plot(z, z/37.52, color=ORANGE, lw=2.4)
-ax.plot([8.2, 21.3], [8.2/37.52, 21.3/37.52], color="black", lw=1.4, marker="|", ms=8)
-ax.plot([11.8, 14.7], [11.8/37.52, 14.7/37.52], color="black", lw=6, solid_capstyle="round")
+ax.fill_between(z, z/METERS*1.3/2, z/METERS*1.3, color=ORANGE, alpha=.2, lw=0)
+ax.plot(z, z/METERS, color=ORANGE, lw=2.4)
+ax.plot([8.2, 21.3], [8.2/METERS, 21.3/METERS], color="black", lw=1.4, marker="|", ms=8)
+ax.plot([11.8, 14.7], [11.8/METERS, 14.7/METERS], color="black", lw=6, solid_capstyle="round")
 ax.text(8, 37, "single film layer, 0.3 to 2 mil", va="center")
 ax.text(8, 3.5, "insulation blanket", va="center")
 ax.text(8, 1.5, "paint flake, 1 cm", va="center")

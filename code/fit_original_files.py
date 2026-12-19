@@ -25,7 +25,7 @@ ERR = np.array([0.06, 0.04])              # position errors in x and y (px)
 DRIFT = -7.365e-4 + 1.6e-6j               # Sun's drift against the stars, per hour
 def sky(x, y, cx=504.8, cy=532.5):        # pixels -> X/Z + i Y/Z
     w = (x - cx) - 1j*(y - cy)
-    lens = 1 - (0.01253 + 0.00035j) * abs(w/400)**2
+    lens = 1 - (0.01252 - 0.00021j) * abs(w/400)**2
     return PX*w*lens + DRIFT*t
 def path(p, follow=0):                    # follow=1: the push turns with the Sun
     x0, y0, vx, vy, vz, a = p

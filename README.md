@@ -61,7 +61,6 @@ python code/fit_original_files.py
 ## Known limits
 
 - **The published positions and magnitudes** were first measured by JavaScript in a web browser. `measure_positions.py` is the same method in Python. It gives every value again to 0.01 px and 0.01 magnitude, and leaves the published table as it is.
-- **The small twist term of the lens** (0.00035 in the report) is not quite the fitted one. The first script divided the two parts of a complex number separately. The fit gives −0.00021 in the report's notation. With that value the fitted path reaches the camera 4 seconds earlier and the misfit is 0.19 px, not 0.17. That time is well within the range the report gives.
 - **The 493 archive images** in the shower count are not copied here. `data/archive-streaks.csv` names each one and lists the streaks found. They are at [SOHO](https://soho.nascom.nasa.gov/data/REPROCESSING/Completed/2026/c3/).
 - **The image files are quick-look versions.** The permanent ones may differ slightly. See [data/raw/README.md](data/raw/README.md#where-to-find-more).
 - **The video-based positions** (`make video`) can differ by up to 0.2 px with another version of ffmpeg. The report's results do not use them.

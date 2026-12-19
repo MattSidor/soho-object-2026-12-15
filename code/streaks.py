@@ -76,17 +76,17 @@ for n in BENT:
           "sideways acceleration at least %.1e m/s2, push points %s the Sun (cosine %.2f), sunlight would need %.0f m2/kg"
           % (n, *s["at"], s["bend"], s["error"], k*s["bend"], k*s["error"], near, k*s["bend"]*near,
              "away from" if s["outward"] > 0 else "toward", s["outward"], need))
-print("the object: %.1e m/s2 at 7 m, %.1e at 170 m" % (1.65e-7*7, 1.65e-7*170))
+print("the object: %.1e m/s2 at 7 m, %.1e at 170 m" % (1.645e-7*7, 1.645e-7*170))
 
 with open(DATA / "streak-origins.csv", "w", newline="") as f:      # closest approach of each line / its range
     w = csv.writer(f, lineterminator="\n")
-    w.writerow("streak least_possible if_shared_35deg if_shared_63deg if_shared_89deg".split())
+    w.writerow("streak least_possible if_shared_36deg if_shared_63deg if_shared_89deg".split())
     for n, s in streaks.items():
         w.writerow([n, "%.3f" % np.linalg.norm(np.cross(sky(s["a"]), sky(s["b"])))]
-                   + ["%.2f" % np.sqrt(1 - (sky(s["mid"]) @ toward(a, -69))**2) for a in (35, 63, 89)])
+                   + ["%.2f" % np.sqrt(1 - (sky(s["mid"]) @ toward(a, -69))**2) for a in (36, 63, 89)])
 
 print("\nORIGINS: closest approach to the camera, as a share of the range")
-for angle in (35, 63, 89):
+for angle in (36, 63, 89):
     v = [np.sqrt(1 - (sky(s["mid"]) @ toward(angle, -69))**2) for s in streaks.values()]
     print("if all fly along %d deg: %.2f to %.2f" % (angle, min(v), max(v)))
 v = [np.linalg.norm(np.cross(sky(s["a"]), sky(s["b"]))) for s in streaks.values()]

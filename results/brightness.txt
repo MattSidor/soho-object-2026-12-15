@@ -1,21 +1,21 @@
-fade 52-fold, distance ratio 5.80, distance alone 34-fold
-distance and angle                     chi2    3.4 on 6, scatter 0.023 mag, exponents [-1.88 -2.06] +- [0.023 0.107]
+fade 52-fold, distance ratio 5.77, distance alone 33-fold
+distance and angle                     chi2    3.4 on 6, scatter 0.023 mag, exponents [-1.88 -2.06] +- [0.024 0.107]
    correlation of the two exponents -0.72
-distance alone, inverse square         chi2  532.3 on 8, scatter 0.245 mag, exponents [] +- []
-distance alone, any power              chi2  373.8 on 7, scatter 0.219 mag, exponents [-2.2] +- [0.016]
-inverse square, angle free             chi2   30.0 on 7, scatter 0.062 mag, exponents [-1.66] +- [0.074]
-inverse square, angle to the -3        chi2  354.5 on 8, scatter 0.200 mag, exponents [] +- []
+distance alone, inverse square         chi2  538.5 on 8, scatter 0.246 mag, exponents [] +- []
+distance alone, any power              chi2  372.0 on 7, scatter 0.219 mag, exponents [-2.21] +- [0.016]
+inverse square, angle free             chi2   27.6 on 7, scatter 0.060 mag, exponents [-1.68] +- [0.074]
+inverse square, angle to the -3        chi2  345.3 on 8, scatter 0.197 mag, exponents [] +- []
    errors with the path's uncertainty [0.03 0.11]
 
 solid grain: density, C_R, distance (m), width (mm), area per mass (m2/kg)
   1400  1.3   14.7  2.7  0.39
   1400  1.0   13.5  2.3  0.47
-  1400  2.0   17.0  3.6  0.29
+  1400  2.0   17.0  3.7  0.29
   2700  1.3   11.8  1.8  0.31
   2700  1.0   10.8  1.5  0.37
-  2700  2.0   13.6  2.4  0.24
-  1400  1.3   21.2  1.9  0.57  (width x 0.33)
-  2700  1.3   17.0  1.2  0.45  (width x 0.33)
-  1400  1.3   10.2  3.9  0.27  (width x 3.00)
-  2700  1.3    8.2  2.5  0.22  (width x 3.00)
-width implied by diffraction at each sighting, 20:18 = 1: [1.   1.   1.06 1.18 1.24 1.38 1.46 1.55 1.6 ]
+  2700  2.0   13.7  2.4  0.24
+  1400  1.3   21.2  1.9  0.56  (width x 0.33)
+  2700  1.3   17.1  1.2  0.45  (width x 0.33)
+  1400  1.3   10.2  4.0  0.27  (width x 3.00)
+  2700  1.3    8.2  2.6  0.22  (width x 3.00)
+width implied by diffraction at each sighting, 20:18 = 1: [1.   1.   1.06 1.17 1.23 1.37 1.45 1.54 1.59]

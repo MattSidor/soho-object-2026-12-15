@@ -2,6 +2,16 @@
 
 Changes to the analysis and to this repository, newest first. The git history has every detail.
 
+## 18 December 2026: lens correction
+
+The small twist term of the lens was wrong: 0.00035 where the star fit gives −0.00021. The first script had divided the two parts of a complex number separately. The report, scripts, outputs and Figures 3, 4, 5 and 7 now use the fitted value.
+
+- The simplest departure time is 20:05:49 UTC, not 20:05:53. The window, 19:59 to 20:07, is unchanged.
+- The misfit of a steady push is 0.19 px, not 0.17, and its χ² is 114, not 82.
+- A push that weakens with time no longer fits within the errors (χ² of 25 for 11 degrees of freedom, not 12). A push that points 0.2° to one side still does. The report used to say that the images could not tell these two apart.
+- Leaving out the first two sightings moves the time by about a minute, not half a minute.
+- The other changes are in the last digits. The origin, the cause of the curve, the distance limits and the possible materials stay the same.
+
 ## 18 December 2026: research compendium
 
 No change to the report's results or conclusions.

@@ -21,7 +21,7 @@ STARTS = ([.09, -.03, .37, -.03, 4.6, 2.1], [.09, -.03, .4, -.2, 4.3, 2], [.09, 
 for name, ends in (("inward end first", ENDS), ("outward end first", ENDS[::-1])):
     a, b = np.array(ends).T
     w = (a - 504.8) - 1j*(b - 532.5)
-    streak = PX*w*(1 - (.01253 + .00035j)*abs(w/400)**2) + DRIFT*TIMES
+    streak = PX*w*(1 - (.01252 - .00021j)*abs(w/400)**2) + DRIFT*TIMES
     for error in (1., .35):
         def miss(p):
             nine = ((path(p) - S).view(float).reshape(-1, 2)/PX/ERR).ravel()

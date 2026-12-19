@@ -20,7 +20,7 @@ The nine sightings, measured in the original image files. This is the basis of t
 A second, separate measurement of the same sightings. Made by `code/remeasure.py`. `file` is the LASCO file number.
 
 ### `star-positions.csv`
-1,354 measured positions of 54 Hipparcos stars in 31 frames. Made by `code/calibration.py`.
+1,475 measured positions of 56 Hipparcos stars in 31 frames. Made by `code/calibration.py`.
 
 | Column | Meaning |
 |---|---|
@@ -57,7 +57,7 @@ The 25 streaks of the 20:06 frame. Made by `code/trace_streaks.py`. Blank means 
 Blur along seven of the streaks. Made by `code/trace_streaks.py`. `place_along` runs from −1 (first end) to 1 (second end).
 
 ### `streak-origins.csv`
-Closest approach of each streak's line to the camera, as a share of its range. Made by `code/streaks.py`. `least_possible` assumes nothing about direction. The other columns assume that all grains flew along one direction 35, 63 or 89° from the Sun.
+Closest approach of each streak's line to the camera, as a share of its range. Made by `code/streaks.py`. `least_possible` assumes nothing about direction. The other columns assume that all grains flew along one direction 36, 63 or 89° from the Sun.
 
 ### `disk-widths.csv`
 How far out of focus the object could be. Made by `code/disk_width.py`.

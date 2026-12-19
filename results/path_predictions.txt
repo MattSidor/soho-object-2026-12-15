@@ -1,5 +1,5 @@
-predicted pixel at 22:18:20: (1028.5, 594.1); the last column is 1023
-farthest point: 5.92 Z0 at 22:27:01
-Z = 0 at 20:05:53, 0.0293 Z0 to the side
+predicted pixel at 22:18:20: (1028.6, 594.3); the last column is 1023
+farthest point: 5.89 Z0 at 22:26:56
+Z = 0 at 20:05:49, 0.0293 Z0 to the side
 heading then: 4.2 deg from the Sun, toward pixel (770, 557)
-off axis during the shower exposure: 34.5 to 24.9 deg
+off axis during the shower exposure: 32.0 to 23.7 deg

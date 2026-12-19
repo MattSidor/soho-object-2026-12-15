@@ -30,7 +30,7 @@ CAMERA = .8                                  # the camera's own blur (px, one si
 def flat(a, b):
     """Pixels -> undistorted offset from the Sun in px, X right and Y up."""
     w = (np.asarray(a) - 504.8) - 1j*(np.asarray(b) - 532.5)
-    return w*(1 - (.01253 + .00035j)*abs(w/400)**2)
+    return w*(1 - (.01252 - .00021j)*abs(w/400)**2)
 
 
 def across(image, ends, co, half):

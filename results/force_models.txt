@@ -1,32 +1,32 @@
 model                              par      chi2       BIC    rms  closest
-Steady push                          6      81.7      99.0  0.172  20:05.81  
-Steady push, follows the Sun         6      83.9     101.2  0.178  20:05.84  
-Push decaying with time              7      12.2      32.4  0.066  20:05.76  k 0.0303 +- 0.0036
-Push in any direction                8       8.7      31.8  0.058  20:05.85  qx -0.0031 +- 0.0005  qy 0.0001 +- 0.0001
-Any direction, follows the Sun       8      10.2      33.3  0.063  20:05.84  qx -0.0034 +- 0.0005  qy 0.0002 +- 0.0001
-Push plus 1/r^2 force from SOHO      7      45.4      65.6  0.108  20:04.38  b 0.5385 +- 0.0869
-Any direction plus 1/r^2 force       9       7.1      33.1  0.049  20:04.25  b 0.8519 +- 0.4404  qx 0.0011 +- 0.0024  qy -0.0006 +- 0.0005
-Push at right angles to the Sun      7     44865     44886   3.88
-No force                             5   1500433   1500448  17.60
-SOHO-centered force only, center free within 3 m, Z0 = 7 m: chi2 5644 to 117147, rms 1.39 to 5.52
-    ['-1/r^1: 5644', '+1/r^1: 116149', '-1/r^2: 7757', '+1/r^2: 117147', '-1/r^3: 9429', '+1/r^3: 116144']
-SOHO-centered force only, center free within 3 m, Z0 = 35 m: chi2 7927 to 202718, rms 1.64 to 7.14
-    ['-1/r^1: 7927', '+1/r^1: 202718', '-1/r^2: 10718', '+1/r^2: 200934', '-1/r^3: 12987', '+1/r^3: 199206']
+Steady push                          6     114.4     131.8  0.196  20:05.74  
+Steady push, follows the Sun         6     112.8     130.1  0.199  20:05.77  
+Push decaying with time              7      25.3      45.5  0.085  20:05.69  k 0.0344 +- 0.0037
+Push in any direction                8       8.6      31.7  0.057  20:05.88  qx -0.0030 +- 0.0005  qy -0.0001 +- 0.0001
+Any direction, follows the Sun       8       9.9      33.1  0.062  20:05.87  qx -0.0033 +- 0.0005  qy 0.0000 +- 0.0001
+Push plus 1/r^2 force from SOHO      7      82.0     102.2  0.141  20:04.36  b 0.5064 +- 0.0866
+Any direction plus 1/r^2 force       9       5.9      31.9  0.045  20:04.21  b 0.9497 +- 0.4324  qx 0.0017 +- 0.0024  qy -0.0009 +- 0.0004
+Push at right angles to the Sun      7     45063     45083   3.89
+No force                             5   1497004   1497018  17.59
+SOHO-centered force only, center free within 3 m, Z0 = 7 m: chi2 5700 to 117550, rms 1.39 to 5.53
+    ['-1/r^1: 5700', '+1/r^1: 116562', '-1/r^2: 7829', '+1/r^2: 117550', '-1/r^3: 9512', '+1/r^3: 116534']
+SOHO-centered force only, center free within 3 m, Z0 = 35 m: chi2 7994 to 203232, rms 1.65 to 7.14
+    ['-1/r^1: 7994', '+1/r^1: 203232', '-1/r^2: 10806', '+1/r^2: 201431', '-1/r^3: 13091', '+1/r^3: 199689']
 
 Departure time against the strength b of an extra 1/r^2 force (direction free)
-b  -0.5  chi2  14.4  closest approach 20:07.08 at 0.009 Z0
-b  -0.2  chi2  11.7  closest approach 20:06.40 at 0.017 Z0
-b   0.0  chi2  10.2  closest approach 20:05.84 at 0.029 Z0
-b   0.2  chi2   9.0  closest approach 20:05.29 at 0.050 Z0
-b   0.5  chi2   7.6  closest approach 20:04.68 at 0.092 Z0
-b   0.8  chi2   7.1  closest approach 20:04.30 at 0.138 Z0
-b   1.2  chi2   7.7  closest approach 20:04.03 at 0.202 Z0
-b   1.6  chi2  10.4  closest approach 20:03.97 at 0.267 Z0
-b   2.0  chi2  15.8  closest approach 20:04.06 at 0.333 Z0
+b  -0.5  chi2  14.5  closest approach 20:07.10 at 0.009 Z0
+b  -0.2  chi2  11.6  closest approach 20:06.43 at 0.017 Z0
+b   0.0  chi2   9.9  closest approach 20:05.87 at 0.029 Z0
+b   0.2  chi2   8.5  closest approach 20:05.32 at 0.050 Z0
+b   0.5  chi2   6.9  closest approach 20:04.71 at 0.091 Z0
+b   0.8  chi2   6.0  closest approach 20:04.33 at 0.138 Z0
+b   1.2  chi2   6.3  closest approach 20:04.07 at 0.202 Z0
+b   1.6  chi2   8.5  closest approach 20:04.00 at 0.267 Z0
+b   2.0  chi2  13.4  closest approach 20:04.10 at 0.332 Z0
 
 Unweighted steady push without the first sightings, with pixel and Sun-center errors
-without 0: 20:05.88 (20:05.63 to 20:06.14)
-without 1: 20:05.78 (20:04.73 to 20:06.78)
-without 2: 20:05.35 (20:03.30 to 20:07.52)
+without 0: 20:05.82 (20:05.56 to 20:06.08)
+without 1: 20:05.51 (20:04.46 to 20:06.52)
+without 2: 20:04.69 (20:02.62 to 20:06.87)
 
-Extra minutes for a start 3 m behind the camera: 7 m: 5.1, 13 m: 2.7, 38 m: 0.9, 79 m: 0.5, 170 m: 0.2
+Extra minutes for a start 3 m behind the camera: 7 m: 5.1, 13 m: 2.8, 38 m: 0.9, 79 m: 0.5, 170 m: 0.2

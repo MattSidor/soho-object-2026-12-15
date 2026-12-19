@@ -25,7 +25,7 @@ def pixel(s, tt):
     w0 = (s - DRIFT*tt)/PX
     w = w0
     for _ in range(40):
-        w = w0/(1 - (.01253 + .00035j)*abs(w/400)**2)
+        w = w0/(1 - (.01252 - .00021j)*abs(w/400)**2)
     return 504.8 + w.real, 532.5 - w.imag
 
 

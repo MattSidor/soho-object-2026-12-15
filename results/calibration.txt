@@ -1,10 +1,10 @@
-1354 measurements of 54 stars
-same terms, refitted   center (504.7, 532.3), scale 57.072, distortion 0.0130, star misfit 0.20 px in x, 0.20 in y
-plus offset axis       center (504.8, 532.2), scale 57.069, distortion 0.0130, star misfit 0.19 px in x, 0.19 in y
-plus fifth order       center (504.8, 532.2), scale 57.021, distortion 0.0113, star misfit 0.19 px in x, 0.19 in y
+1475 measurements of 56 stars
+same terms, refitted   center (504.7, 532.3), scale 57.072, distortion 0.0130, star misfit 0.21 px in x, 0.21 in y
+plus offset axis       center (504.8, 532.2), scale 57.069, distortion 0.0130, star misfit 0.19 px in x, 0.20 in y
+plus fifth order       center (504.8, 532.2), scale 57.023, distortion 0.0114, star misfit 0.19 px in x, 0.19 in y
 
 chi-squared of the path with each version (12, 11 and 10 degrees of freedom)
-as published           steady 83.9 (20:05.84), decaying 11.2 (20:05.80), any direction 10.2 (20:05.84)
-same terms, refitted   steady 119.1 (20:05.76), decaying 21.3 (20:05.70), any direction 9.8 (20:05.86)
-plus offset axis       steady 124.7 (20:05.74), decaying 22.8 (20:05.69), any direction 9.9 (20:05.85)
-plus fifth order       steady 135.7 (20:05.76), decaying 20.3 (20:05.70), any direction 8.7 (20:05.85)
+as published           steady 112.8 (20:05.77), decaying 20.0 (20:05.72), any direction 9.9 (20:05.87)
+same terms, refitted   steady 123.2 (20:05.75), decaying 23.0 (20:05.70), any direction 9.7 (20:05.86)
+plus offset axis       steady 128.3 (20:05.74), decaying 24.3 (20:05.68), any direction 9.8 (20:05.86)
+plus fifth order       steady 139.6 (20:05.75), decaying 22.1 (20:05.69), any direction 8.7 (20:05.86)

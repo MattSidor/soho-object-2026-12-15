@@ -105,7 +105,7 @@ def motion(k, exposure):
     main.t = keep
     w = s
     for _ in range(40):
-        w = s/(1 - (.01253 + .00035j)*abs(w/400)**2)
+        w = s/(1 - (.01252 - .00021j)*abs(w/400)**2)
     return (w[1] - w[0]).real, -(w[1] - w[0]).imag
 
 
