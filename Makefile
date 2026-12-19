@@ -29,6 +29,7 @@ analyze:         ## results that need only the tables in data/ and the ephemeris
 	$(PYTHON) code/brightness.py > results/brightness.txt
 	$(PYTHON) code/streaks.py > results/streaks.txt
 	$(PYTHON) code/source_location.py > results/source_location.txt
+	$(PYTHON) code/source_depth.py > results/source_depth.txt
 	$(PYTHON) code/lower_right_streak.py > results/lower_right_streak.txt
 	$(PYTHON) code/geometry.py > results/geometry.txt
 
@@ -41,6 +42,8 @@ figures:         ## needs ffmpeg
 	$(PYTHON) code/make_hero.py
 
 soho:            ## the pictures of SOHO in Figure 7 (needs Blender; not part of "all")
+	$(BLENDER) --background --factory-startup --python code/render_soho.py -- measure
+	$(PYTHON) code/source_depth.py > results/source_depth.txt
 	$(BLENDER) --background --factory-startup --python code/render_soho.py
 
 video:           ## the earlier, video-based analysis (needs ffmpeg)

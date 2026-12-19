@@ -2,3 +2,4 @@
 *.mp4 binary
 *.png binary
 *.woff2 binary
+*.npz binary

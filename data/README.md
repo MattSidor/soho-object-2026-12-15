@@ -9,8 +9,17 @@
 ### `soho-model/soho.glb`
 NASA's 3D model of SOHO, unchanged, from [NASA 3D Resources](https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Solar%20and%20Heliospheric%20Observatory), where it is named `Solar and Heliospheric Observatory.glb`. Downloaded 18 December 2026. SHA-256: `fac23d6f1032bf08833b08d81a9c945f81e2883ca974f37ff7d99fb94a320d93`.
 
+### `soho-model/mesh.npz`
+The triangles of that model, for `code/source_depth.py`. Made by `code/render_soho.py`. `points` holds the corners (Y, Z, X) in the axes below, with X toward the Sun from the height of the solar panels; `triangles` holds three corner numbers each.
+
 ### `soho-model-parts.csv`
 Where the instruments are in that model. Made by `code/render_soho.py`. Meters from the middle of the sunshield along SOHO's +Y (toward UVCS) and +Z (toward CDS), with the 9.5 m span of the solar panels as the scale. `front_x_m` is the height of the front end above the solar panels, toward the Sun.
+
+### `soho-traced-volume.csv`
+The region that 95% of the traced paths of the longest streak cross, at each height `x_m` above the solar panels: an ellipse with its middle, half axes (m) and direction of the long axis (degrees from +Y toward +Z). Made by `code/source_depth.py`.
+
+### `soho-source-areas.png`
+Where those paths first meet the model: the areas that hold 95% of the trials that end at the front (red), and at the main body (green) or solar panel (blue) near the rear. Seen from the Sun, 5 mm per pixel; the lower left corner is at Y = −1 m, Z = −1.5 m. Made by `code/source_depth.py`.
 
 ## Tables behind the report
 

@@ -1,0 +1,28 @@
+THE TRACED REGION behind the camera's plane: middle Y, Z from the camera (m), and the 95% ellipse (m)
+0 m behind: 0.55, 0.95; 1.16 by 0.67
+1 m behind: 0.72, 1.17; 1.23 by 0.87
+2 m behind: 0.89, 1.38; 1.34 by 1.07
+3 m behind: 1.06, 1.59; 1.54 by 1.23
+the middle leans outward by 15 deg
+
+FIRST SURFACE MET in NASA's model, share of trials
+layout as it is:             front end 57%, UVCS 57%, EIT 0%, sunshield, other 0%, sides between 1%, rear 34%, main body 19%, solar panel 15%, misses SOHO 8%
+layout error of 0.15 m:      front end 52%, UVCS 40%, EIT 4%, sunshield, other 9%, sides between 4%, rear 35%, main body 12%, solar panel 24%, misses SOHO 9%
+same, camera 0.35 m lower:   front end 61%, UVCS 43%, EIT 4%, sunshield, other 14%, sides between 6%, rear 27%, main body 10%, solar panel 18%, misses SOHO 6%
+same, camera 0.75 m lower:   front end 68%, UVCS 43%, EIT 3%, sunshield, other 22%, sides between 9%, rear 19%, main body 7%, solar panel 12%, misses SOHO 4%
+blur x0.80: front end 79%, rear 12%
+blur x1.00: front end 59%, rear 33%
+blur x1.25: front end 20%, rear 61%
+the rear surfaces met are 2.3 to 3.1 m behind the camera
+
+THE OTHER STREAKS, if they came from the same place
+19 without a clear bend: shares of the trials that meet SOHO, weighted by their fit: front end 95%, sides 4%, rear 1%
+24, without streak 2: shares of the trials that meet SOHO, weighted by their fit: front end 93%, sides 6%, rear 1%
+19 without a clear bend: best source, meters behind the camera per meter to the side: -0.5 (-1.6 to 0.7)
+24, without streak 2: best source, meters behind the camera per meter to the side: -0.8 (-2.2 to 0.4)
+
+THE OBJECT'S PATH: least gap to the traced streak (m)
+straight, 0 m behind: 0.16 (0.13 to 0.21)
+straight, 3 m behind: 0.02 (0.00 to 0.09)
+bent    , 0 m behind: 0.09 (0.04 to 0.21)
+bent    , 3 m behind: 0.52 (0.39 to 0.81)

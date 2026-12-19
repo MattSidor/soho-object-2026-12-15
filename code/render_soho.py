@@ -2,8 +2,10 @@
 
 The model is data/soho-model/soho.glb: see data/README.md. Needs Blender 4 or later.
 
-Usage: blender --background --factory-startup --python code/render_soho.py
-Writes assets/soho-side.webp, assets/soho-front.webp and data/soho-model-parts.csv.
+Usage: blender --background --factory-startup --python code/render_soho.py -- measure
+       writes data/soho-model-parts.csv and data/soho-model/mesh.npz, which source_depth.py needs
+       blender --background --factory-startup --python code/render_soho.py
+       writes assets/soho-side.webp and assets/soho-front.webp, with the areas and the volume from source_depth.py
 """
 import csv
 import sys
@@ -70,6 +72,13 @@ def measure(obj):
             out.writerow([name, *("%.3f" % (v + 0) for v in (*((lo + hi)/2)[:2], *(hi - lo)[:2], hi[2]))])
 
 
+def save_mesh(obj):
+    """The model's triangles, in meters: Y, Z, X in SOHO's axes."""
+    obj.data.calc_loop_triangles()
+    np.savez_compressed(ROOT / "data/soho-model/mesh.npz", points=np.array([v.co for v in obj.data.vertices], np.float32),
+                        triangles=np.array([t.vertices for t in obj.data.loop_triangles], np.int32))
+
+
 def paint(obj):
     """Join the corners, round the curved parts, and give each material a matt color a little lighter than the model's."""
     bpy.context.view_layer.objects.active = obj
@@ -94,6 +103,98 @@ def paint(obj):
         diffuse.inputs["Color"].default_value = (*color, 1)
         tree.links.new(diffuse.outputs[0], out.inputs["Surface"])
         obj.data.materials[k] = new
+
+
+def mark_areas():
+    """Color the surfaces where the debris may have started: solid red at the front end, red stripes at the rear."""
+    areas = bpy.data.images.load(str(ROOT / "data/soho-source-areas.png"))
+    areas.colorspace_settings.name = "Non-Color"
+    uvcs = next(r for r in csv.DictReader(open(ROOT / "data/soho-model-parts.csv")) if r["part"] == "UVCS")
+    for m in bpy.data.materials:
+        if not m.name.startswith("matt-"):
+            continue
+        nodes, links = m.node_tree.nodes, m.node_tree.links
+
+        def node(kind, *inputs, out=0, **settings):
+            n = nodes.new("ShaderNode" + kind)
+            for k, v in settings.items():
+                setattr(n, k, v)
+            for i, v in enumerate(inputs):
+                if isinstance(v, bpy.types.NodeSocket):
+                    links.new(v, n.inputs[i])
+                elif v is not None:
+                    n.inputs[i].default_value = v
+            return n.outputs[out]
+
+        def do(operation, *inputs):
+            return node("Math", *inputs, operation=operation)
+
+        def both(*factors):
+            f = factors[0]
+            for g in factors[1:]:
+                f = do("MULTIPLY", f, g)
+            return f
+
+        def mix(color, factor, over):
+            n = nodes.new("ShaderNodeMix")
+            n.data_type = "RGBA"
+            links.new(factor, n.inputs[0])
+            for socket, v in ((n.inputs[6], color), (n.inputs[7], (*over, 1))):
+                if isinstance(v, bpy.types.NodeSocket):
+                    links.new(v, socket)
+                else:
+                    socket.default_value = v
+            return n.outputs[2]
+
+        geometry = nodes.new("ShaderNodeNewGeometry")
+        place, normal = nodes.new("ShaderNodeSeparateXYZ"), nodes.new("ShaderNodeSeparateXYZ")
+        links.new(geometry.outputs["Position"], place.inputs[0])
+        links.new(geometry.outputs["True Normal"], normal.inputs[0])
+        y, z, x = place.outputs
+        up = do("GREATER_THAN", do("ABSOLUTE", normal.outputs[2]), .3)
+        at = node("CombineXYZ", do("DIVIDE", do("ADD", y, 1.), 4.), do("DIVIDE", do("ADD", z, 1.5), 4.))      # as in source_depth.py
+        picture = node("TexImage", at, image=areas, extension="CLIP")
+        split = nodes.new("ShaderNodeSeparateColor")
+        links.new(picture, split.inputs[0])
+        front, deck, panel = (do("GREATER_THAN", c, .5) for c in split.outputs)
+        tube = do("LESS_THAN", do("SQRT", do("ADD", do("POWER", do("SUBTRACT", y, float(uvcs["y_m"])), 2.), do("POWER", do("SUBTRACT", z, float(uvcs["z_m"])), 2.))), .2)
+        solid = both(front, do("GREATER_THAN", x, 2.25), do("MAXIMUM", up, tube))       # the inside of UVCS counts as its front
+        deck = both(deck, do("GREATER_THAN", x, .6), do("LESS_THAN", x, 1.4))
+        panel = both(panel, do("GREATER_THAN", x, -.05), do("LESS_THAN", x, .25))
+        stripe = do("GREATER_THAN", do("FRACT", do("MULTIPLY", do("ADD", do("SUBTRACT", y, z), 10.), 7.)), .42)
+        striped = both(do("MAXIMUM", deck, panel), up, stripe)
+        diffuse = next(n for n in nodes if n.type == "BSDF_DIFFUSE")
+        color = mix(tuple(diffuse.inputs["Color"].default_value), do("MULTIPLY", solid, .85), (.56, .012, .012))
+        links.new(mix(color, do("MULTIPLY", striped, .9), (.62, .015, .015)), diffuse.inputs["Color"])
+
+
+def add_volume():
+    """The region that 95% of the traced paths cross, as a faint blue skin."""
+    a = np.linspace(0, 2*np.pi, 96, endpoint=False)
+    corners = []
+    for r in csv.DictReader(open(ROOT / "data/soho-traced-volume.csv")):
+        x, y, z, long, short, turn = (float(v) for v in r.values())
+        c, s = np.cos(np.radians(turn)), np.sin(np.radians(turn))
+        corners += [(y + long*np.cos(t)*c - short*np.sin(t)*s, z + long*np.cos(t)*s + short*np.sin(t)*c, max(x, .01)) for t in a]
+    n = len(a)
+    faces = [(i + j, i + (j + 1) % n, i + n + (j + 1) % n, i + n + j) for i in range(0, len(corners) - n, n) for j in range(n)]
+    mesh = bpy.data.meshes.new("volume")
+    mesh.from_pydata(corners, [], faces)
+    skin = bpy.data.materials.new("volume")
+    skin.use_nodes = True
+    nodes, links = skin.node_tree.nodes, skin.node_tree.links
+    nodes.clear()
+    blue, clear, mix, out = (nodes.new("ShaderNode" + k) for k in ("Emission", "BsdfTransparent", "MixShader", "OutputMaterial"))
+    blue.inputs[0].default_value = (.10, .22, .62, 1)
+    mix.inputs[0].default_value = .13
+    links.new(clear.outputs[0], mix.inputs[1])
+    links.new(blue.outputs[0], mix.inputs[2])
+    links.new(mix.outputs[0], out.inputs["Surface"])
+    mesh.materials.append(skin)
+    volume = bpy.data.objects.new("volume", mesh)
+    volume.visible_shadow = volume.visible_diffuse = False
+    bpy.context.scene.collection.objects.link(volume)
+    return volume
 
 
 def close_uvcs():
@@ -146,7 +247,10 @@ def render(name):
 
 def main():
     obj = load()
-    measure(obj)
+    if "measure" in sys.argv:
+        measure(obj)
+        save_mesh(obj)
+        return
     paint(obj)
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
@@ -157,7 +261,10 @@ def main():
     scene.world.node_tree.nodes["Background"].inputs[0].default_value = (1, 1, 1, 1)
     scene.world.node_tree.nodes["Background"].inputs[1].default_value = .75
     close_uvcs()
+    mark_areas()
+    volume = add_volume()
     render("side")
+    bpy.data.objects.remove(volume)
     drop_rear(obj)
     render("front")
 

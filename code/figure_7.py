@@ -1,13 +1,15 @@
-"""Place SOHO's instruments from ESA's labeled drawing, and annotate Figure 7: where the debris may have started.
+"""Place SOHO's instruments from ESA's labeled drawing, and label Figure 7: where the debris may have started.
 
 The drawing (eoPortal, SOHO_Auto4A.jpeg, 1267 x 939 px) is a parallel projection. The span of the solar panels sets
 its scale, and each part is placed by assuming that it touches the side of the instrument section it is mounted on.
 Places are in meters from the center of the sunshield: Y toward UVCS, Z toward CDS, X toward the Sun.
 
 NASA's 3D model of SOHO gives a second layout (data/soho-model-parts.csv) and the two pictures. Both come from render_soho.py.
+The places here are at the camera's plane. How far down SOHO the debris may have started, and the colored areas in the pictures, are in
+source_depth.py.
 
-Usage: python code/figure_7.py            prints the layout and checks the annotations in index.html
-       python code/figure_7.py --write    also puts new annotations into index.html
+Usage: python code/figure_7.py            prints the layout and checks the labels in index.html
+       python code/figure_7.py --write    also puts new labels into index.html
 """
 import contextlib
 import csv
@@ -117,9 +119,8 @@ def report():
         print("object's path for Z0 = %d m: Y %.2f, Z %.2f" % (z0, *(camera + z0*track)))
 
 
-# 3. The annotations, over the two pictures from render_soho.py
+# 3. The labels, over the two pictures from render_soho.py
 INK, QUIET = "#1a1a1a", "#555b66"
-MARK = "fill='#d92b1c' fill-opacity='0.32' stroke='#c01508' stroke-width='2' stroke-dasharray='5 3'"
 # As in render_soho.py: direction to the eye, up, middle of the picture, width and height (m). Axes here: Y, Z, X
 VIEWS = {"side": ((1, -1, .95), (0, 0, 1), (0, 0, .46), (8.8, 5.7)), "front": ((0, 0, 1), (0, 1, 0), (.1, -.04, 0), (2.4, 2.24))}
 
@@ -147,39 +148,32 @@ def lead(x1, y1, x2, y2, dot=True):
         "<circle cx='%.1f' cy='%.1f' r='2.25' fill='%s' stroke='#fff' stroke-width='0.75'/>" % (x2, y2, INK) if dot else "")
 
 
-def region(see, n=48):
-    """Edge of the 95% region, at the front of UVCS in NASA's model."""
-    a, turn_ = np.linspace(0, 2*np.pi, n, endpoint=False), np.radians(REGION[1])
-    u, v = REGION[0][0]*np.cos(a), REGION[0][1]*np.sin(a)
-    y, z = middle[0] + to_model[0] + u*np.cos(turn_) - v*np.sin(turn_), middle[1] + to_model[1] + u*np.sin(turn_) + v*np.cos(turn_)
-    points = " ".join("%.1f,%.1f" % tuple(see(*q, model["UVCS"][4])) for q in zip(y, z))
-    return "<polygon points='%s' fill='none' stroke='#fff' stroke-width='4' stroke-opacity='0.75'/><polygon points='%s' %s/>" % (points, points, MARK)
-
-
 def drawing(phone):
-    name = "NASA’s 3D model of SOHO with its Sun-facing end up, and that end seen from the Sun. A red area, about a meter from the camera, covers the front of the instrument UVCS and reaches the edge of the sunshield beside it."
+    name = "NASA’s 3D model of SOHO with its Sun-facing end up, and that end seen from the Sun. Solid red marks the favored starting places: the front of the instrument UVCS, the edge of the sunshield beside it, and the front of EIT. Red stripes mark less favored places near the other end: a corner of the main body’s deck and the inner part of one solar panel. A faint blue volume joins the two."
     width, height, size = (380, 696, 12.5) if phone else (760, 378, 13)
     out = ["<svg viewBox='0 0 %d %d' role='img' aria-label='%s' font-size='%s'>" % (width, height, name, size)]
     key = "ph" if phone else "wd"
     out.append("<defs><marker id='sun-%s' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0L10 5L0 10z' fill='%s'/></marker></defs>" % (key, QUIET))
     img, see = picture("side", (1, 62) if phone else (0, 92), 42.5 if phone else 45.5)
-    out += [text(1 if phone else 4, 16, "SOHO", bold=True), img, region(see)]
+    out += [text(1 if phone else 4, 16, "SOHO", bold=True), img]
     x, y = (12, 66) if phone else (16, 72)
     out += ["<line x1='%d' y1='%d' x2='%d' y2='%d' stroke='%s' stroke-width='1.25' marker-end='url(#sun-%s)'/>" % (x, y + 40, x, y, QUIET, key), text(x - 8, y - 8, "To the Sun", quiet=True, size=11.5)]
-    front = model["UVCS"][4]
-    at = see(*(middle + to_model), front)
-    out += [lead(at[0] + 26, at[1] - 62, *at), text(at[0] + 14, at[1] - 84, "Where the debris", bold=True), text(at[0] + 14, at[1] - 69, "may have started", bold=True)]
-    at = see(model["UVCS"][0] + .2, model["UVCS"][1] + .15, 2.3)
-    out += [lead(at[0] + 44, at[1] - 4, *at), text(at[0] + 48, at[1], "UVCS")]
+    at = see(model["UVCS"][0] + .15, model["UVCS"][1] - .15, model["UVCS"][4])
+    out += [lead(at[0] + 14, at[1] - 62, *at), text(at[0] + 2, at[1] - 84, "Favored: UVCS front", bold=True), text(at[0] + 2, at[1] - 69, "and parts beside it", bold=True)]
     at = see(*model["LASCO"][:2], model["LASCO"][4])
     out += [lead(at[0] - 30, at[1] - 74, *at), text(at[0] - 34, at[1] - 94, "LASCO, with", anchor="middle"), text(at[0] - 34, at[1] - 79, "the camera", anchor="middle")]
+    deck, panel = see(1.2, .95, .9), see(2.12, 1.12, 0)
+    x, y = panel + [-12, -27]
+    out += [lead(x - 4, y - 14, *deck), lead(x + 14, y + 5, *panel), text(x, y - 15, "Possible,"), text(x, y, "less favored")]
+    at = see(1.72, 1.05, 2.1)
+    out += [text(at[0] + 6, at[1], "Reach of the", quiet=True, size=11.5), text(at[0] + 6, at[1] + 13, "traced paths", quiet=True, size=11.5)]
     at = see(3.3, -1.45, 0)
     out.append(text(at[0] - 18, at[1] + 6, "Solar panel", anchor="end", quiet=True, size=11.5))
 
     scale = 136 if phone else 128
     x, y = (1, 350) if phone else (412, 16)
     img, see = picture("front", (22, 372) if phone else (408, 48), scale)
-    out += [text(x, y, "The end that faces the Sun, seen from the Sun", bold=True), img, region(see)]
+    out += [text(x, y, "The end that faces the Sun, seen from the Sun", bold=True), img]
     flat = lambda y, z: see(y, z, 0)
     for n, shift in (("SUMER", (-.02, .125)), ("CDS", (0, .015)), ("MDI", (0, .05)), ("GOLF", (0, 0))):
         out.append(text(*(flat(model[n][0] + shift[0], model[n][1] + shift[1]) + [0, 4]), n, anchor="middle", size=10.5, on=True))
@@ -206,4 +200,4 @@ if __name__ == "__main__":
     if "--write" in sys.argv:
         page = slot.sub(lambda m: m[1] + figure() + m[3], page)
         PAGE.write_text(page, encoding="utf-8")
-    print("\nSame as the annotations in index.html:", figure() in page)
+    print("\nSame as the labels in index.html:", figure() in page)

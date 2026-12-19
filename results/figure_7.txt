@@ -47,4 +47,4 @@ object's path for Z0 = 25 m: Y 0.76, Z -0.20
 object's path for Z0 = 37 m: Y 0.95, Z 0.10
 object's path for Z0 = 60 m: Y 1.31, Z 0.66
 
-Same as the annotations in index.html: True
+Same as the labels in index.html: True

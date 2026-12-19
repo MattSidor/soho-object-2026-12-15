@@ -24,6 +24,7 @@ One script per step. Each takes its inputs from `data/` and prints to a file of 
 | `brightness.py` | "Brightness check" and the size of a solid grain | |
 | `streaks.py` | Directions, bends, forces and origins of the streaks | `data/streak-origins.csv` |
 | `source_location.py` | "One source" under "The debris shower": where the streaks and the object started, and the distance this implies | |
+| `source_depth.py` | "Place on the spacecraft": how far down SOHO the debris may have started, from NASA's 3D model. The red areas and the blue volume of Figure 7 | `data/soho-source-areas.png`, `data/soho-traced-volume.csv` |
 | `lower_right_streak.py` | The lower-right streak is not the object | |
 | `geometry.py` | Where the Moon, planets and other spacecraft were | `data/horizons.csv` |
 
@@ -32,8 +33,8 @@ One script per step. Each takes its inputs from `data/` and prints to a file of 
 | Script | Draws |
 |---|---|
 | `figure_1.py` | SOHO's path in Figure 1, which is SVG code inside `index.html` |
-| `render_soho.py` | The two pictures of SOHO in Figure 7, from NASA's 3D model. Runs in Blender: `make soho`. Also writes `data/soho-model-parts.csv` |
-| `figure_7.py` | The labels and the marked area of Figure 7, which are SVG code inside `index.html`, and the layout of SOHO behind them: "Place on the spacecraft". `--write` puts new ones into the page |
+| `render_soho.py` | The two pictures of SOHO in Figure 7, from NASA's 3D model, with the areas from `source_depth.py`. Runs in Blender: `make soho`. Also writes `data/soho-model-parts.csv` and `data/soho-model/mesh.npz` |
+| `figure_7.py` | The labels of Figure 7, which are SVG code inside `index.html`, and the layout of SOHO behind them: "Place on the spacecraft". `--write` puts new ones into the page |
 | `make_figures.py` | Figures 2 to 6 and 8, in `assets/`. `--dark` draws them in the colors of the page's dark theme, `assets/figure-*-dark.webp` |
 | `optimize_figures.py` | Lossless PNG shrink and a WebP copy of each figure, which `index.html` serves | `assets/figure-*.webp` |
 | `make_hero.py` | The picture at the top of the page, `assets/hero-composite.jpg` |
