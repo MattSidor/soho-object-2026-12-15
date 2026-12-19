@@ -47,8 +47,6 @@ ax.imshow(np.max(seen_frames(), axis=0), interpolation="nearest")
 tt = np.linspace(0, 22 + 17/60 - START, 500)
 ax.plot(*to_px(side(tt)/depth(tt) - DRIFT*tt), color="#ffb000", lw=3)
 ax.plot(x, y, "o", mfc="none", mec="white", ms=11, mew=2)
-for k, name, offset in ((0, "20:18", (0, -26)), (1, "20:30", (-44, 20)), (8, "22:06", (-5, -26))):
-    ax.annotate(name, (x[k], y[k]), xytext=offset, textcoords="offset points", color="white", ha="center", va="center", size=13, weight="bold")
 ax.set(xlim=(x0, x1), ylim=(y1, y0))
 ax.axis("off")
 fig.savefig(ASSETS / "hero-composite.jpg", pil_kwargs=dict(quality=88))
