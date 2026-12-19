@@ -1,11 +1,13 @@
 """Draw Figures 2 to 6 and 8. Figures 1 and 7 are drawn in index.html itself: see figure_1.py and figure_7.py.
 
-Usage: python code/make_figures.py   (needs ffmpeg)
+Usage: python code/make_figures.py           (needs ffmpeg)
+       python code/make_figures.py --dark    the same figures in the colors of the page's dark theme
 Takes the video frames from assets/soho-timelapse.mp4 and the fitted path from fit_original_files.py
 """
 import contextlib
 import io
 import subprocess
+import sys
 from pathlib import Path
 
 import matplotlib
@@ -18,12 +20,30 @@ with contextlib.redirect_stdout(io.StringIO()):
     from fit_original_files import DRIFT, PX, p, t, x, y
 
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
-ORANGE, GRAY = "#b85c00", "#5f5f5f"
+DARK = "--dark" in sys.argv
+if DARK:                                     # PAPER, INK and GRAY follow --paper, --text and --quiet in assets/style.css
+    PAPER, INK, GRAY, ORANGE, ORANGE_TEXT, BLUE = "#0c1120", "#e4e8f0", "#a4adbd", "#ff9a3d", "#ffb06a", "#8db4ff"
+    SIGHT, BAND, EDGE, FILM, BLANKET, PAINT = "#46536b", "#333842", "#8a909c", "#43351a", "#1c3a2b", "#33294c"
+    SHADE, SHADE_ALPHA = "white", .2
+    plt.rcParams.update({"figure.facecolor": PAPER, "axes.facecolor": PAPER, "text.color": INK, "axes.edgecolor": INK,
+                         "axes.labelcolor": INK, "xtick.color": INK, "ytick.color": INK})
+else:
+    PAPER, INK, GRAY, ORANGE, ORANGE_TEXT, BLUE = "white", "black", "#5f5f5f", "#b85c00", "#a04c00", "#1f5fa8"
+    SIGHT, BAND, EDGE, FILM, BLANKET, PAINT = "#b9c7db", "#e2e2e2", "#7a7a7a", "#f8ead3", "#dbe9df", "#e5deed"
+    SHADE, SHADE_ALPHA = "black", .16
 plt.rcParams.update({"font.family": "DejaVu Sans", "axes.spines.top": False, "axes.spines.right": False})
 METERS = 1.3*P/(p[5]/3600**2)                 # 20:18 distance (m) for 1 m2 per kg and C_R = 1.3
 START = 20 + 18/60 + 20.7/3600               # first sighting, hours UTC
 hours = lambda h, m, s=0: h + m/60 + s/3600
 clock = lambda h: "%02d:%02d" % (int(h + 1e-6), round((h % 1)*60) % 60)
+
+
+def save(fig, name):
+    """A PNG for optimize_figures.py, or the finished WebP of a dark figure."""
+    if DARK:
+        fig.savefig(ASSETS / (name + "-dark.webp"), pil_kwargs=dict(lossless=True, quality=100, method=6))
+    else:
+        fig.savefig(ASSETS / (name + ".png"))
 
 
 def ticks(axis, values):
@@ -58,7 +78,7 @@ for ax, image, name in zip(axes, (quiet, shower, seen[0]), ("19:54  quiet", "20:
     ax.set_title(name, loc="left", size=9)
     ax.spines[:].set_visible(False)
 ax.annotate("", xy=(842, 680), xytext=(842, 800), arrowprops=dict(arrowstyle="-|>", color="#ffb000", lw=1.5))
-fig.savefig(ASSETS / "figure-2-debris.png")
+save(fig, "figure-2-debris")
 plt.close(fig)
 
 # Figure 3a: the path on the image
@@ -85,16 +105,16 @@ plt.rcParams["font.size"] = 9.5
 ax = fig.add_axes([874/1568, 1 - 608/720, 560/1568, 541/720])
 zero = min(r.real for r in np.roots([-p[5]/2, p[4], 1]) if abs(r.imag) < 1e-9)
 tt = np.linspace(zero, hours(22, 30) - START, 400)
-ax.axvspan(hours(19, 59), hours(20, 7), color="#e2e2e2", lw=0)
-ax.axvline(hours(20, 6, 35), color="#7a7a7a", lw=.8)
+ax.axvspan(hours(19, 59), hours(20, 7), color=BAND, lw=0)
+ax.axvline(hours(20, 6, 35), color=EDGE, lw=.8)
 ax.plot(tt + START, 1 + p[4]*tt - p[5]*tt**2/2, color=ORANGE, lw=2)
-ax.plot(t + START, np.exp(far(p)), "o", mfc="white", mec="black", mew=1.5, ms=6.5)
+ax.plot(t + START, np.exp(far(p)), "o", mfc=PAPER, mec=INK, mew=1.5, ms=6.5)
 ax.text(hours(20, 11), 6.55, "debris shower, 20:06", color=GRAY, size=9, va="center")
 ax.text(hours(20, 11), 6.02, "gray: could have left", color=GRAY, size=9, va="center")
 ax.text(hours(20, 11), 5.62, "19:59 to 20:07", color=GRAY, size=9, va="center")
 s = round((START + zero)*3600)
 ax.annotate("simplest path reaches\nthe camera at " + "%02d:%02d:%02d" % (s // 3600, s // 60 % 60, s % 60), (hours(20, 7), .02), (hours(20, 29), .35), size=9, va="center",
-            arrowprops=dict(arrowstyle="-", lw=.9))
+            arrowprops=dict(arrowstyle="-", color=INK, lw=.9))
 ax.set(xlim=(hours(19, 55.5), hours(22, 36)), ylim=(-.25, 6.9), yticks=range(7))
 ax.set_ylabel("Distance (20:18 distance = 1)", size=10)
 ticks(ax, [20, 20.5, 21, 21.5, 22, 22.5])
@@ -108,7 +128,7 @@ meters.set_ylim(*(METERS*v for v in ax.get_ylim()))
 meters.set_yticks(range(0, 251, 50))
 meters.set_ylabel("Meters, if 1 m² per kg", size=10)
 meters.tick_params(labelsize=8.5)
-fig.savefig(ASSETS / "figure-3-track.png")
+save(fig, "figure-3-track")
 plt.close(fig)
 
 # Figure 5: brightness
@@ -122,21 +142,21 @@ to_mag = -1/(.4*np.log(10))
 alone = np.mean(light + 2*lnz)
 ax.plot(tt + START, to_mag*(alone - 2*lz), "--", color=GRAY, lw=1.6)
 ax.plot(tt + START, to_mag*(c[0] + c[1]*lz + c[2]*la), color=ORANGE, lw=2.4)
-ax.plot(t + START, mag, "o", mfc="white", mec="black", mew=1.5, ms=7)
-ax.text(hours(20, 55), .95, "distance and angle\nfrom the Sun", color="#a04c00", ha="right", va="center")
+ax.plot(t + START, mag, "o", mfc=PAPER, mec=INK, mew=1.5, ms=7)
+ax.text(hours(20, 55), .95, "distance and angle\nfrom the Sun", color=ORANGE_TEXT, ha="right", va="center")
 ax.text(hours(22, 7), .55, "distance alone", color=GRAY, ha="right")
 ax.set(ylim=(1.95, -2.9), yticks=[-2, -1, 0, 1], ylabel="Magnitude (brighter is up)")
 ax.set_title("Distance alone does not explain the fading", loc="left", size=11)
 ax.tick_params(labelsize=8.5)
 low.axhline(0, color=ORANGE, lw=2)
 low.plot(t + START, mag - to_mag*(alone - 2*lnz), "s", color=GRAY, ms=4.5)
-low.errorbar(t + START, mag - to_mag*(c[0] + c[1]*lnz + c[2]*np.log(angle/angle[0])), SIGMA, fmt="o", mfc="white", mec="black",
-             ecolor="black", mew=1.3, ms=5, lw=1)
+low.errorbar(t + START, mag - to_mag*(c[0] + c[1]*lnz + c[2]*np.log(angle/angle[0])), SIGMA, fmt="o", mfc=PAPER, mec=INK,
+             ecolor=INK, mew=1.3, ms=5, lw=1)
 low.set(ylim=(.6, -.6), yticks=[-.5, 0, .5], ylabel="Misfit (mag)", xlim=(hours(20, 13), hours(22, 12)))
 ticks(low, [hours(20, 15) + .25*i for i in range(8)])
 low.tick_params(labelsize=8.5)
 fig.align_ylabels()
-fig.savefig(ASSETS / "figure-5-brightness.png")
+save(fig, "figure-5-brightness")
 plt.close(fig)
 
 # Figure 4: the path seen from above
@@ -145,23 +165,23 @@ fig = plt.figure(figsize=(1216/280, 1010/280), dpi=280)
 ax = fig.add_axes([120/1216, 1 - 876/1010, 1064/1216, 797/1010])
 tt = np.linspace(zero, hours(22, 30) - START, 300)
 for u in t:
-    ax.plot([0, side(u).real], [0, depth(u)], color="#b9c7db", lw=.9)
+    ax.plot([0, side(u).real], [0, depth(u)], color=SIGHT, lw=.9)
 ax.plot(side(tt).real, depth(tt), color=ORANGE, lw=1.8)
-ax.plot(side(t).real, depth(t), "o", mfc="white", mec="black", ms=5.5, mew=1.2)
-ax.plot(0, 0, "s", color="black", ms=8, clip_on=False)
+ax.plot(side(t).real, depth(t), "o", mfc=PAPER, mec=INK, ms=5.5, mew=1.2)
+ax.plot(0, 0, "s", color=INK, ms=8, clip_on=False)
 for k, name, offset in ((0, "20:18", (8, -2)), (1, "20:30", (8, -4)), (2, "20:42", (8, -5)), (5, "21:30", (8, -9)), (8, "22:06", (4, -13))):
     ax.annotate(name, (side(t[k]).real, depth(t[k])), xytext=offset, textcoords="offset points")
 ax.text(.035, -.05, "SOHO’s camera", va="center")
 ax.annotate("", xy=(-.07, 6.2), xytext=(-.07, 4.6), arrowprops=dict(arrowstyle="-|>", color=GRAY, lw=1.2))
 ax.text(-.05, 5.4, "to the Sun", color=GRAY, va="center")
-ax.annotate("", xy=(.8, 2.3), xytext=(.8, 3.9), arrowprops=dict(arrowstyle="-|>", color="#1f5fa8", lw=1.6))
-ax.text(.78, 3.1, "steady push", color="#1f5fa8", ha="right", va="center")
+ax.annotate("", xy=(.8, 2.3), xytext=(.8, 3.9), arrowprops=dict(arrowstyle="-|>", color=BLUE, lw=1.6))
+ax.text(.78, 3.1, "steady push", color=BLUE, ha="right", va="center")
 ax.set(xlim=(-.1, .95), ylim=(-.35, 6.6), xlabel="Distance to the right (20:18 distance = 1)", ylabel="Distance towards the Sun")
 ax.set_title("Seen from above, the path is a gentle arc", loc="left", size=9)
 ax.xaxis.label.set_size(9)
 ax.yaxis.label.set_size(9)
 ax.tick_params(labelsize=7.5)
-fig.savefig(ASSETS / "figure-4-top-view.png")
+save(fig, "figure-4-top-view")
 plt.close(fig)
 
 # Figure 6: the streaks on the 20:06 frame. These are the first tracings, as published: both ends and the
@@ -190,7 +210,7 @@ ax.text(600, 440, "bends the\nright way", color="#a9e4ff", ha="center", va="cent
 ax.text(505, 578, "Sun", color="white", ha="center", va="center")
 ax.set(xticks=[], yticks=[], xlim=(0, 1023), ylim=(1023, 0))
 ax.set_title("The streaks do not point where the object was going", loc="left", size=9)
-fig.savefig(ASSETS / "figure-6-streaks.png")
+save(fig, "figure-6-streaks")
 plt.close(fig)
 plt.rcParams["font.size"] = 9.5
 
@@ -198,15 +218,15 @@ plt.rcParams["font.size"] = 9.5
 fig = plt.figure(figsize=(1405/200, 874/200), dpi=200)
 ax = fig.add_axes([139/1405, 1 - 758/874, 1242/1405, 690/874])
 z = np.array([4, 5000])
-ax.axhspan(14, 91, color="#f8ead3", lw=0)
-ax.axhspan(2.1, 5.4, color="#dbe9df", lw=0)
-ax.axhspan(1.05, 2.05, color="#e5deed", lw=0)
+ax.axhspan(14, 91, color=FILM, lw=0)
+ax.axhspan(2.1, 5.4, color=BLANKET, lw=0)
+ax.axhspan(1.05, 2.05, color=PAINT, lw=0)
 for span in ((4, 7), (170, 5000)):
-    ax.axvspan(*span, color="black", alpha=.16, lw=0)
+    ax.axvspan(*span, color=SHADE, alpha=SHADE_ALPHA, lw=0)
 ax.fill_between(z, z/METERS*1.3/2, z/METERS*1.3, color=ORANGE, alpha=.2, lw=0)
 ax.plot(z, z/METERS, color=ORANGE, lw=2.4)
-ax.plot([8.2, 21.3], [8.2/METERS, 21.3/METERS], color="black", lw=1.4, marker="|", ms=8)
-ax.plot([11.8, 14.7], [11.8/METERS, 14.7/METERS], color="black", lw=6, solid_capstyle="round")
+ax.plot([8.2, 21.3], [8.2/METERS, 21.3/METERS], color=INK, lw=1.4, marker="|", ms=8)
+ax.plot([11.8, 14.7], [11.8/METERS, 14.7/METERS], color=INK, lw=6, solid_capstyle="round")
 ax.text(8, 37, "single film layer, 0.3 to 2 mil", va="center")
 ax.text(8, 3.5, "insulation blanket", va="center")
 ax.text(8, 1.5, "paint flake, 1 cm", va="center")
@@ -219,4 +239,4 @@ ax.set_yticks([.1, 1, 10, 100], ["0.1", "1", "10", "100"])
 ax.minorticks_off()
 ax.tick_params(labelsize=8.5)
 ax.set_title("The allowed distances rule out a single film layer", loc="left", size=11)
-fig.savefig(ASSETS / "figure-8-materials.png")
+save(fig, "figure-8-materials")

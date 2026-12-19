@@ -134,9 +134,10 @@ def picture(name, corner, scale):
     return "<image href='assets/soho-%s.webp' x='%g' y='%g' width='%.1f' height='%.1f'/>" % (name, *corner, width*scale, height*scale), see
 
 
-def text(x, y, words, quiet=False, anchor="start", bold=False, size=None):
-    return "<text x='%.1f' y='%.1f'%s%s%s fill='%s'>%s</text>" % (
-        x, y, " text-anchor='%s'" % anchor if anchor != "start" else "", " font-size='%s'" % size if size else "",
+def text(x, y, words, quiet=False, anchor="start", bold=False, size=None, on=False):
+    """A label. "on" marks one that sits on the picture: it stays dark in the page's dark theme."""
+    return "<text%s x='%.1f' y='%.1f'%s%s%s fill='%s'>%s</text>" % (
+        " class='on'" if on else "", x, y, " text-anchor='%s'" % anchor if anchor != "start" else "", " font-size='%s'" % size if size else "",
         " font-weight='600'" if bold else "", QUIET if quiet else INK, words)
 
 
@@ -181,8 +182,8 @@ def drawing(phone):
     out += [text(x, y, "The end that faces the Sun, seen from the Sun", bold=True), img, region(see)]
     flat = lambda y, z: see(y, z, 0)
     for n, shift in (("SUMER", (-.02, .125)), ("CDS", (0, .015)), ("MDI", (0, .05)), ("GOLF", (0, 0))):
-        out.append(text(*(flat(model[n][0] + shift[0], model[n][1] + shift[1]) + [0, 4]), n, anchor="middle", size=10.5))
-    out.append(text(*(flat(-.1, .3) + [0, 4]), "Sunshield", anchor="middle"))
+        out.append(text(*(flat(model[n][0] + shift[0], model[n][1] + shift[1]) + [0, 4]), n, anchor="middle", size=10.5, on=True))
+    out.append(text(*(flat(-.1, .3) + [0, 4]), "Sunshield", anchor="middle", on=True))
     at = flat(*model["LASCO"][:2])
     out += ["<circle cx='%.1f' cy='%.1f' r='4.5' fill='#0b5fd0' stroke='#fff' stroke-width='1.25'/>" % tuple(at), lead(at[0] + 44, at[1] + 16, *(at + [6, 2]), dot=False), text(at[0] + 48, at[1] + 20, "LASCO’s camera")]
     at = flat(model["UVCS"][0] + .17, model["UVCS"][1] - .17)

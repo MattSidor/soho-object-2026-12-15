@@ -11,13 +11,16 @@
   --quiet: #555b66;
   --rule: #d4d8df;
   --tint: #eff4fc;
+  --paper: #fff;
+  --code: #fff;
+  --head: var(--field);  /* the line under table headings */
   --sans: "Public Sans", system-ui, sans-serif;
   --serif: "Source Serif 4", Georgia, serif;
   --gutter: clamp(1.25rem, 5vw, 3rem);
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
-body { margin: 0; overflow-x: clip; max-width: 100%; background: #fff; color: var(--text); font: 1.125rem/1.62 var(--serif); }
+body { margin: 0; overflow-x: clip; max-width: 100%; background: var(--paper); color: var(--text); font: 1.125rem/1.62 var(--serif); }
 a { color: var(--link); text-underline-offset: 0.15em; }
 :focus-visible { outline: 3px solid var(--track); outline-offset: 3px; }
 h1, h2, h3, .by, figcaption, table { font-family: var(--sans); }
@@ -61,7 +64,7 @@ figure.clip { width: min(100vw - 2 * var(--gutter), 45rem); }
 .prose > .scroll { margin: 0 0 1.5rem; }
 table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
 th, td { text-align: left; vertical-align: top; padding: 0.55rem 1rem 0.55rem 0; border-bottom: 1px solid var(--rule); }
-th { font-weight: 650; vertical-align: bottom; border-bottom: 2px solid var(--field); }
+th { font-weight: 650; vertical-align: bottom; border-bottom: 2px solid var(--head); }
 .n { text-align: right; }
 th:last-child, td:last-child { padding-right: 0; }
 
@@ -91,5 +94,32 @@ th:last-child, td:last-child { padding-right: 0; }
   figure, tr { break-inside: avoid; }
 }
 
-pre { margin: 0 0 1.5rem; padding: 1rem 1.25rem; overflow-x: auto; background: #fff; border: 1px solid var(--rule); border-radius: 4px; font: 0.8125rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; tab-size: 4; }
+pre { margin: 0 0 1.5rem; padding: 1rem 1.25rem; overflow-x: auto; background: var(--code); border: 1px solid var(--rule); border-radius: 4px; font: 0.8125rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; tab-size: 4; }
 pre code { font: inherit; }
+
+/* Dark theme, when the reader's system asks for one: the camera's blue, taken down to a night sky.
+   code/make_figures.py draws the dark figures with the same paper, text and quiet colors. Print stays light. */
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --link: #8db4ff;
+    --text: #e4e8f0;
+    --quiet: #a4adbd;
+    --rule: #2c3650;
+    --tint: #131b30;
+    --paper: #0c1120;
+    --code: #0c1120;
+    --head: #4f7fe0;
+  }
+  /* The diagrams in index.html carry their light colors as attributes; these rules win over them. */
+  figure svg [fill="#1a1a1a"]:not(.on) { fill: var(--text); }
+  figure svg [stroke="#1a1a1a"] { stroke: var(--text); }
+  figure svg [fill="#555b66"] { fill: var(--quiet); }
+  figure svg [stroke="#555b66"] { stroke: var(--quiet); }
+  figure svg [stroke="#d4d8df"] { stroke: #3a4663; }
+  figure svg [fill="#0b5fd0"] { fill: #6b9dff; }
+  figure svg [stroke="#0b5fd0"] { stroke: #6b9dff; }
+  figure svg [fill="#dbe7fa"] { fill: #1b2b52; }
+  figure svg [stroke="#fff"] { stroke: var(--paper); }
+  figure svg [stroke="#c01508"] { stroke: #ff5c4d; }
+}

@@ -36,6 +36,7 @@ figures:         ## needs ffmpeg
 	$(PYTHON) code/figure_1.py > results/figure_1.txt
 	$(PYTHON) code/figure_7.py > results/figure_7.txt
 	$(PYTHON) code/make_figures.py
+	$(PYTHON) code/make_figures.py --dark
 	$(PYTHON) code/optimize_figures.py
 	$(PYTHON) code/make_hero.py
 
