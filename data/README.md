@@ -4,6 +4,14 @@
 
 **Pixels** are in the 1024 × 1024 video frame: (0, 0) is the center of the top-left pixel, x runs right and y runs down. **Times** are UTC on 15 December 2026.
 
+## The model of SOHO
+
+### `soho-model/soho.glb`
+NASA's 3D model of SOHO, unchanged, from [NASA 3D Resources](https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Solar%20and%20Heliospheric%20Observatory), where it is named `Solar and Heliospheric Observatory.glb`. Downloaded 18 December 2026. SHA-256: `fac23d6f1032bf08833b08d81a9c945f81e2883ca974f37ff7d99fb94a320d93`.
+
+### `soho-model-parts.csv`
+Where the instruments are in that model. Made by `code/render_soho.py`. Meters from the middle of the sunshield along SOHO's +Y (toward UVCS) and +Z (toward CDS), with the 9.5 m span of the solar panels as the scale. `front_x_m` is the height of the front end above the solar panels, toward the Sun.
+
 ## Tables behind the report
 
 ### `positions-original-files.csv`

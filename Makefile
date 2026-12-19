@@ -1,11 +1,12 @@
 # Reproduce the report. See README.md. Outputs are written over the committed ones, so `git diff` shows any difference.
 PYTHON ?= python
+BLENDER ?= blender
 C3 = data/raw/lasco-c3/261215
 C2 = data/raw/lasco-c2/261215
 ANTARES = data/raw/lasco-c3/261203
 export PYTHONDONTWRITEBYTECODE = 1
 
-.PHONY: all verify measure analyze figures video
+.PHONY: all verify measure analyze figures soho video
 
 all: verify measure analyze figures
 
@@ -27,14 +28,19 @@ analyze:         ## results that need only the tables in data/ and the ephemeris
 	$(PYTHON) code/force_models.py > results/force_models.txt
 	$(PYTHON) code/brightness.py > results/brightness.txt
 	$(PYTHON) code/streaks.py > results/streaks.txt
+	$(PYTHON) code/source_location.py > results/source_location.txt
 	$(PYTHON) code/lower_right_streak.py > results/lower_right_streak.txt
 	$(PYTHON) code/geometry.py > results/geometry.txt
 
 figures:         ## needs ffmpeg
 	$(PYTHON) code/figure_1.py > results/figure_1.txt
+	$(PYTHON) code/figure_7.py > results/figure_7.txt
 	$(PYTHON) code/make_figures.py
 	$(PYTHON) code/optimize_figures.py
 	$(PYTHON) code/make_hero.py
+
+soho:            ## the pictures of SOHO in Figure 7 (needs Blender; not part of "all")
+	$(BLENDER) --background --factory-startup --python code/render_soho.py
 
 video:           ## the earlier, video-based analysis (needs ffmpeg)
 	$(PYTHON) code/measure.py > results/measure.txt

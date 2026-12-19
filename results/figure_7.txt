@@ -1,0 +1,50 @@
+PROJECTION: px per meter along Y 116, Z 115, X 132
+check: the three axes are at right angles if this is near 0: -0.007
+check: LASCO's box is 0.35 m wide in the drawing, 0.34 m in the LASCO handbook
+check: VIRGO, at the middle of the sunshield, is 0.02 m from the center used
+
+FRONT ENDS, meters from the center of the sunshield: Y, Z, X
+LASCO   0.37 -0.82  0.10
+SUMER  -0.42 -0.83  0.07
+UVCS    1.01  0.17  0.23
+EIT     0.86  0.49 -0.01
+CDS     0.01  0.93 -0.10
+GOLF   -0.80  0.00 -0.29
+MDI    -0.87 -0.42 -0.62
+
+SOURCE at the camera's plane: Y 0.92 (0.69 to 1.37), Z 0.13 (-0.17 to 0.60)
+95% region: 1.16 by 0.67 m across, long side at 53 deg from Y toward Z
+sunshield middle of the region is 0.23 m from its edge;  3% of the trials fall on it
+LASCO     middle of the region is 0.88 m from its edge;  0% of the trials fall on it
+SUMER     middle of the region is 1.31 m from its edge;  0% of the trials fall on it
+UVCS      middle of the region is 0.00 m from its edge; 71% of the trials fall on it
+EIT       middle of the region is 0.24 m from its edge; 11% of the trials fall on it
+CDS       middle of the region is 0.86 m from its edge;  0% of the trials fall on it
+GOLF      middle of the region is 1.61 m from its edge;  0% of the trials fall on it
+MDI       middle of the region is 1.65 m from its edge;  0% of the trials fall on it
+
+NASA'S MODEL: Y, Z of each part, and its distance from the place in ESA's drawing
+LASCO   0.38 -0.80  0.02 m
+SUMER  -0.36 -0.84  0.06 m
+UVCS    0.92 -0.00  0.19 m
+EIT     0.78  0.50  0.08 m
+CDS    -0.00  0.79  0.14 m
+GOLF   -0.77  0.08  0.08 m
+MDI    -0.77 -0.39  0.10 m
+UVCS is 0.51 m across in the model and 0.64 m in the drawing
+source in the model: middle of the region Y 0.93, Z 0.16
+sunshield middle of the region is 0.27 m from its edge;  0% of the trials fall on it
+UVCS      middle of the region is 0.00 m from its edge; 56% of the trials fall on it
+EIT       middle of the region is 0.22 m from its edge;  1% of the trials fall on it
+
+blur x0.80, straight: Y 0.72, Z -0.02, 0.02 m from the edge of UVCS
+blur x0.80, bent    : Y 0.91, Z -0.10, 0.00 m from the edge of UVCS
+blur x1.00, straight: Y 0.81, Z 0.18, 0.00 m from the edge of UVCS
+blur x1.00, bent    : Y 1.05, Z 0.08, 0.00 m from the edge of UVCS
+blur x1.25, straight: Y 0.92, Z 0.44, 0.00 m from the edge of UVCS
+blur x1.25, bent    : Y 1.22, Z 0.30, 0.00 m from the edge of UVCS
+object's path for Z0 = 25 m: Y 0.76, Z -0.20
+object's path for Z0 = 37 m: Y 0.95, Z 0.10
+object's path for Z0 = 60 m: Y 1.31, Z 0.66
+
+Same as the annotations in index.html: True
