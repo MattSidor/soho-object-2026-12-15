@@ -8,6 +8,7 @@ No change to the analysis or numbers.
 
 - The report now has a dark theme, shown when the reader's system asks for one. The light theme and print look as before.
 - `make_figures.py --dark` draws Figures 2 to 6 and 8 in the dark theme's colors. Figures 1 and 7 are recolored in `assets/style.css`.
+- The caption of Figure 8 says "thick bar", not "thick black bar", since the bar is white in the dark theme.
 
 ## 18 December 2026: opening reordered
 
