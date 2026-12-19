@@ -1,0 +1,9 @@
+TABLE V: 77.6 mm at f/9.3: 8.3 mm across. With the full 9.6 mm opening it would be f/8.1
+FIGURE 16, beam along the axis: 8.68 mm across (scatter 0.05). The full opening would be 14.3 px wide, these are 12.9
+FIGURE 16, beam 8 deg off axis: 8.48 mm across (scatter 0.24). The full opening would be 14.3 px wide, these are 12.6
+FIGURE 16, cone at the detector: f/9.3, f/8.5, f/9.5
+used: 8.5 mm (8.3 to 8.7). Disk (px) = 30.7 (30.0 to 31.5) / distance (m); 34.7 with the full opening
+
+FOCUS: a detector 0.050 mm out of place blurs a star by 0.26 px, as if best focus were at 120 m
+a star's disk of 1 px would mean best focus at 31 m
+at 3.7 m, a dozen feet, the disk is 8.3 px wide

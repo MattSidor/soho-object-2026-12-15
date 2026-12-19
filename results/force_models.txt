@@ -8,10 +8,10 @@ Push plus 1/r^2 force from SOHO      7      82.0     102.2  0.141  20:04.36  b 0
 Any direction plus 1/r^2 force       9       5.9      31.9  0.045  20:04.21  b 0.9497 +- 0.4324  qx 0.0017 +- 0.0024  qy -0.0009 +- 0.0004
 Push at right angles to the Sun      7     45063     45083   3.89
 No force                             5   1497004   1497018  17.59
-SOHO-centered force only, center free within 3 m, Z0 = 7 m: chi2 5700 to 117550, rms 1.39 to 5.53
-    ['-1/r^1: 5700', '+1/r^1: 116562', '-1/r^2: 7829', '+1/r^2: 117550', '-1/r^3: 9512', '+1/r^3: 116534']
+SOHO-centered force only, center free within 3 m, Z0 = 6 m: chi2 5366 to 115294, rms 1.35 to 5.48
+    ['-1/r^1: 5366, rms 1.35', '+1/r^1: 113670, rms 5.44', '-1/r^2: 7383, rms 1.56', '+1/r^2: 115294, rms 5.47', '-1/r^3: 8982, rms 1.70', '+1/r^3: 114776, rms 5.48']
 SOHO-centered force only, center free within 3 m, Z0 = 35 m: chi2 7994 to 203232, rms 1.65 to 7.14
-    ['-1/r^1: 7994', '+1/r^1: 203232', '-1/r^2: 10806', '+1/r^2: 201431', '-1/r^3: 13091', '+1/r^3: 199689']
+    ['-1/r^1: 7994, rms 1.65', '+1/r^1: 203232, rms 7.09', '-1/r^2: 10806, rms 1.87', '+1/r^2: 201431, rms 7.12', '-1/r^3: 13091, rms 2.02', '+1/r^3: 199689, rms 7.14']
 
 Departure time against the strength b of an extra 1/r^2 force (direction free)
 b  -0.5  chi2  14.5  closest approach 20:07.10 at 0.009 Z0
@@ -29,4 +29,4 @@ without 0: 20:05.82 (20:05.56 to 20:06.08)
 without 1: 20:05.51 (20:04.46 to 20:06.52)
 without 2: 20:04.69 (20:02.62 to 20:06.87)
 
-Extra minutes for a start 3 m behind the camera: 7 m: 5.1, 13 m: 2.8, 38 m: 0.9, 79 m: 0.5, 170 m: 0.2
+Extra minutes for a start 3 m behind the camera: 6 m: 6.0, 13 m: 2.8, 38 m: 0.9, 79 m: 0.5, 170 m: 0.2

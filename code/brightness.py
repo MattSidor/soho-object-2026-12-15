@@ -63,3 +63,17 @@ for factor in (1, 1/3, 3):
                 print("  %d  %.1f  %5.1f  %.1f  %.2f%s" % (rho, cr, z, d*1e3, 1.5/rho/d, "" if factor == 1 else "  (width x %.2f)" % factor))
 w = np.exp(light + 2*lnz + 3*lna)
 print("width implied by diffraction at each sighting, 20:18 = 1:", (w/w[0]).round(2))
+
+print("\nFOR EACH DISTANCE AT 20:18: push (m/s2), A/m for C_R 1.3 (and 2 to 1), departure speed (m/s), farthest distance (m), width (mm) if opaque, if 30% of light passes")
+push, speed = p[5]/3600**2, np.sqrt(p[4]**2 + 2*p[5])/3600                # per meter of Z0
+top = 1 + p[4]**2/(2*p[5])
+for z in (6, 13, 38, 79, 170):
+    through = 2*z*np.sqrt(flux/.3)                                        # spread evenly in angle, as from a matte sheet
+    print("%4d  %.1e  %.2f (%.2f to %.2f)  %.3f  %4.0f  %.2f  %.2f" % (
+        z, push*z, push*z/1.3/P, push*z/2/P, push*z/P, speed*z, top*z, width(z)*1e3, through*1e3))
+
+# Films are flat sheets: the average over tumbling is half the flat-on area. The sources of the other samples give that average already
+print("\nMATERIALS: A/m averaged over tumbling (m2/kg), and the distance at 20:18 that it needs (m) for C_R 1.3 (and 1 to 2)")
+for name, ratio in (("film, 0.3 mil", 91/2), ("film, 1 mil", 28/2), ("film, 2 mil", 14/2), ("blanket, interior layer", 10.86), ("blanket, space-facing layer", 5.43),
+                    ("blanket, spacecraft-facing layer", 4.15), ("blanket, intact", 2.10), ("paint, 0.1 mm", 2.04), ("paint, 0.2 mm", 1.04)):
+    print("%-33s %5.2f  %5.0f (%.0f to %.0f)" % (name, ratio, *(ratio*cr*P/push for cr in (1.3, 1, 2))))

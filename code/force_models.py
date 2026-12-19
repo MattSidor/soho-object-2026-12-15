@@ -114,11 +114,11 @@ if __name__ == "__main__":
     none = fit((), push=False)
     print("%-34s %3d %9.0f %9.0f %6.2f" % ("No force", 5, none[1], none[1] + 5*np.log(18), none[2]))
 
-    for z0 in (7, 35):
+    for z0 in (6, 35):
         got = [centered(n, s_, z0) for n in (1, 2, 3) for s_ in (-1, 1)]
         print("SOHO-centered force only, center free within 3 m, Z0 = %d m: chi2 %.0f to %.0f, rms %.2f to %.2f" % (
             z0, min(g[0] for g in got), max(g[0] for g in got), min(g[1] for g in got), max(g[1] for g in got)))
-        print("   ", ["%+d/r^%d: %.0f" % (s_, n, g[0]) for (n, s_), g in zip([(n, s_) for n in (1, 2, 3) for s_ in (-1, 1)], got)])
+        print("   ", ["%+d/r^%d: %.0f, rms %.2f" % (s_, n, g[0], g[1]) for (n, s_), g in zip([(n, s_) for n in (1, 2, 3) for s_ in (-1, 1)], got)])
 
     print("\nDeparture time against the strength b of an extra 1/r^2 force (direction free)")
     for b in (-.5, -.2, 0, .2, .5, .8, 1.2, 1.6, 2.0):
@@ -135,4 +135,4 @@ if __name__ == "__main__":
         print("without %d: %s (%s to %s)" % (skip, clock(without(skip, x, y)), *map(clock, np.percentile(runs, [2.5, 97.5]))))
     speed = np.sqrt(main[4]**2 + 2*main[5])
     print("\nExtra minutes for a start 3 m behind the camera:",
-          ", ".join("%d m: %.1f" % (z, 180/(speed*z)) for z in (7, 13, 38, 79, 170)))
+          ", ".join("%d m: %.1f" % (z, 180/(speed*z)) for z in (6, 13, 38, 79, 170)))

@@ -19,3 +19,21 @@ solid grain: density, C_R, distance (m), width (mm), area per mass (m2/kg)
   1400  1.3   10.2  4.0  0.27  (width x 3.00)
   2700  1.3    8.2  2.6  0.22  (width x 3.00)
 width implied by diffraction at each sighting, 20:18 = 1: [1.   1.   1.06 1.17 1.23 1.37 1.45 1.54 1.59]
+
+FOR EACH DISTANCE AT 20:18: push (m/s2), A/m for C_R 1.3 (and 2 to 1), departure speed (m/s), farthest distance (m), width (mm) if opaque, if 30% of light passes
+   6  9.9e-07  0.16 (0.10 to 0.21)  0.008    35  0.46  0.32
+  13  2.1e-06  0.34 (0.22 to 0.45)  0.018    77  2.14  0.69
+  38  6.2e-06  1.01 (0.66 to 1.31)  0.053   224  18.27  2.01
+  79  1.3e-05  2.10 (1.36 to 2.72)  0.110   466  78.94  4.18
+ 170  2.8e-05  4.51 (2.93 to 5.86)  0.237  1002  365.57  9.00
+
+MATERIALS: A/m averaged over tumbling (m2/kg), and the distance at 20:18 that it needs (m) for C_R 1.3 (and 1 to 2)
+film, 0.3 mil                     45.50   1715 (1319 to 2638)
+film, 1 mil                       14.00    528 (406 to 812)
+film, 2 mil                        7.00    264 (203 to 406)
+blanket, interior layer           10.86    409 (315 to 630)
+blanket, space-facing layer        5.43    205 (157 to 315)
+blanket, spacecraft-facing layer   4.15    156 (120 to 241)
+blanket, intact                    2.10     79 (61 to 122)
+paint, 0.1 mm                      2.04     77 (59 to 118)
+paint, 0.2 mm                      1.04     39 (30 to 60)

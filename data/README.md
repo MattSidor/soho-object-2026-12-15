@@ -87,7 +87,8 @@ How far out of focus the object could be. Made by `code/disk_width.py`.
 | `best_width_px`, `least_px`, `most_px` | Best, smallest and largest disk allowed |
 | `rise_at_zero_width` | Rise in scaled χ² for a perfect point |
 | `chi2_per_dof`, `pixels` | Quality of the best fit; number of pixels |
-| `distance_m`, `z0_m` | Least distance then, and at 20:18 |
+| `distance_m`, `z0_m` | Least distance then, and at 20:18, for perfect focus |
+| `z0_focus_m` | Least distance at 20:18 if best focus is 120 m away, not at infinity |
 
 ### `horizons.csv`
 Positions of the Moon, Venus and spacecraft seen from SOHO at 21:00 UTC, from JPL Horizons: `ra_deg`, `dec_deg`, `distance_km`, `sun_angle_deg`. Made by `code/geometry.py` from the replies in `raw/ephemeris/`.

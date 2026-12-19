@@ -9,10 +9,12 @@ from pathlib import Path
 import numpy as np
 from scipy.optimize import least_squares
 
+from optics import disk
+
 DATA = Path(__file__).resolve().parent.parent / "data"
 PX = np.radians(57.034/3600)                 # rad per px
 EXPOSURE = 17.596                            # s
-BLUR = 34.7                                  # blur disc (px) = 34.7 / range (m)
+BLUR = disk(1)                               # blur disc (px) = BLUR / range (m)
 BENT = (2, 3, 9, 12, 15, 24)                 # bends of 5 sigma or more
 SCATTER = 3.                                 # assumed scatter of the directions (deg)
 
@@ -76,7 +78,7 @@ for n in BENT:
           "sideways acceleration at least %.1e m/s2, push points %s the Sun (cosine %.2f), sunlight would need %.0f m2/kg"
           % (n, *s["at"], s["bend"], s["error"], k*s["bend"], k*s["error"], near, k*s["bend"]*near,
              "away from" if s["outward"] > 0 else "toward", s["outward"], need))
-print("the object: %.1e m/s2 at 7 m, %.1e at 170 m" % (1.645e-7*7, 1.645e-7*170))
+print("the object: %.1e m/s2 at 6 m, %.1e at 170 m" % (1.645e-7*6, 1.645e-7*170))
 
 with open(DATA / "streak-origins.csv", "w", newline="") as f:      # closest approach of each line / its range
     w = csv.writer(f, lineterminator="\n")

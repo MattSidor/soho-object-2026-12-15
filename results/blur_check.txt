@@ -1,0 +1,4 @@
+streak 2: 35 counts at its middle, noise 9 per pixel. Blur measured: 3.80 to 6.80 px
+drawn with 3.8 to 6.8 px, a difference of 3.0:
+points fading as r^-5: measured 3.75 to 6.71 px, a difference of 2.95, scatter 0.19
+points fading as r^-10: measured 3.51 to 6.62 px, a difference of 3.11, scatter 0.16

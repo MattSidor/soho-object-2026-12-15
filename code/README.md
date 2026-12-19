@@ -10,7 +10,9 @@ One script per step. Each takes its inputs from `data/` and prints to a file of 
 | `remeasure.py` | "Measurements": the second, separate measurement of the positions | `data/positions-remeasured.csv` |
 | `calibration.py` | Check of the scale, lens and Sun's center. "Other forces": the result with every version of the calibration | `data/star-positions.csv` |
 | `disk_width.py` | "Setting the scale": the lower limit, from sharpness | `data/disk-widths.csv` |
+| `star_sharpness.py` | "Aperture and focus": how sharp the stars are, a limit on the camera's focus | |
 | `trace_streaks.py` | "The debris shower": the 25 streaks and their blur | `data/streaks.csv`, `data/streak-blur.csv` |
+| `blur_check.py` | "Aperture and focus": the fit of the longest streak's blur, tested on drawn streaks with a known blur | |
 | `shower_rate.py` | "How rare showers are": 1 in 918 frames | |
 | `c2_check.py` | The object is not in the C2 camera's view | |
 
@@ -18,10 +20,11 @@ One script per step. Each takes its inputs from `data/` and prints to a file of 
 
 | Script | What it gives the report | Writes |
 |---|---|---|
+| `optics.py` | "Aperture and focus": the camera's working aperture and focus, from the 1995 instrument paper. The other scripts take the disk formula from here | |
 | `fit_original_files.py` | The main result: path, push, departure time. Printed in the report as "Repeat the fit" | |
 | `path_predictions.py` | Exit, farthest point, heading, sideways offset, place at 20:06 | |
 | `force_models.py` | "Other forces", fits without the first sightings, departure window | |
-| `brightness.py` | "Brightness check" and the size of a solid grain | |
+| `brightness.py` | "Brightness check", the size of a solid grain, and the tables under "Setting the scale" and "Size and material" | |
 | `streaks.py` | Directions, bends, forces and origins of the streaks | `data/streak-origins.csv` |
 | `source_location.py` | "One source" under "The debris shower": where the streaks and the object started, and the distance this implies | |
 | `source_depth.py` | "Place on the spacecraft": how far down SOHO the debris may have started, from NASA's 3D model. The red areas and the blue volume of Figure 7 | `data/soho-source-areas.png`, `data/soho-traced-volume.csv` |
@@ -47,4 +50,4 @@ One script per step. Each takes its inputs from `data/` and prints to a file of 
 | `raw_manifest.py` | Lists and checksums the files in `data/raw/`. Run it only when adding a raw file |
 | `measure.py`, `fit.py` | The earlier analysis, from the video alone. The report links to it and quotes its misfit (0.55 px; `fit.py` gives 0.56). Its other numbers are superseded |
 
-The satellite figures (76 km, push needed), the area-to-mass table and the material table follow by arithmetic from the fitted push and the formulas in the report.
+The satellite figures (76 km, push needed) follow by arithmetic from the fitted push and the formulas in the report.

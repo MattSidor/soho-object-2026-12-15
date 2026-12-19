@@ -4,17 +4,17 @@ all 25 streaks                  47 deg (95%: 25 to 86), image direction -71 deg,
 17, also without the 2 worst    52 deg (95%: 28 to 86), image direction -67 deg, chi-squared 126 on 15, scatter needed 8.7 deg; at the object's heading chi-squared 5245
 
 FORCES: angular acceleration = 8 bend / exposure squared
-streak  2 (192, 86)-(338, 412): bend 11.62 +/- 0.24 px, 8.3e-05 +/- 1.7e-06 rad/s2, range at least 5 m, sideways acceleration at least 4.3e-04 m/s2, push points toward the Sun (cosine -0.28), sunlight would need 688 m2/kg
-streak  3 (327, 142)-(308, 432): bend 3.78 +/- 0.12 px, 2.7e-05 +/- 8.6e-07 rad/s2, range at least 6 m, sideways acceleration at least 1.6e-04 m/s2, push points toward the Sun (cosine -0.66), sunlight would need 298 m2/kg
-streak  9 (349, 344)-(393, 405): bend 0.54 +/- 0.05 px, 3.9e-06 +/- 3.6e-07 rad/s2, range at least 14 m, sideways acceleration at least 5.6e-05 m/s2, push points away from the Sun (cosine 0.08), sunlight would need 158 m2/kg
-streak 12 (848, 338)-(705, 543): bend 7.30 +/- 0.36 px, 5.2e-05 +/- 2.6e-06 rad/s2, range at least 13 m, sideways acceleration at least 6.7e-04 m/s2, push points away from the Sun (cosine 0.60), sunlight would need 1375 m2/kg
-streak 15 (163, 495)-(196, 568): bend 0.99 +/- 0.16 px, 7.1e-06 +/- 1.1e-06 rad/s2, range at least 25 m, sideways acceleration at least 1.8e-04 m/s2, push points away from the Sun (cosine 0.91), sunlight would need 317 m2/kg
-streak 24 (885, 697)-(943, 837): bend 1.21 +/- 0.04 px, 8.6e-06 +/- 2.9e-07 rad/s2, range at least 23 m, sideways acceleration at least 2.0e-04 m/s2, push points away from the Sun (cosine 0.63), sunlight would need 252 m2/kg
-the object: 1.2e-06 m/s2 at 7 m, 2.8e-05 at 170 m
+streak  2 (192, 86)-(338, 412): bend 11.62 +/- 0.24 px, 8.3e-05 +/- 1.7e-06 rad/s2, range at least 5 m, sideways acceleration at least 3.8e-04 m/s2, push points toward the Sun (cosine -0.28), sunlight would need 609 m2/kg
+streak  3 (327, 142)-(308, 432): bend 3.78 +/- 0.12 px, 2.7e-05 +/- 8.6e-07 rad/s2, range at least 5 m, sideways acceleration at least 1.4e-04 m/s2, push points toward the Sun (cosine -0.66), sunlight would need 264 m2/kg
+streak  9 (349, 344)-(393, 405): bend 0.54 +/- 0.05 px, 3.9e-06 +/- 3.6e-07 rad/s2, range at least 13 m, sideways acceleration at least 4.9e-05 m/s2, push points away from the Sun (cosine 0.08), sunlight would need 140 m2/kg
+streak 12 (848, 338)-(705, 543): bend 7.30 +/- 0.36 px, 5.2e-05 +/- 2.6e-06 rad/s2, range at least 11 m, sideways acceleration at least 5.9e-04 m/s2, push points away from the Sun (cosine 0.60), sunlight would need 1218 m2/kg
+streak 15 (163, 495)-(196, 568): bend 0.99 +/- 0.16 px, 7.1e-06 +/- 1.1e-06 rad/s2, range at least 22 m, sideways acceleration at least 1.6e-04 m/s2, push points away from the Sun (cosine 0.91), sunlight would need 281 m2/kg
+streak 24 (885, 697)-(943, 837): bend 1.21 +/- 0.04 px, 8.6e-06 +/- 2.9e-07 rad/s2, range at least 20 m, sideways acceleration at least 1.8e-04 m/s2, push points away from the Sun (cosine 0.63), sunlight would need 223 m2/kg
+the object: 9.9e-07 m/s2 at 6 m, 2.8e-05 at 170 m
 
 ORIGINS: closest approach to the camera, as a share of the range
 if all fly along 36 deg: 0.49 to 0.70
 if all fly along 63 deg: 0.83 to 0.95
 if all fly along 89 deg: 0.99 to 1.00
 least that a single streak allows: 0.003 to 0.094
-streak 2: blur 3.8 to 6.8 px, range 9.12 (95%: 8.26 to 10.18) to 5.10 (95%: 4.88 to 5.35) m, closest approach 1.08 (95%: 0.90 to 1.36) m, share of range 0.15 (95%: 0.12 to 0.20), speed 0.23 (95%: 0.17 to 0.30) m/s
+streak 2: blur 3.8 to 6.8 px, range 8.08 (95%: 7.31 to 9.02) to 4.52 (95%: 4.32 to 4.74) m, closest approach 0.96 (95%: 0.79 to 1.20) m, share of range 0.15 (95%: 0.12 to 0.20), speed 0.20 (95%: 0.15 to 0.27) m/s

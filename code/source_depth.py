@@ -18,8 +18,9 @@ from PIL import Image
 
 with contextlib.redirect_stdout(io.StringIO()):
     from source_location import BENT, DATA, PX, SCATTER, back, cross, ends, q, show, slope
+from optics import APERTURE, APERTURES, OPENING, TOLERANCE
 
-CASES = [(f, b) for f in (.8, 1, 1.25) for b in (0, 11.62)]    # blur factor and bend, as in figure_7.py
+CASES = [(a, b) for a in APERTURES for b in (0, 11.62)]        # aperture (mm) and bend, as in figure_7.py
 LAYOUT = .15                                                   # m, error of a place in the layout (one standard deviation)
 FRONT, REAR = 2.9, 1.4                                         # X above which a surface is at the front end; below which at the rear
 parts = {r["part"]: {k: float(v) for k, v in r.items() if k != "part"} for r in csv.DictReader(open(DATA / "soho-model-parts.csv"))}
@@ -37,9 +38,9 @@ hub = np.broadcast_to([u["y_m"], u["z_m"], u["front_x_m"]], rim.shape)
 triangles = np.concatenate([mesh["points"][mesh["triangles"]].astype(float), np.stack([rim, np.roll(rim, -1, 0), hub], 1)])
 
 
-def paths(height, jitter=0.):
+def paths(height, jitter=0., cases=CASES):
     """Every traced path at the levels (path, level, YZX), for a camera at a height X. Right in the image is +Y, down is +Z."""
-    side = np.concatenate([np.stack([back(height - x, f, b)[0]*[1, -1] for x in levels], 1) for f, b in CASES]) + camera
+    side = np.concatenate([np.stack([back(height - x, *case)[0]*[1, -1] for x in levels], 1) for case in cases]) + camera
     side = side + rng.normal(0, 1, (len(side), 1, 2))*jitter
     return np.concatenate([side, np.broadcast_to(levels[:, None], (*side.shape[:2], 1))], 2)
 
@@ -128,10 +129,10 @@ print("layout error of %.2f m:     " % LAYOUT, table(hits))
 for step in (.35, .75):
     print("same, camera %.2f m lower:  " % step, table(first_surface(paths(BOX - step, LAYOUT))))
 case = np.tile(np.repeat(np.arange(len(CASES)), len(q)), 2)
-for f in (.8, 1, 1.25):
+for f in APERTURES:
     h = hits[np.isin(case, [i for i, c in enumerate(CASES) if c[0] == f])]
     g = groups(h)
-    print("blur x%.2f: front end %.0f%%, rear %.0f%%" % (f, 100*g["front end"].mean(), 100*g["rear"].mean()))
+    print("aperture %.1f mm: front end %.0f%%, rear %.0f%%" % (f, 100*g["front end"].mean(), 100*g["rear"].mean()))
 rear = hits[groups(hits)["rear"]]
 print("the rear surfaces met are %.1f to %.1f m behind the camera" % tuple(BOX - np.percentile(rear[:, 2], [97.5, 2.5])))
 
@@ -156,11 +157,17 @@ for name, names in (("19 without a clear bend", straight), ("24, without streak 
 print("\nTHE OBJECT'S PATH: least gap to the traced streak (m)")
 for bend in (0, 11.62):
     for depth in (0, 3):
-        place = back(depth, 1, bend)[0] + depth*slope
+        place = back(depth, APERTURE, bend)[0] + depth*slope
         z0 = (place*cross).sum(1)/(cross**2).sum(1)
         print("%s, %d m behind: %s" % ("bent    " if bend else "straight", depth, show(np.hypot(*(place - z0[:, None]*cross).T))))
 
-# 5. The areas of Figure 7: the smallest that hold 95% of the trials that end at the front (red channel), and at the rear:
+# 5. What if the aperture or the focus is wrong?
+print("\nOTHER APERTURES AND FOCUS, layout error of %.2f m. Focus: disk of a star (px), positive if best focus is nearer than infinity" % LAYOUT)
+for aperture, focus in ((APERTURE, 0), (OPENING, 0), (APERTURE, TOLERANCE), (APERTURE, -TOLERANCE), (APERTURE, 1), (APERTURE, -1)):
+    h = np.concatenate([first_surface(paths(BOX, LAYOUT, [(aperture, b, focus) for b in (0, 11.62)])) for _ in range(2)])
+    print("%.1f mm, focus %+.2f: %s" % (aperture, focus, table(h)))
+
+# 6. The areas of Figure 7: the smallest that hold 95% of the trials that end at the front (red channel), and at the rear:
 #    main body (green) and solar panel (blue). Seen from the Sun, +Z up, 5 mm per pixel, from Y = -1 and Z = -1.5 m.
 SIDE, STEP, CORNER = 800, .005, (-1., -1.5)
 

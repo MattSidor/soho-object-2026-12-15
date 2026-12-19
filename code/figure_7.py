@@ -22,6 +22,7 @@ import numpy as np
 
 with contextlib.redirect_stdout(io.StringIO()):
     from source_location import back, cross, show
+from optics import APERTURES
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / "index.html"
@@ -60,7 +61,7 @@ for name, (px, (wy, wz), side, length) in PARTS.items():
 
 # 2. The source, from source_location.py. SOHO was rolled by 180 deg: right in the image is +Y, down is +Z
 camera = np.array(layout["LASCO"][:2])                         # C3 is somewhere in the front end of LASCO's box
-cases = [(f, b) for f in (.8, 1, 1.25) for b in (0, 11.62)]
+cases = [(a, b) for a in APERTURES for b in (0, 11.62)]
 cloud = np.vstack([back(0, f, b)[0] for f, b in cases])*[1, -1] + camera
 middle = np.median(cloud, 0)
 spread = np.cov((cloud - middle).T)
@@ -114,8 +115,8 @@ def report():
     print()
     for f, b in cases:
         q = np.median(back(0, f, b)[0], 0)*[1, -1] + camera
-        print("blur x%.2f, %s: Y %.2f, Z %.2f, %.2f m from the edge of UVCS" % (f, "bent    " if b else "straight", *q, edge(q, "UVCS")[0]))
-    for z0 in (25, 37, 60):
+        print("aperture %.1f mm, %s: Y %.2f, Z %.2f, %.2f m from the edge of UVCS" % (f, "bent    " if b else "straight", *q, edge(q, "UVCS")[0]))
+    for z0 in (27, 34, 45):
         print("object's path for Z0 = %d m: Y %.2f, Z %.2f" % (z0, *(camera + z0*track)))
 
 

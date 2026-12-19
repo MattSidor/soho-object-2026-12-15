@@ -15,11 +15,11 @@ import numpy as np
 
 with contextlib.redirect_stdout(io.StringIO()):
     from fit_original_files import ERR, fit, sky, x, y
+from optics import APERTURE, APERTURES, OPENING, TOLERANCE, distance
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 PX = np.radians(57.034/3600)                 # rad per px
 EXPOSURE = 17.596                            # s
-BLUR = 34.7                                  # blur disc (px) = 34.7 / range (m)
 BENT = (2, 3, 9, 12, 15, 24)                 # bends of 5 sigma or more, as in streaks.py
 SCATTER = 10.                                # scatter of the directions (deg), from streaks.py
 PUSH = 1.645e-7                              # push per meter of Z0 (m/s2)
@@ -97,15 +97,17 @@ print("\nOBJECT at the camera's plane: %s deg, %s Z0 from the camera, at 20:%s" 
     show(bearing(cross), "%.1f"), show(np.hypot(*cross.T), "%.4f"), show(when, "%05.2f")))
 
 # 4. Streak 2 traced back, and the Z0 that puts the object at the same place
-print("\nSTREAK 2 TRACED BACK. Plane: distance behind the camera (m). Blur: factor on the blur formula, for the unknown focus")
+print("\nSTREAK 2 TRACED BACK. Plane: distance behind the camera (m). Aperture: its range, then the full opening. Focus: disk of a star (px), positive if best focus is nearer than infinity")
 a, b = ends[2]*PX
 along = (a - b)/np.hypot(*(a - b))
 side = np.array([-along[1], along[0]])
 side = side if side @ (a + b) < 0 else -side                   # its push has a part toward the Sun (streaks.csv, outward)
 
 
-def back(depth, factor, bend):
-    za, zb = BLUR*factor/(q[:, 1] - q[:, 0]), BLUR*factor/(q[:, 1] + q[:, 0])
+def back(depth, aperture, bend, focus=0.):
+    """Where the grain crossed the plane this far (m) behind the camera, and how long before the exposure.
+    An error of focus adds about the same blur at both ends, so it nearly cancels here. The aperture does not."""
+    za, zb = distance(q[:, 1] - q[:, 0], aperture, focus), distance(q[:, 1] + q[:, 0], aperture, focus)
     far, near = np.c_[a*za[:, None], za], np.c_[b*zb[:, None], zb]
     u = -(near[:, 2] + depth)/(far[:, 2] - near[:, 2])         # 0 at the near end, 1 at the far end
     place = near + u[:, None]*(far - near)
@@ -113,12 +115,15 @@ def back(depth, factor, bend):
     return place[:, :2], -u*EXPOSURE
 
 
-for depth, factor, bend in ((0, 1, 0), (0, 1, 11.62), (0, .8, 0), (0, .8, 11.62), (0, 1.25, 0), (0, 1.25, 11.62), (1, 1, 0), (2, 1, 0), (3, 1, 0)):
-    place, ago = back(depth, factor, bend)
+A, (LOW, _, HIGH), T = APERTURE, APERTURES, TOLERANCE
+for depth, aperture, bend, focus in ((0, A, 0, 0), (0, A, 11.62, 0), (0, LOW, 0, 0), (0, LOW, 11.62, 0), (0, HIGH, 0, 0), (0, HIGH, 11.62, 0),
+                                     (0, OPENING, 0, 0), (0, OPENING, 11.62, 0), (0, A, 0, T), (0, A, 11.62, T), (0, A, 0, -T), (0, A, 11.62, -T),
+                                     (0, A, 0, 1), (0, A, 11.62, 1), (0, A, 0, -1), (0, A, 11.62, -1), (1, A, 0, 0), (2, A, 0, 0), (3, A, 0, 0), (3, LOW, 0, 0), (3, HIGH, 0, 0)):
+    place, ago = back(depth, aperture, bend, focus)
     drift = -depth*slope
     z0 = ((place - drift)*cross).sum(1)/(cross**2).sum(1)
     gap = np.hypot(*(place - drift - z0[:, None]*cross).T)
-    print("plane %d, blur x%.2f, %s: %s m from the camera at %s deg, right %s, down %s | Z0 %s m, gap %s m, A/m %s m2/kg | %s s before the exposure" % (
-        depth, factor, "bent    " if bend else "straight", show(np.hypot(*place.T)), show(bearing(place), "%.0f"), show(place[:, 0]), show(-place[:, 1]),
+    print("plane %d, %.1f mm, focus %+.2f, %s: %s m from the camera at %s deg, right %s, down %s | Z0 %s m, gap %s m, A/m %s m2/kg | %s s before the exposure" % (
+        depth, aperture, focus, "bent    " if bend else "straight", show(np.hypot(*place.T)), show(bearing(place), "%.0f"), show(place[:, 0]), show(-place[:, 1]),
         show(z0, "%.0f"), show(gap),
         show(z0*PUSH/SUNLIGHT), show(ago, "%.0f")))

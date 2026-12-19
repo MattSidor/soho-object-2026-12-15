@@ -14,6 +14,7 @@ import numpy as np
 from scipy.optimize import least_squares
 
 from lasco import background, load
+from optics import TOLERANCE, distance
 from remeasure import motion, p, stamp, t, template, x, y
 
 WIDTHS = np.arange(0, 9.01, .25)
@@ -66,11 +67,11 @@ if __name__ == "__main__":
             nu = len(s[0]) - 6
             scaled = (c - c.min())/(c.min()/nu)
             ok = WIDTHS[scaled < STEP]
-            far = 34.7/ok.max()
+            far, near = distance(ok.max()), distance(ok.max(), focus=TOLERANCE)      # in perfect focus; with best focus nearer than infinity
             rows.append(["%02d:%02d" % (int(hour), int(hour % 1*60)), name, "%.2f" % np.hypot(*smear), inner, "%.2f" % WIDTHS[c.argmin()],
-                         "%.2f" % ok.min(), "%.2f" % ok.max(), "%.1f" % scaled[0], "%.2f" % (c.min()/nu), len(s[0]), "%.1f" % far, "%.1f" % (far/z)])
+                         "%.2f" % ok.min(), "%.2f" % ok.max(), "%.1f" % scaled[0], "%.2f" % (c.min()/nu), len(s[0]), "%.1f" % far, "%.1f" % (far/z), "%.1f" % (near/z)])
             print(*rows[-1], "| rise at 1, 2, 3, 4, 5, 6 px:", scaled[[4, 8, 12, 16, 20, 24]].round(1), flush=True)
     with open(Path(__file__).resolve().parent.parent / "data" / "disk-widths.csv", "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow("frame motion motion_px pixels_beyond_px best_width_px least_px most_px rise_at_zero_width chi2_per_dof pixels distance_m z0_m".split())
+        w.writerow("frame motion motion_px pixels_beyond_px best_width_px least_px most_px rise_at_zero_width chi2_per_dof pixels distance_m z0_m z0_focus_m".split())
         w.writerows(rows)
