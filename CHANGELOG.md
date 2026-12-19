@@ -2,6 +2,26 @@
 
 Changes to the analysis and to this repository, newest first. The git history has every detail.
 
+## 19 December 2026: the camera's aperture and focus
+
+The report took the camera's full 9.6 mm opening as its working aperture, and said that the focus was unknown. The 1995 paper on the instrument (Brueckner and others) answers both. Every distance taken from blur gets about 11% smaller.
+
+Analysis:
+
+- Added `optics.py`. The paper's Table V and its scale drawing give a working aperture of 8.3 to 8.7 mm. All scripts now take the disk formula from there, with 8.5 mm: 30.7 m / distance, not 34.7.
+- C3 has no focus mechanism, and the paper places its detectors to within 0.050 mm of the focal plane. The earlier factors of 0.8 and 1.25 on the blur formula were the wrong way to allow for focus, which adds blur and does not multiply it. They are replaced by the range of the aperture, with separate tests of the focus.
+- Added `star_sharpness.py`, a limit on the focus from the stars in the day's frames, and `blur_check.py`, which tests the blur fit of the longest streak on drawn streaks.
+- `brightness.py` now also prints the tables of push, area per mass and width against distance, and of the distance that each material needs.
+- Figure 7's colored areas, and Figures 3 and 8, are redrawn.
+
+Report:
+
+- About three quarters of the traced paths now end at the Sun-facing end, not half, and about a fifth near the rear, not a third. The place level with the camera is 1.0 m to the side, not 1.1 m. It is still a lead, not a finding.
+- The distance limits at 20:18 are 6 to 170 m, not 7 to 170 m. If the object and the longest streak share a starting place, it was 27 to 45 m away, not 25 to 60 m.
+- A shared starting place now favors a paint flake alone. The report used to add a piece of insulation blanket. The sample it relies on is too light for its area at these distances, unless it started about 3 m behind the camera. Without a shared start, a blanket piece still fits.
+- Figure 8 marks the 27 to 45 m range. Its film band, and the film rows of the materials table, are now averages over tumbling, as the blanket and paint values already were: 7 to 46 m²/kg, not 14 to 91 seen flat-on. A single film layer is still ruled out.
+- The departure window is 19:58 to 20:07 UTC, not 19:59 to 20:07, because the nearest distance allowed is smaller. The simplest time, 20:05:49, is unchanged.
+
 ## 19 December 2026: how far down SOHO the debris started
 
 - Added `source_depth.py`. The longest streak traces back along a line, but Figure 7 showed only where that line passes the camera. The script follows it on toward the rear, to the first surface it meets in NASA's 3D model.
