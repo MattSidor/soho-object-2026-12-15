@@ -2,6 +2,12 @@
 
 Changes to the analysis and to this repository, newest first. The git history has every detail.
 
+## 19 December 2026: structured data fix
+
+Report:
+
+- The video's `uploadDate` in the page's structured data now has a time and timezone (2026-12-17T18:18:54-08:00), not a bare date. Google Search Console flagged the old value as invalid and as missing a timezone. No visible text changed.
+
 ## 19 December 2026: the camera's aperture and focus
 
 The report took the camera's full 9.6 mm opening as its working aperture, and said that the focus was unknown. The 1995 paper on the instrument (Brueckner and others) answers both. Every distance taken from blur gets about 11% smaller.
