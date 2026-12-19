@@ -32,6 +32,7 @@ One script per step. Each takes its inputs from `data/` and prints to a file of 
 |---|---|
 | `figure_1.py` | SOHO's path in Figure 1, which is SVG code inside `index.html` |
 | `make_figures.py` | Figures 2 to 7, in `assets/` |
+| `make_hero.py` | The picture at the top of the page, `assets/hero-composite.jpg` |
 
 ## Shared and supporting
 

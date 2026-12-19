@@ -33,6 +33,7 @@ analyze:         ## results that need only the tables in data/ and the ephemeris
 figures:         ## needs ffmpeg
 	$(PYTHON) code/figure_1.py > results/figure_1.txt
 	$(PYTHON) code/make_figures.py
+	$(PYTHON) code/make_hero.py
 
 video:           ## the earlier, video-based analysis (needs ffmpeg)
 	$(PYTHON) code/measure.py > results/measure.txt
