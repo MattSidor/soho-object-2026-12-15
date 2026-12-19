@@ -2,6 +2,14 @@
 
 Changes to the analysis and to this repository, newest first. The git history has every detail.
 
+## 19 December 2026: how far down SOHO the debris started
+
+- Added `source_depth.py`. The longest streak traces back along a line, but Figure 7 showed only where that line passes the camera. The script follows it on toward the rear, to the first surface it meets in NASA's 3D model.
+- About half of the trials end at the Sun-facing end, on UVCS or the parts beside it. About a third end on the main body or a solar panel, 2 to 3 m behind the camera. The other streaks favor the Sun-facing end, if they came from the same place.
+- Figure 7 now colors those surfaces, solid for the favored end and striped for the rest, and shows the reach of the traced paths in faint blue. Before, one red ellipse marked the place level with the camera.
+- The report no longer says that the main body and the solar panel on that side fit much less well. They fit less well, but are not ruled out.
+- The other results are unchanged, including the distance limits and the departure window.
+
 ## 18 December 2026: dark theme
 
 No change to the analysis or numbers.

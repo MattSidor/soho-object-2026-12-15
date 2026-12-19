@@ -121,5 +121,4 @@ pre code { font: inherit; }
   figure svg [stroke="#0b5fd0"] { stroke: #6b9dff; }
   figure svg [fill="#dbe7fa"] { fill: #1b2b52; }
   figure svg [stroke="#fff"] { stroke: var(--paper); }
-  figure svg [stroke="#c01508"] { stroke: #ff5c4d; }
 }
