@@ -1,4 +1,4 @@
-"""Read LASCO C3 level-0.5 files. Frames are turned to match the video: top-left pixel = (0, 0).
+"""Read LASCO C2 and C3 level-0.5 files. Frames are turned to match the video: top-left pixel = (0, 0).
 
 Get the files from https://umbra.nascom.nasa.gov/pub/lasco/lastimage/level_05/
 """

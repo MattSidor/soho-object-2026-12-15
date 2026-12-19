@@ -1,0 +1,12 @@
+SOHO to Earth: 1,391,942 km
+Earth to Moon: 396,803 km
+Earth to Sun:  147,242,434 km
+
+Angle from the Sun, seen from SOHO at 21:00 UTC (degrees)
+  Moon     171.62   171.63 with Astropy
+  Venus     46.12    46.13 with Astropy
+  ACE       57.49 
+  Wind      61.38 
+  DSCOVR    79.56 
+  IMAP      79.47 
+  Mercury    9.31     9.31 with Astropy

@@ -26,7 +26,8 @@ Key findings:
 - [positions.csv](https://mattsidor.github.io/soho-object-2026-12-15/data/positions.csv): the earlier video-based positions
 - [fit-results.json](https://mattsidor.github.io/soho-object-2026-12-15/data/fit-results.json): output of the path fit
 - [horizons.csv](https://mattsidor.github.io/soho-object-2026-12-15/data/horizons.csv): JPL Horizons values as seen from SOHO, 21:00 UTC
-- [Source repository](https://github.com/MattSidor/soho-object-2026-12-15): fit_original_files.py reproduces the main fit; force_models.py, brightness.py and streaks.py reproduce the other results; geometry.py, measure.py and fit.py are from the earlier video-based analysis
+- [Source repository](https://github.com/MattSidor/soho-object-2026-12-15): the single source for the report. Holds the original LASCO files and source video (data/raw), the measurement tables, all scripts, their saved outputs, and steps to reproduce them
+- [From the report to the code](https://github.com/MattSidor/soho-object-2026-12-15/blob/main/code/README.md): which script gives each result in the report
 
 ## Media
 

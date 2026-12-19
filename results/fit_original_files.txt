@@ -1,0 +1,11 @@
+x0 y0 vx vy vz a = [ 0.092  -0.0317  0.3676 -0.0336  4.5917  2.1412]
+steady push        misfit 0.169 px, chi-squared 87.2, Z = 0 at 20:05.88
+same, weighted     misfit 0.172 px, chi-squared 81.7, Z = 0 at 20:05.82
+push follows Sun   misfit 0.174 px, chi-squared 89.9, Z = 0 at 20:05.92
+95% range 20:05.63 to 20:06.14
+x0 0.0915 to 0.0926
+y0 -0.0322 to -0.0312
+vx 0.3592 to 0.3763
+vy -0.0342 to -0.0330
+vz 4.4949 to 4.6955
+a  2.0992 to 2.1864

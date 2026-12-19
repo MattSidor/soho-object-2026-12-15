@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: If you use this report, its data or its code, please cite it as below.
+title: The bright object in SOHO's view of the Sun, 15 December 2026
+type: dataset
+authors:
+  - family-names: Sidor
+    given-names: Matt
+date-released: 2026-12-17
+url: https://mattsidor.github.io/soho-object-2026-12-15/
+repository-code: https://github.com/MattSidor/soho-object-2026-12-15
+license: CC-BY-4.0
+abstract: >-
+  Report, original image files, measurements and code on a bright object seen by SOHO's LASCO C3
+  camera on 15 December 2026. Analysis and writing done with Claude (AI). Not peer reviewed.
+keywords:
+  - SOHO
+  - LASCO C3
+  - spacecraft debris
+  - radiation pressure
+  - coronagraph

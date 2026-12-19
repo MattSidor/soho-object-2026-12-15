@@ -1,0 +1,32 @@
+model                              par      chi2       BIC    rms  closest
+Steady push                          6      81.7      99.0  0.172  20:05.81  
+Steady push, follows the Sun         6      83.9     101.2  0.178  20:05.84  
+Push decaying with time              7      12.2      32.4  0.066  20:05.76  k 0.0303 +- 0.0036
+Push in any direction                8       8.7      31.8  0.058  20:05.85  qx -0.0031 +- 0.0005  qy 0.0001 +- 0.0001
+Any direction, follows the Sun       8      10.2      33.3  0.063  20:05.84  qx -0.0034 +- 0.0005  qy 0.0002 +- 0.0001
+Push plus 1/r^2 force from SOHO      7      45.4      65.6  0.108  20:04.38  b 0.5385 +- 0.0869
+Any direction plus 1/r^2 force       9       7.1      33.1  0.049  20:04.25  b 0.8519 +- 0.4404  qx 0.0011 +- 0.0024  qy -0.0006 +- 0.0005
+Push at right angles to the Sun      7     44865     44886   3.88
+No force                             5   1500433   1500448  17.60
+SOHO-centered force only, center free within 3 m, Z0 = 7 m: chi2 5644 to 117147, rms 1.39 to 5.52
+    ['-1/r^1: 5644', '+1/r^1: 116149', '-1/r^2: 7757', '+1/r^2: 117147', '-1/r^3: 9429', '+1/r^3: 116144']
+SOHO-centered force only, center free within 3 m, Z0 = 35 m: chi2 7927 to 202718, rms 1.64 to 7.14
+    ['-1/r^1: 7927', '+1/r^1: 202718', '-1/r^2: 10718', '+1/r^2: 200934', '-1/r^3: 12987', '+1/r^3: 199206']
+
+Departure time against the strength b of an extra 1/r^2 force (direction free)
+b  -0.5  chi2  14.4  closest approach 20:07.08 at 0.009 Z0
+b  -0.2  chi2  11.7  closest approach 20:06.40 at 0.017 Z0
+b   0.0  chi2  10.2  closest approach 20:05.84 at 0.029 Z0
+b   0.2  chi2   9.0  closest approach 20:05.29 at 0.050 Z0
+b   0.5  chi2   7.6  closest approach 20:04.68 at 0.092 Z0
+b   0.8  chi2   7.1  closest approach 20:04.30 at 0.138 Z0
+b   1.2  chi2   7.7  closest approach 20:04.03 at 0.202 Z0
+b   1.6  chi2  10.4  closest approach 20:03.97 at 0.267 Z0
+b   2.0  chi2  15.8  closest approach 20:04.06 at 0.333 Z0
+
+Unweighted steady push without the first sightings, with pixel and Sun-center errors
+without 0: 20:05.88 (20:05.63 to 20:06.14)
+without 1: 20:05.78 (20:04.73 to 20:06.78)
+without 2: 20:05.35 (20:03.30 to 20:07.52)
+
+Extra minutes for a start 3 m behind the camera: 7 m: 5.1, 13 m: 2.7, 38 m: 0.9, 79 m: 0.5, 170 m: 0.2

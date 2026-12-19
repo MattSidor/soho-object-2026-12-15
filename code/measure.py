@@ -1,9 +1,8 @@
-"""Measure the object's position in each video frame.
+"""Measure the object's position in each video frame (earlier, video-based analysis).
 
 Usage: python code/measure.py [path/to/video.mp4]
 
-Needs ffmpeg on the PATH. Writes data/positions.csv, assets/track-composite.png
-(the nine frames overlaid) used by fit.py to draw Figure 3.
+Needs ffmpeg on the PATH. Writes data/positions.csv, which fit.py uses.
 
 Without a path it uses assets/soho-timelapse.mp4, the clip used for the report:
 35 frames of 1024 x 1024 pixels, 16:30 to 23:54 UTC on 15 December 2026.
@@ -66,8 +65,6 @@ def main(video):
             angle = np.hypot(x - SUN[0], y - SUN[1]) * DEG_PER_PX
             out.writerow([time, f"{x:.2f}", f"{y:.2f}", f"{angle:.2f}"])
             print(time, f"{x:.1f}", f"{y:.1f}", f"{angle:.2f}")
-    composite = frames[19:28].max(axis=0)
-    Image.fromarray(composite[480:1000, 680:1024]).save(ROOT / "assets" / "track-composite.png")
 
 
 if __name__ == "__main__":

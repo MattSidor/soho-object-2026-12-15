@@ -1,0 +1,126 @@
+API VERSION: 1.2
+API SOURCE: NASA/JPL Horizons API
+
+
+
+*******************************************************************************
+Ephemeris / API_USER Fri Dec 18 15:52:51 2026 Pasadena, USA      / Horizons    
+*******************************************************************************
+Target body name: SOHO (spacecraft) (-21)         {source: SOHO_merged}
+Center body name: Earth (399)                     {source: DE441}
+Center-site name: GEOCENTRIC
+*******************************************************************************
+Start time      : A.D. 2026-Jul-18 00:00:00.0000 UT      
+Stop  time      : A.D. 2027-Jan-14 00:00:00.0000 UT      
+Step-size       : 17280 minutes
+*******************************************************************************
+Target pole/equ : undefined
+Target radii    : undefined                                                    
+Center geodetic : 0.0, 0.0, -6378.137             {E-lon(deg),Lat(deg),Alt(km)}
+Center cylindric: 0.0, 0.0, 0.0                   {E-lon(deg),Dxy(km),Dz(km)}
+Center pole/equ : ITRF93                          {East-longitude positive}
+Center radii    : 6378.137, 6378.137, 6356.752 km {Equator_a, b, pole_c}       
+Target primary  : Earth
+Vis. interferer : MOON (R_eq= 1737.400) km        {source: DE441}
+Rel. light bend : Sun                             {source: DE441}
+Rel. lght bnd GM: 1.3271E+11 km^3/s^2                                          
+Atmos refraction: NO (AIRLESS)
+RA format       : DEG
+Time format     : CAL 
+Calendar mode   : Mixed Julian/Gregorian
+EOP file        : eop.261218.p270316                                           
+EOP coverage    : DATA-BASED 1962-JAN-20 TO 2026-DEC-18. PREDICTS-> 2027-MAR-15
+Units conversion: 1 au= 149597870.700 km, c= 299792.458 km/s, 1 day= 86400.0 s 
+Table cut-offs 1: Elevation (-90.0deg=NO ),Airmass (>38.000=NO), Daylight (NO )
+Table cut-offs 2: Solar elongation (  0.0,180.0=NO ),Local Hour Angle( 0.0=NO )
+Table cut-offs 3: RA/DEC angular rate (     0.0=NO )                           
+********************************************************************************
+ Date__(UT)__HR:MN     R.A._______(ICRF)_______DEC             delta      deldot
+********************************************************************************
+$$SOE
+ 2026-Jul-18 00:00     139.629419656  13.509157080  1.6401870280E+06   0.0469739
+ 2026-Jul-30 00:00     144.843264119  10.553793864  1.6699198522E+06   0.0219897
+ 2026-Aug-11 00:00     148.003666900   8.680785102  1.6933244051E+06   0.0136420
+ 2026-Aug-23 00:00     150.515605308   7.456565535  1.6882100459E+06  -0.0134085
+ 2026-Sep-04 00:00     152.719899786   6.971487710  1.6826777169E+06  -0.0007382
+ 2026-Sep-16 00:00     156.717083124   6.255799114  1.6617443663E+06  -0.0416714
+ 2026-Sep-28 00:00     162.389550744   5.332097226  1.6118113807E+06  -0.0498618
+ 2026-Oct-10 00:00     171.483090926   3.224845946  1.5434931998E+06  -0.0920092
+ 2026-Oct-22 00:00     184.418163001  -0.343629610  1.4306115302E+06  -0.1131266
+ 2026-Nov-03 00:00     201.955783918  -5.693667217  1.3273716746E+06  -0.0865840
+ 2026-Nov-15 00:00     225.324519999 -12.479511319  1.2532392129E+06  -0.0473576
+ 2026-Nov-27 00:00     251.229424975 -17.918781476  1.2497690383E+06   0.0465380
+ 2026-Dec-09 00:00     275.811532807 -20.454775605  1.3335072060E+06   0.0991756
+ 2026-Dec-21 00:00     295.382437753 -20.392124628  1.4335211896E+06   0.0922089
+ 2027-Jan-02 00:00     308.775826539 -19.607582019  1.5317436782E+06   0.0913287
+ 2027-Jan-14 00:00     318.306493614 -18.618900942  1.6017683879E+06   0.0397862
+$$EOE
+********************************************************************************
+Column meaning:
+ 
+TIME
+
+  Times PRIOR to 1962 are UT1, a mean-solar time closely related to the
+prior but now-deprecated GMT. Times AFTER 1962 are in UTC, the current
+civil or "wall-clock" time-scale. UTC is kept within 0.9 seconds of UT1
+using integer leap-seconds for 1972 and later years.
+
+  Conversion from the internal Barycentric Dynamical Time (TDB) of solar
+system dynamics to the non-uniform civil UT time-scale requested for output
+has not been determined for UTC times after the next July or January 1st.
+Therefore, the last known leap-second is used as a constant over future
+intervals.
+
+  Time tags refer to the UT time-scale conversion from TDB on Earth
+regardless of observer location within the solar system, although clock
+rates may differ due to the local gravity field and no analog to "UT"
+may be defined for that location.
+
+  Any 'b' symbol in the 1st-column denotes a B.C. date. First-column blank
+(" ") denotes an A.D. date.
+ 
+CALENDAR SYSTEM
+
+  Mixed calendar mode was active such that calendar dates after AD 1582-Oct-15
+(if any) are in the modern Gregorian system. Dates prior to 1582-Oct-5 (if any)
+are in the Julian calendar system, which is automatically extended for dates
+prior to its adoption on 45-Jan-1 BC.  The Julian calendar is useful for
+matching historical dates. The Gregorian calendar more accurately corresponds
+to the Earth's orbital motion and seasons. A "Gregorian-only" calendar mode is
+available if such physical events are the primary interest.
+
+  NOTE: "n.a." in output means quantity "not available" at the print-time.
+ 
+ 'R.A._______(ICRF)_______DEC' =
+  Astrometric right ascension and declination of the target center with
+respect to the observing site (coordinate origin) in the reference frame of
+the planetary ephemeris (ICRF). Compensated for down-leg light-time delay
+aberration.
+
+  Units: RA  in decimal degrees,  ddd.fffff{ffff}
+         DEC in decimal degrees,  sdd.fffff{ffff}
+ 
+ 'delta      deldot' =
+   Apparent range ("delta", light-time aberrated) and range-rate ("delta-dot")
+of the target center relative to the observer. A positive "deldot" means the
+target center is moving away from the observer, negative indicates movement
+toward the observer.  Units: KM and KM/S
+
+Computations by ...
+
+    Solar System Dynamics Group, Horizons On-Line Ephemeris System
+    4800 Oak Grove Drive, Jet Propulsion Laboratory
+    Pasadena, CA  91109   USA
+
+    General site: https://ssd.jpl.nasa.gov/
+    Mailing list: https://ssd.jpl.nasa.gov/email_list.html
+    System news : https://ssd.jpl.nasa.gov/horizons/news.html
+    User Guide  : https://ssd.jpl.nasa.gov/horizons/manual.html
+    Connect     : browser        https://ssd.jpl.nasa.gov/horizons/app.html#/x
+                  API            https://ssd-api.jpl.nasa.gov/doc/horizons.html
+                  command-line   telnet ssd.jpl.nasa.gov 6775
+                  e-mail/batch   https://ssd.jpl.nasa.gov/ftp/ssd/horizons_batch.txt
+                  scripts        https://ssd.jpl.nasa.gov/ftp/ssd/SCRIPTS
+    Inquiries   : Jon.D.Giorgini@jpl.nasa.gov
+
+********************************************************************************

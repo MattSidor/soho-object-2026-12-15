@@ -72,7 +72,8 @@
       ],
       "hasPart": [
         { "@id": "https://mattsidor.github.io/soho-object-2026-12-15/#video" },
-        { "@id": "https://mattsidor.github.io/soho-object-2026-12-15/#dataset" }
+        { "@id": "https://mattsidor.github.io/soho-object-2026-12-15/#dataset" },
+        { "@id": "https://mattsidor.github.io/soho-object-2026-12-15/#code" }
       ]
     },
     {
@@ -88,6 +89,15 @@
       "height": 1024,
       "creditText": "SOHO (ESA & NASA)",
       "copyrightNotice": "SOHO/LASCO consortium"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://mattsidor.github.io/soho-object-2026-12-15/#code",
+      "name": "Data, code and original images for the report",
+      "codeRepository": "https://github.com/MattSidor/soho-object-2026-12-15",
+      "programmingLanguage": "Python",
+      "author": { "@type": "Person", "name": "Matt Sidor" },
+      "license": "https://creativecommons.org/licenses/by/4.0/"
     },
     {
       "@type": "Dataset",
@@ -122,6 +132,7 @@
 <h1>The bright object in SOHO’s view of the Sun, 15 December 2026</h1>
 <div class="lead"><p><strong>The object was most likely a small piece of debris from SOHO itself, which left the spacecraft between about 19:59 and 20:07 UTC and drifted away.</strong> A solid grain, a paint flake or a piece of insulation blanket would all fit. It was somewhere between about 7 and 170 meters from the camera when it first appeared, and nearly six times farther away when it left the picture.</p></div>
 <p class="by">Matt Sidor, <time datetime="2026-12-17">17 December 2026</time>. Analysis and writing done with Claude (AI). Not peer reviewed. Image: SOHO (ESA &amp; NASA).</p>
+<p class="repo"><a href="https://github.com/MattSidor/soho-object-2026-12-15">Data, code and original images on GitHub</a></p>
 </div>
 <img class="frame" src="assets/frame-2018.jpg" width="1024" height="1024" fetchpriority="high" alt="SOHO’s camera view at 20:18 UTC. The Sun is hidden behind a central disk, and a brilliant point with a horizontal streak sits to its lower right.">
 </header>
@@ -1093,7 +1104,7 @@ a  2.0992 to 2.1864</code></pre>
 <li>The area-to-mass limits hold only if sunlight supplies the push. Recoil would remove them, but not the limits on distance.</li>
 <li>The camera’s focus setting was not found. The lower distance limit assumes it is focused at infinity.</li>
 <li>The 76 km figure for a satellite assumes a 20 m² diffuse surface reflecting 30% of sunlight, fully lit, at the measured magnitude of −2.6. Seen from its unlit side, it would have to be closer still.</li>
-<li>The image files are quick-look versions, which are not copied here. The checksums above identify them. The measurement tables and the scripts are linked at the start of these notes.</li>
+<li>The image files are quick-look versions. Copies are in the report’s <a href="https://github.com/MattSidor/soho-object-2026-12-15/tree/main/data/raw">GitHub repository</a>, and the checksums above identify them. The measurement tables and the scripts are linked at the start of these notes.</li>
 </ul>
 <h3 id="sources">Sources</h3>
 <p><strong>Images and data</strong></p>
@@ -1143,5 +1154,9 @@ a  2.0992 to 2.1864</code></pre>
 <p>The license does not cover SOHO’s images or video, including where they appear inside figures. They are courtesy of SOHO (ESA &amp; NASA), which <a href="https://soho.nascom.nasa.gov/data/summary/copyright.html">encourages educational and non-commercial use</a>. The fonts have their own open licenses.</p>
 </section></div>
 </main>
+<footer class="repo-foot">
+<p><a href="https://github.com/MattSidor/soho-object-2026-12-15">Get the full repository on GitHub</a> to check, rerun or extend this work. It holds the original image files, data, code and saved outputs.</p>
+<p>Clone it with <code>git clone https://github.com/MattSidor/soho-object-2026-12-15.git</code>, or <a href="https://github.com/MattSidor/soho-object-2026-12-15/fork">fork it</a>. Found a mistake? <a href="https://github.com/MattSidor/soho-object-2026-12-15/issues">Open an issue</a>.</p>
+</footer>
 </body>
 </html>

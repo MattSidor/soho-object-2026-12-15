@@ -1,0 +1,20 @@
+DIRECTIONS: one shared meeting point, in degrees from the Sun
+all 25 streaks                  47 deg (95%: 25 to 86), image direction -71 deg, chi-squared 575 on 23, scatter needed 15.0 deg; at the object's heading chi-squared 7200
+19 without a clear bend         63 deg (95%: 35 to 89), image direction -69 deg, chi-squared 183 on 17, scatter needed 9.9 deg; at the object's heading chi-squared 5932
+17, also without the 2 worst    52 deg (95%: 28 to 86), image direction -67 deg, chi-squared 126 on 15, scatter needed 8.7 deg; at the object's heading chi-squared 5245
+
+FORCES: angular acceleration = 8 bend / exposure squared
+streak  2 (192, 86)-(338, 412): bend 11.73 +/- 0.24 px, 8.4e-05 +/- 1.7e-06 rad/s2, range at least 5 m, sideways acceleration at least 4.3e-04 m/s2, push points toward the Sun (cosine -0.28), sunlight would need 694 m2/kg
+streak  3 (327, 142)-(308, 432): bend 3.83 +/- 0.12 px, 2.7e-05 +/- 8.6e-07 rad/s2, range at least 6 m, sideways acceleration at least 1.6e-04 m/s2, push points toward the Sun (cosine -0.66), sunlight would need 302 m2/kg
+streak  9 (349, 344)-(393, 405): bend 0.53 +/- 0.05 px, 3.8e-06 +/- 3.6e-07 rad/s2, range at least 14 m, sideways acceleration at least 5.5e-05 m/s2, push points away from the Sun (cosine 0.08), sunlight would need 155 m2/kg
+streak 12 (848, 338)-(705, 543): bend 7.34 +/- 0.36 px, 5.2e-05 +/- 2.6e-06 rad/s2, range at least 13 m, sideways acceleration at least 6.7e-04 m/s2, push points away from the Sun (cosine 0.60), sunlight would need 1382 m2/kg
+streak 15 (163, 495)-(196, 568): bend 0.98 +/- 0.16 px, 7.0e-06 +/- 1.1e-06 rad/s2, range at least 25 m, sideways acceleration at least 1.7e-04 m/s2, push points away from the Sun (cosine 0.91), sunlight would need 314 m2/kg
+streak 24 (885, 697)-(943, 837): bend 1.19 +/- 0.04 px, 8.5e-06 +/- 2.9e-07 rad/s2, range at least 23 m, sideways acceleration at least 2.0e-04 m/s2, push points away from the Sun (cosine 0.63), sunlight would need 248 m2/kg
+the object: 1.2e-06 m/s2 at 7 m, 2.8e-05 at 170 m
+
+ORIGINS: closest approach to the camera, as a share of the range
+if all fly along 35 deg: 0.48 to 0.68
+if all fly along 63 deg: 0.83 to 0.95
+if all fly along 89 deg: 0.99 to 1.00
+least that a single streak allows: 0.003 to 0.094
+streak 2: blur 3.8 to 6.8 px, range 9.12 (95%: 8.26 to 10.18) to 5.10 (95%: 4.88 to 5.35) m, closest approach 1.08 (95%: 0.90 to 1.36) m, share of range 0.15 (95%: 0.12 to 0.20), speed 0.23 (95%: 0.17 to 0.30) m/s

@@ -1,0 +1,44 @@
+# From the report to the code
+
+One script per step. Each takes its inputs from `data/` and prints to a file of the same name in `results/`. The [Makefile](../Makefile) has the exact commands.
+
+## Measurements, from the original files
+
+| Script | What it gives the report | Writes |
+|---|---|---|
+| `measure_positions.py` | "Measurements": positions, magnitudes, zero point from 43 stars. "From pixels to sky angles": scale and lens from 1,404 star measurements | |
+| `remeasure.py` | "Measurements": the second, separate measurement of the positions | `data/positions-remeasured.csv` |
+| `calibration.py` | Check of the scale, lens and Sun's center. "Other forces": the result with every version of the calibration | `data/star-positions.csv` |
+| `disk_width.py` | "Setting the scale": the lower limit, from sharpness | `data/disk-widths.csv` |
+| `trace_streaks.py` | "The debris shower": the 25 streaks and their blur | `data/streaks.csv`, `data/streak-blur.csv` |
+| `shower_rate.py` | "How rare showers are": 1 in 918 frames | |
+| `c2_check.py` | The object is not in the C2 camera's view | |
+
+## Analysis, from the tables
+
+| Script | What it gives the report | Writes |
+|---|---|---|
+| `fit_original_files.py` | The main result: path, push, departure time. Printed in the report as "Repeat the fit" | |
+| `path_predictions.py` | Exit, farthest point, heading, sideways offset, place at 20:06 | |
+| `force_models.py` | "Other forces", fits without the first sightings, departure window | |
+| `brightness.py` | "Brightness check" and the size of a solid grain | |
+| `streaks.py` | Directions, bends, forces and origins of the streaks | `data/streak-origins.csv` |
+| `lower_right_streak.py` | The lower-right streak is not the object | |
+| `geometry.py` | Where the Moon, planets and other spacecraft were | `data/horizons.csv` |
+
+## Figures
+
+| Script | Draws |
+|---|---|
+| `figure_1.py` | SOHO's path in Figure 1, which is SVG code inside `index.html` |
+| `make_figures.py` | Figures 2 to 7, in `assets/` |
+
+## Shared and supporting
+
+| Script | Purpose |
+|---|---|
+| `lasco.py` | Reads the LASCO files |
+| `raw_manifest.py` | Lists and checksums the files in `data/raw/`. Run it only when adding a raw file |
+| `measure.py`, `fit.py` | The earlier analysis, from the video alone. The report links to it and quotes its misfit (0.55 px; `fit.py` gives 0.56). Its other numbers are superseded |
+
+The satellite figures (76 km, push needed), the area-to-mass table and the material table follow by arithmetic from the fitted push and the formulas in the report.

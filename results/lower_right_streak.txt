@@ -1,0 +1,4 @@
+inward end first   1.00 px on the ends of the streak: chi-squared 49629
+inward end first   0.35 px on the ends of the streak: chi-squared 148581
+outward end first  1.00 px on the ends of the streak: chi-squared 45132
+outward end first  0.35 px on the ends of the streak: chi-squared 124642

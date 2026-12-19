@@ -1,0 +1,16 @@
+
+Source video, 13 to 17 December (frame 257 is 15 December 20:06): 425 frames
+  frames by size of the largest group: {0: 287, 1: 130, 2: 6, 3: 1, 9: 1}
+  frames with a streak of 40 px or more: 45
+  frames with a streak of 60 px or more: 23
+  frame 79: 3 streaks in one direction, longest 229 px
+  frame 257: 9 streaks in one direction, longest 194 px
+
+SOHO image archive, 8 to 12 December: 493 frames
+  frames by size of the largest group: {0: 330, 1: 154, 2: 8, 3: 1}
+  frames with a streak of 40 px or more: 47
+  frames with a streak of 60 px or more: 17
+  20261211_2354_c3_1024.jpg: 3 streaks in one direction, longest 162 px
+
+1 shower of four or more in 918 frames: 0.11% (95% range 0.003 to 0.61%)
+Chance of one within a frame of an unrelated event: 0.3%, upper limit 1.8%

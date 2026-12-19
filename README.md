@@ -4,66 +4,75 @@ On 15 December 2026 a brilliant point appeared in images from SOHO's LASCO C3 ca
 
 **Read the report:** https://mattsidor.github.io/soho-object-2026-12-15/
 
-Analysis and writing done with Claude (AI). Not peer reviewed. Corrections are welcome as issues.
+This repository is the single source for the report and everything behind it: the original image files, the measurements, the code and the outputs. You can check it, rerun it, extend it or prove it wrong.
+
+Analysis and writing done with Claude (AI). Not peer reviewed. Corrections are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## What is here
 
-| Path | Contents |
-|---|---|
-| `index.html`, `assets/` | The report. Plain HTML and CSS, with no build step. The only outside request is the cookie-free [GoatCounter](https://www.goatcounter.com/) visitor counter. |
-| `sitemap.xml`, `llms.txt` | Discovery files for search engines and AI agents: a sitemap, and a plain-text summary with links |
-| `assets/soho-timelapse.mp4` | The full-quality original video, courtesy of SOHO (ESA & NASA) |
-| `assets/soho-timelapse-web.mp4` | The same clip, compressed to 1 MB and slowed, for the page |
-| `data/positions-original-files.csv` | Nine positions and magnitudes measured in the original image files (the basis of the report's results) |
-| `data/positions-remeasured.csv` | A second, separate measurement of the same positions, used to check the errors |
-| `data/star-positions.csv` | 1,354 measured positions of 54 stars, used to check the lens calibration |
-| `data/streaks.csv`, `data/streak-blur.csv`, `data/streak-origins.csv` | The 25 streaks of the 20:06 frame: ends, bends, blur, and closest approach to the camera |
-| `data/disk-widths.csv` | How far out of focus the object could be in each frame, with and without its motion |
-| `data/positions.csv` | Nine positions measured in the video, from the earlier analysis |
-| `data/fit-results.json` | Output of `code/fit.py` (earlier video-based analysis) |
-| `data/horizons.csv` | JPL Horizons values as seen from SOHO, 15 December 2026, 21:00 UTC |
-| `code/fit_original_files.py` | The fit from the report's "Repeat the fit" section. Needs only NumPy and SciPy |
-| `code/force_models.py` | Compares the force models ("Other forces") and gives the departure window. Takes about four minutes |
-| `code/brightness.py` | Fits the fading and sizes a solid grain |
-| `code/streaks.py` | Directions, forces and origins of the streaks, from the tables in `data/` |
-| `code/remeasure.py`, `code/calibration.py`, `code/trace_streaks.py` | Make the measurement tables from the original image files. `code/lasco.py` reads those files |
-| `code/disk_width.py` | Tests how far out of focus the object could be ("Lower limit"). Also needs the original image files |
-| `code/make_figures.py` | Draws Figures 3b, 5 and 7 |
-| `code/measure.py` | Measures the object in the video (earlier analysis) |
-| `code/fit.py` | Fits the path to the video positions and tests the alternatives (earlier analysis) |
-| `code/geometry.py` | Checks where the Moon, planets and other spacecraft were |
+```
+index.html, assets/     the report (plain HTML and CSS, no build step), its figures and video
+code/                   one script per step; code/README.md links each result in the report to its script
+data/raw/               original files, never edited: LASCO images, video, star catalog, ephemeris
+data/                   measurement tables, described in data/README.md
+results/                the printed output of every script
+Makefile                runs everything in order
+```
 
-## Repeat the analysis
+The layout follows the *research compendium* convention ([Marwick, Boettiger and Mullen, 2018](https://doi.org/10.1080/00031305.2017.1375986); [The Turing Way](https://book.the-turing-way.org/reproducible-research/compendia)). What changed over time is in [CHANGELOG.md](CHANGELOG.md). `sitemap.xml`, `llms.txt`, `.nojekyll` and `google672aa622315c1a84.html` serve the website only. The page's only outside request is the cookie-free [GoatCounter](https://www.goatcounter.com/) visitor counter.
 
-Needs Python 3.10 or later.
+## Get it
+
+```sh
+git clone https://github.com/MattSidor/soho-object-2026-12-15.git
+cd soho-object-2026-12-15
+```
+
+The raw files take about 269 MB on disk. No Git LFS is needed. To clone without the raw files (needs Git 2.25 or later):
+
+```sh
+git clone --filter=blob:none --sparse https://github.com/MattSidor/soho-object-2026-12-15.git
+cd soho-object-2026-12-15
+git sparse-checkout set --no-cone '/*' '!/data/raw/'
+```
+
+## Reproduce it
+
+Needs Python 3.9 or later, and [ffmpeg](https://ffmpeg.org/) for the steps that read video.
 
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
-python code/fit_original_files.py   # the report's main fit
-python code/force_models.py
-python code/brightness.py
-python code/streaks.py
-python code/geometry.py
+pip install -r requirements-lock.txt   # exact versions used here (Python 3.9)
+make                                   # check the raw files, then measure, analyze and draw
+git diff --stat                        # what changed against the published results?
 ```
 
-`remeasure.py`, `calibration.py`, `trace_streaks.py` and `disk_width.py` also need the original LASCO C3 level-0.5 files, which are not in this repository. The report lists the files with their checksums and links to NASA's archive. Each script says at its top which folders it expects.
+With a newer Python, use `requirements.txt` instead of the lock file. `make measure`, `make analyze` and `make figures` run one part each. Without `make`, copy the commands out of the [Makefile](Makefile).
 
-The earlier video-based analysis runs with `python code/measure.py` (needs ffmpeg) and `python code/fit.py`. It is kept for reference and no longer matches the report's numbers.
+The scripts write over `data/`, `results/` and `assets/`, so `git diff` is the test: no change means that the published result was reproduced. The random seeds are fixed. Last digits can differ with other library versions or processors.
 
-`fit_original_files.py` and `fit.py` use a fixed random seed, but their error ranges may differ in the last digit with other library versions.
+To repeat only the main result, with nothing but NumPy and SciPy:
 
-To skip `ffmpeg`, leave out `measure.py`. Its output is already in `data/positions.csv`.
+```sh
+python code/fit_original_files.py
+```
 
-## License
+## Known limits
 
-The text, diagrams, data and code are licensed under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) (see `LICENSE`). You may share and adapt them, including commercially, if you credit Matt Sidor, link to the license and say what you changed.
+- **The published positions and magnitudes** were first measured by JavaScript in a web browser. `measure_positions.py` is the same method in Python. It gives every value again to 0.01 px and 0.01 magnitude, and leaves the published table as it is.
+- **The small twist term of the lens** (0.00035 in the report) is not quite the fitted one. The first script divided the two parts of a complex number separately. The fit gives −0.00021 in the report's notation. With that value the fitted path reaches the camera 4 seconds earlier and the misfit is 0.19 px, not 0.17. That time is well within the range the report gives.
+- **The 493 archive images** in the shower count are not copied here. `data/archive-streaks.csv` names each one and lists the streaks found. They are at [SOHO](https://soho.nascom.nasa.gov/data/REPROCESSING/Completed/2026/c3/).
+- **The image files are quick-look versions.** The permanent ones may differ slightly. See [data/raw/README.md](data/raw/README.md#where-to-find-more).
+- **The video-based positions** (`make video`) can differ by up to 0.2 px with another version of ffmpeg. The report's results do not use them.
 
-The license does not cover SOHO's images or video, including where they appear inside figures, or the fonts. See the credits below.
+## License and credits
 
-## Credits
+The text, diagrams, data and code are licensed under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) (see [LICENSE](LICENSE)). You may share and adapt them, including commercially, if you credit Matt Sidor, link to the license and say what you changed. To cite this work, use [CITATION.cff](CITATION.cff) or GitHub's "Cite this repository" button.
+
+The license does not cover SOHO's images or video, including where they appear inside figures, or the other files in `data/raw/`, or the fonts.
 
 - **Images and video:** Courtesy of SOHO/LASCO consortium. SOHO is a project of international cooperation between ESA and NASA. SOHO [encourages educational and non-commercial use](https://soho.nascom.nasa.gov/data/summary/copyright.html) of its images.
 - **Positions:** [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/)
+- **Stars:** Hipparcos (ESA), from the [Gaia archive](https://gea.esac.esa.int/archive/)
 - **Fonts:** Public Sans and Source Serif 4, under the SIL Open Font License. The licenses are in `assets/fonts/`.

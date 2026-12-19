@@ -1,0 +1,33 @@
+# Changelog
+
+Changes to the analysis and to this repository, newest first. The git history has every detail.
+
+## 18 December 2026: research compendium
+
+No change to the report's results or conclusions.
+
+- This repository became the single source for the report. Until now it followed a separate document.
+- Added the raw inputs, with checksums: 93 LASCO files, the source video, the star catalog and the JPL Horizons replies.
+- Added scripts for results that had none here: `measure_positions.py`, `c2_check.py`, `shower_rate.py`, `path_predictions.py`, `lower_right_streak.py` and `figure_1.py`.
+- `make_figures.py` now draws all of Figures 2 to 7. Figures 2, 3, 4 and 6 were redrawn with the same content. The "Meters" axis of Figure 3b now uses the corrected 37.52 m for the 20:18 distance, not 37.65 m.
+- `horizons.csv` is now made from the saved replies. Some angles changed by 0.00002° or less.
+- Added saved outputs, a Makefile, exact package versions, a data dictionary and a guide from the report to the code.
+- The report now says that copies of the image files are here, and links to this repository at its top and foot.
+
+## 18 December 2026: second review round
+
+- Error bars estimated from the data: 0.06 and 0.04 px, and 0.03 magnitude. Before: 0.15 and 0.10 px, and 0.1 magnitude.
+- Departure given as a window, 19:59 to 20:07 UTC, with 20:05:53 as the simplest fit.
+- The fading is called a consistency check, not independent proof.
+- Solid grain corrected to 1.8 to 2.7 mm at 12 to 15 m.
+- Streak directions, forces and origins worked out again, with uncertainties.
+- SOHO's distance from the Sun corrected to 0.9757 au. Focus test repeated with the object's motion included.
+- Figures 3, 5 and 7 redrawn. Scripts and measurement tables added.
+
+## 17 December 2026: original image files
+
+- Positions and brightness measured in the original LASCO files instead of the video. The misfit fell from 0.55 to 0.17 px.
+
+## 17 December 2026: first publication
+
+- Report based on positions measured in the public video.

@@ -1,9 +1,8 @@
-"""Fit the trajectory, test alternatives and draw Figure 3.
+"""Fit the trajectory and test alternatives (earlier, video-based analysis).
 
 Usage: python code/fit.py
 
-Reads data/positions.csv. Writes data/fit-results.json and
-assets/figure-3-track.png.
+Reads data/positions.csv. Writes data/fit-results.json.
 
 Model: the camera is at the origin, X right, Y up, Z toward the Sun. Lengths
 are in units of Z0, the object's Z distance at 20:18. Time is in hours.
@@ -13,11 +12,7 @@ import csv
 import json
 from pathlib import Path
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
-from PIL import Image
 from scipy.optimize import least_squares
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -136,41 +131,6 @@ def main():
 
     (ROOT / "data" / "fit-results.json").write_text(json.dumps(out, indent=2) + "\n")
     print(json.dumps(out, indent=2))
-    draw(p, t0)
-
-
-def draw(p, t0):
-    plt.rcParams.update({"font.size": 8, "axes.titlesize": 9, "axes.labelsize": 9,
-                         "xtick.labelsize": 7, "ytick.labelsize": 7, "axes.titlelocation": "left",
-                         "axes.spines.top": False, "axes.spines.right": False})
-    fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 3.6), width_ratios=[1.12, 1],
-                               gridspec_kw={"wspace": .3})
-    image = np.array(Image.open(ROOT / "assets" / "track-composite.png"))
-    x0, y0, s = 680, 480, DEG_PER_PX
-    a.imshow(image, extent=[(x0 - SUN[0]) * s, (x0 + image.shape[1] - SUN[0]) * s,
-                            -(y0 + image.shape[0] - SUN[1]) * s, -(y0 - SUN[1]) * s])
-    h = np.linspace(0, 2, 300)
-    curve = np.degrees(np.arctan(path(p, h)))
-    a.plot(curve[:, 0], curve[:, 1], color="#FFB000", lw=1.6)
-    seen = (PIX - SUN) * s * [1, -1]
-    a.plot(seen[:, 0], seen[:, 1], "o", mfc="none", mec="white", ms=6, mew=.9)
-    for k, dx, dy in ((0, 0, -.42), (1, -.55, .55), (8, -.05, -.4)):
-        a.text(seen[k, 0] + dx, seen[k, 1] + dy, TIMES[k], color="white", ha="center", va="center")
-    a.plot([seen[1, 0] - .1, seen[1, 0] - .42], [seen[1, 1] + .1, seen[1, 1] + .42], color="white", lw=.7)
-    a.set(xlim=(3.2, 8.06), ylim=(-4.4, .5), xlabel="Degrees right of the Sun",
-          ylabel="Degrees above the Sun", title="One curve fits all nine sightings")
-    dist = lambda t: 35 * (1 + p[4] * t - p[5] * t * t / 2)
-    h = np.linspace(t0, 2.2, 300)
-    b.axvline(-.2, color="#6B6B6B", lw=1, ls="--")
-    b.text(-.14, 210, "20:06 debris shower", color="#6B6B6B", va="center")
-    b.plot(h, dist(h), color="#C26A00", lw=1.6)
-    b.plot(T, dist(T), "o", mfc="white", mec="black", ms=5, mew=.9)
-    b.set_xticks([-.3 + .5 * k for k in range(6)], ["20:00", "20:30", "21:00", "21:30", "22:00", "22:30"])
-    b.set(xlim=(-.42, 2.35), ylim=(-8, 222), xlabel="15 December 2026 (UTC)",
-          ylabel="Distance (m), if 1 m\u00b2/kg", title="Traced back, it left SOHO at 20:05")
-    for ax, letter in ((a, "a"), (b, "b")):
-        ax.text(-.18, 1.04, letter, transform=ax.transAxes, fontsize=10, fontweight="bold")
-    fig.savefig(ROOT / "assets" / "figure-3-track.png", dpi=300, bbox_inches="tight")
 
 
 if __name__ == "__main__":
