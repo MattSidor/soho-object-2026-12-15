@@ -1,4 +1,4 @@
-"""Draw Figures 2 to 7. Figure 1 is drawn in index.html itself: see figure_1.py.
+"""Draw Figures 2 to 6 and 8. Figures 1 and 7 are drawn in index.html itself: see figure_1.py and figure_7.py.
 
 Usage: python code/make_figures.py   (needs ffmpeg)
 Takes the video frames from assets/soho-timelapse.mp4 and the fitted path from fit_original_files.py
@@ -194,7 +194,7 @@ fig.savefig(ASSETS / "figure-6-streaks.png")
 plt.close(fig)
 plt.rcParams["font.size"] = 9.5
 
-# Figure 7: area per mass against distance
+# Figure 8: area per mass against distance
 fig = plt.figure(figsize=(1405/200, 874/200), dpi=200)
 ax = fig.add_axes([139/1405, 1 - 758/874, 1242/1405, 690/874])
 z = np.array([4, 5000])
@@ -219,4 +219,4 @@ ax.set_yticks([.1, 1, 10, 100], ["0.1", "1", "10", "100"])
 ax.minorticks_off()
 ax.tick_params(labelsize=8.5)
 ax.set_title("The allowed distances rule out a single film layer", loc="left", size=11)
-fig.savefig(ASSETS / "figure-7-materials.png")
+fig.savefig(ASSETS / "figure-8-materials.png")

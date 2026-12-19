@@ -2,6 +2,14 @@
 
 Changes to the analysis and to this repository, newest first. The git history has every detail.
 
+## 18 December 2026: where the debris started
+
+- Added `source_location.py`. It tests whether the streaks and the object started from one place. The earlier text read the streaks only as grains flying in one shared direction. The blur of the longest streak rules that out for its grain.
+- The report now says that the object may have come from the Sun-facing end of SOHO, about a meter from the camera, and gives the evidence and its limits.
+- Added `figure_7.py`, `render_soho.py` and a new Figure 7, which marks that place on NASA's 3D model of SOHO. The layout is measured from ESA's labeled drawing and checked against the model. In both, the place falls on the front of UVCS. The materials chart is now Figure 8.
+- If the two share a starting place, the object was 25 to 60 m away at 20:18, which favors a paint flake or blanket piece over a solid grain. The wider limits, 7 to 170 m, are unchanged.
+- The report no longer says that timing is the only link between the object and the shower, or that their directions do not match.
+
 ## 18 December 2026: lens correction
 
 The small twist term of the lens was wrong: 0.00035 where the star fit gives −0.00021. The first script had divided the two parts of a complex number separately. The report, scripts, outputs and Figures 3, 4, 5 and 7 now use the fitted value.
