@@ -47,6 +47,6 @@ ax.imshow(np.max(seen_frames(), axis=0), interpolation="nearest")
 tt = np.linspace(0, 22 + 17/60 - START, 500)
 ax.plot(*to_px(side(tt)/depth(tt) - DRIFT*tt), color="#ffb000", lw=3)
 ax.plot(x, y, "o", mfc="none", mec="white", ms=11, mew=2)
-ax.set(xlim=(x0, x1), ylim=(y1, y0))
+ax.set(xlim=(x0 - .5, x1 - .5), ylim=(y1 - .5, y0 - .5))   # pixel edges, so no white strip at the image border
 ax.axis("off")
 fig.savefig(ASSETS / "hero-composite.jpg", pil_kwargs=dict(quality=88))
