@@ -22,7 +22,8 @@
 html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
 body { margin: 0; overflow-x: clip; max-width: 100%; background: var(--paper); color: var(--text); font: 1.125rem/1.62 var(--serif); }
 a { color: var(--link); text-underline-offset: 0.15em; }
-:focus-visible { outline: 3px solid var(--track); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+.field :focus-visible { outline-color: var(--track); }
 h1, h2, h3, .by, figcaption, table { font-family: var(--sans); }
 
 /* The camera's own blue runs past the edge of the picture. */
@@ -47,6 +48,11 @@ h1 { font-size: clamp(1.9rem, 3.5vw, 3rem); line-height: 1.12; font-weight: 750;
 h2 { font-size: 1.75rem; line-height: 1.2; font-weight: 720; letter-spacing: -0.01em; margin: 3.25rem 0 1rem; }
 h3 { font-size: 1.1875rem; line-height: 1.35; font-weight: 680; margin: 2rem 0 0.5rem; }
 
+.contents { margin: 2.5rem 0 0; padding: 1.25rem 0; border: solid var(--rule); border-width: 1px 0; }
+.contents h2 { font-size: 1.1875rem; margin: 0 0 0.5rem; }
+.contents ul { margin: 0; padding: 0; list-style: none; }
+.contents li { margin: 0; padding: 0.2rem 0; }
+
 figure { margin: 2.25rem 0; }
 figure.wide { width: min(100vw - 2 * var(--gutter), 56rem); margin-left: 50%; transform: translateX(-50%); }
 figure img, figure svg, figure video { display: block; width: 100%; height: auto; }
@@ -65,6 +71,7 @@ figure.clip { width: min(100vw - 2 * var(--gutter), 45rem); }
 table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
 th, td { text-align: left; vertical-align: top; padding: 0.55rem 1rem 0.55rem 0; border-bottom: 1px solid var(--rule); }
 th { font-weight: 650; vertical-align: bottom; border-bottom: 2px solid var(--head); }
+tbody th { font-weight: inherit; vertical-align: top; border-bottom: 1px solid var(--rule); }
 .n { text-align: right; }
 th:last-child, td:last-child { padding-right: 0; }
 
@@ -86,6 +93,9 @@ th:last-child, td:last-child { padding-right: 0; }
 @media (max-width: 40rem) {
   .for-wide { display: none; }
   .for-phone { display: block; }
+  /* Nearly the full width of the screen, so the labels stay readable. */
+  figure.diagram { width: calc(100vw - 1rem); }
+  .diagram figcaption { width: calc(100vw - 2 * var(--gutter)); }
 }
 @media print {
   .field { background: none; color: inherit; display: block; }
@@ -95,6 +105,7 @@ th:last-child, td:last-child { padding-right: 0; }
 }
 
 pre { margin: 0 0 1.5rem; padding: 1rem 1.25rem; overflow-x: auto; background: var(--code); border: 1px solid var(--rule); border-radius: 4px; font: 0.8125rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; tab-size: 4; }
+code { overflow-wrap: anywhere; }
 pre code { font: inherit; }
 
 /* Dark theme, when the reader's system asks for one: the camera's blue, taken down to a night sky.

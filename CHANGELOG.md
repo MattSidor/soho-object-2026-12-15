@@ -2,6 +2,18 @@
 
 Changes to the analysis and to this repository, newest first. The git history has every detail.
 
+## 19 December 2026: accessibility
+
+Report:
+
+- The keyboard focus outline is now blue on light backgrounds, where amber was too faint. It is still amber on the blue header.
+- The `git clone` command wraps on narrow screens, where its end used to be cut off.
+- Each table has its own name for screen readers, and its first column is marked as row headers. Tables, code and equations are Tab stops only when they scroll.
+- Figures 2 to 6 and 8 have a link to the full-size image in the caption. The pictures themselves are no longer links.
+- Added a table of contents, and distances in Figure 1's description for screen readers.
+- Figures 1 and 7 are wider on phones, with larger labels. `figure_7.py` has the new label sizes.
+- No finding or number changed.
+
 ## 19 December 2026: site deployment
 
 Repository:

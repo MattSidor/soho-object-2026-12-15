@@ -151,14 +151,15 @@ def lead(x1, y1, x2, y2, dot=True):
 
 def drawing(phone):
     name = "NASA’s 3D model of SOHO with its Sun-facing end up, and that end seen from the Sun. Solid red marks the favored starting places: the front of the instrument UVCS, the edge of the sunshield beside it, and the front of EIT. Red stripes mark less favored places near the other end: a corner of the main body’s deck and the inner part of one solar panel. A faint blue volume joins the two."
-    width, height, size = (380, 696, 12.5) if phone else (760, 378, 13)
+    width, height, size = (380, 696, 13.5) if phone else (760, 378, 13)
+    small, part = (13, 12) if phone else (11.5, 10.5)         # smaller labels; a phone shrinks the whole drawing
     out = ["<svg viewBox='0 0 %d %d' role='img' aria-label='%s' font-size='%s'>" % (width, height, name, size)]
     key = "ph" if phone else "wd"
     out.append("<defs><marker id='sun-%s' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0 0L10 5L0 10z' fill='%s'/></marker></defs>" % (key, QUIET))
     img, see = picture("side", (1, 62) if phone else (0, 92), 42.5 if phone else 45.5)
     out += [text(1 if phone else 4, 16, "SOHO", bold=True), img]
     x, y = (12, 66) if phone else (16, 72)
-    out += ["<line x1='%d' y1='%d' x2='%d' y2='%d' stroke='%s' stroke-width='1.25' marker-end='url(#sun-%s)'/>" % (x, y + 40, x, y, QUIET, key), text(x - 8, y - 8, "To the Sun", quiet=True, size=11.5)]
+    out += ["<line x1='%d' y1='%d' x2='%d' y2='%d' stroke='%s' stroke-width='1.25' marker-end='url(#sun-%s)'/>" % (x, y + 40, x, y, QUIET, key), text(x - 8, y - 8, "To the Sun", quiet=True, size=small)]
     at = see(model["UVCS"][0] + .15, model["UVCS"][1] - .15, model["UVCS"][4])
     out += [lead(at[0] + 14, at[1] - 62, *at), text(at[0] + 2, at[1] - 84, "Favored: UVCS front", bold=True), text(at[0] + 2, at[1] - 69, "and parts beside it", bold=True)]
     at = see(*model["LASCO"][:2], model["LASCO"][4])
@@ -167,9 +168,9 @@ def drawing(phone):
     x, y = panel + [-12, -27]
     out += [lead(x - 4, y - 14, *deck), lead(x + 14, y + 5, *panel), text(x, y - 15, "Possible,"), text(x, y, "less favored")]
     at = see(1.72, 1.05, 2.1)
-    out += [text(at[0] + 6, at[1], "Reach of the", quiet=True, size=11.5), text(at[0] + 6, at[1] + 13, "traced paths", quiet=True, size=11.5)]
+    out += [text(at[0] + 6, at[1], "Reach of the", quiet=True, size=small), text(at[0] + 6, at[1] + 13, "traced paths", quiet=True, size=small)]
     at = see(3.3, -1.45, 0)
-    out.append(text(at[0] - 18, at[1] + 6, "Solar panel", anchor="end", quiet=True, size=11.5))
+    out.append(text(at[0] - 18, at[1] + 6, "Solar panel", anchor="end", quiet=True, size=small))
 
     scale = 136 if phone else 128
     x, y = (1, 350) if phone else (412, 16)
@@ -177,7 +178,7 @@ def drawing(phone):
     out += [text(x, y, "The end that faces the Sun, seen from the Sun", bold=True), img]
     flat = lambda y, z: see(y, z, 0)
     for n, shift in (("SUMER", (-.02, .125)), ("CDS", (0, .015)), ("MDI", (0, .05)), ("GOLF", (0, 0))):
-        out.append(text(*(flat(model[n][0] + shift[0], model[n][1] + shift[1]) + [0, 4]), n, anchor="middle", size=10.5, on=True))
+        out.append(text(*(flat(model[n][0] + shift[0], model[n][1] + shift[1]) + [0, 4]), n, anchor="middle", size=part, on=True))
     out.append(text(*(flat(-.1, .3) + [0, 4]), "Sunshield", anchor="middle", on=True))
     at = flat(*model["LASCO"][:2])
     out += ["<circle cx='%.1f' cy='%.1f' r='4.5' fill='#0b5fd0' stroke='#fff' stroke-width='1.25'/>" % tuple(at), lead(at[0] + 44, at[1] + 16, *(at + [6, 2]), dot=False), text(at[0] + 48, at[1] + 20, "LASCO’s camera")]
@@ -186,7 +187,7 @@ def drawing(phone):
     at = flat(*model["EIT"][:2])
     out += [lead(at[0] + 12, at[1] - 36, *at), text(at[0] + 14, at[1] - 41, "EIT", anchor="middle")]
     at = flat(-1.08, -1.13)
-    out += ["<line x1='%.1f' y1='%.1f' x2='%.1f' y2='%.1f' stroke='%s' stroke-width='2'/>" % (at[0], at[1], at[0] + scale, at[1], INK), text(at[0] + scale/2, at[1] + 16, "1 meter", anchor="middle", quiet=True, size=11.5)]
+    out += ["<line x1='%.1f' y1='%.1f' x2='%.1f' y2='%.1f' stroke='%s' stroke-width='2'/>" % (at[0], at[1], at[0] + scale, at[1], INK), text(at[0] + scale/2, at[1] + 16, "1 meter", anchor="middle", quiet=True, size=small)]
     return "".join(out) + "</svg>"
 
 
